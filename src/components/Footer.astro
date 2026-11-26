@@ -1,0 +1,62 @@
+---
+import Logo from '@components/brand/Logo.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-border bg-card/40 print:hidden">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+      <div class="space-y-3 max-w-md">
+        <a href="/" class="inline-block">
+          <Logo size="sm" showSubtitle={true} />
+        </a>
+        <p class="text-xs leading-relaxed text-muted-foreground">
+          Systems engineering notes, cloud &amp; security architecture, FinOps playbooks, and zero-fluff reference docs.
+        </p>
+        <p class="rounded-lg border border-border/80 bg-secondary/40 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
+          <strong class="font-semibold text-foreground">Disclosure:</strong> This site may feature technical sponsorships, display advertising, or affiliate links (per FTC 16 CFR Part 255). Editorial opinions remain independent. See <a href="/privacy" class="underline hover:text-foreground">Privacy</a> &amp; <a href="/terms" class="underline hover:text-foreground">Terms</a>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 text-sm">
+        <div class="space-y-2.5">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">Content</h3>
+          <ul class="space-y-1.5 text-muted-foreground">
+            <li><a href="/blog" class="hover:text-foreground transition-colors">Blog Articles</a></li>
+            <li><a href="/s" class="hover:text-foreground transition-colors">Micro Statuses</a></li>
+            <li><a href="/docs" class="hover:text-foreground transition-colors">Reference Docs</a></li>
+            <li><a href="/projects" class="hover:text-foreground transition-colors">Projects</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">Profile</h3>
+          <ul class="space-y-1.5 text-muted-foreground">
+            <li><a href="/about" class="hover:text-foreground transition-colors">About</a></li>
+            <li><a href="/cv" class="hover:text-foreground transition-colors">Curriculum Vitae</a></li>
+            <li><a href="/search" class="hover:text-foreground transition-colors">Search Index</a></li>
+            <li><a href="/rss.xml" class="hover:text-foreground transition-colors">RSS Feed</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">Legal</h3>
+          <ul class="space-y-1.5 text-muted-foreground">
+            <li><a href="/privacy" class="hover:text-foreground transition-colors">Privacy Policy</a></li>
+            <li><a href="/terms" class="hover:text-foreground transition-colors">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-col gap-2 border-t border-border/70 pt-6 sm:flex-row sm:items-center sm:justify-between text-xs text-muted-foreground">
+      <p class="font-mono">
+        © {year} <span class="text-foreground font-semibold">x0craft</span> // <span class="text-x0-purple dark:text-x0-lavender">0x00 Null Craft</span>. All rights reserved.
+      </p>
+      <p class="font-mono">
+        Built with Astro + Svelte + Pagefind on Cloudflare Pages
+      </p>
+    </div>
+  </div>
+</footer>

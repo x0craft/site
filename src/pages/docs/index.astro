@@ -1,0 +1,118 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { groupDocsByCategory } from '@lib/docs';
+import { getReadingStats } from '@lib/utils';
+
+const docs = await getCollection('docs');
+const categories = groupDocsByCategory(docs);
+---
+
+<BaseLayout
+  title="Reference Docs"
+  description="Concise technical reference guides grouped by category: Cryptography, Cloud & FinOps, Terraform & IaC, Agent Ergonomics, and Identity & Auth."
+>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-x0-pink">
+          0x00 // Knowledge Base
+        </p>
+        <h1 class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          Reference <span class="text-x0-gradient">Docs</span>
+        </h1>
+        <p class="mt-2 max-w-2xl text-sm sm:text-base text-muted-foreground">
+          Production-verified architectural baselines, hardening checklists, and copy-ready runbooks organized by engineering domain.
+        </p>
+      </div>
+      <div class="rounded-xl border border-border bg-card/70 px-4 py-2 font-mono text-xs text-muted-foreground">
+        {docs.length} reference {docs.length === 1 ? 'doc' : 'docs'} • {categories.length} categories
+      </div>
+    </div>
+
+    <!-- Index of Categories Grid -->
+    <div class="grid gap-6 md:grid-cols-2">
+      {categories.map((group) => (
+        <article class="flex flex-col justify-between rounded-2xl border border-border bg-card/85 p-6 transition-all hover:border-x0-pink/45 hover:shadow-lg hover:shadow-x0-purple/10">
+          <div>
+            <!-- Category Header -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span
+                  class={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${group.meta.iconBgClass} ${group.meta.iconTextClass}`}
+                  aria-hidden="true"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="h-5 w-5"
+                  >
+                    <path d={group.meta.iconPath} />
+                  </svg>
+                </span>
+                <div>
+                  <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    {group.meta.code} // Category
+                  </span>
+                  <h2 class="text-xl font-bold tracking-tight text-foreground">
+                    <a
+                      href={`/docs/category/${group.slug}`}
+                      class="hover:text-x0-purple dark:hover:text-x0-lavender transition-colors"
+                    >
+                      {group.name}
+                    </a>
+                  </h2>
+                </div>
+              </div>
+
+              <span class={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${group.meta.badgeClass}`}>
+                {group.docs.length} {group.docs.length === 1 ? 'doc' : 'docs'}
+              </span>
+            </div>
+
+            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+              {group.meta.description}
+            </p>
+
+            <!-- Compact Clickable List of Docs in Category -->
+            <ul class="mt-5 space-y-2 border-t border-border/60 pt-4">
+              {group.docs.map((doc) => {
+                const stats = getReadingStats(doc.body);
+                return (
+                  <li>
+                    <a
+                      href={`/docs/${doc.slug}`}
+                      class="group flex items-center justify-between gap-3 rounded-xl border border-transparent bg-secondary/40 px-3.5 py-2.5 transition-colors hover:border-x0-pink/40 hover:bg-secondary/75"
+                    >
+                      <span class="min-w-0 truncate text-sm font-medium text-foreground group-hover:text-x0-purple dark:group-hover:text-x0-lavender">
+                        {doc.data.title}
+                      </span>
+                      <span class="shrink-0 font-mono text-[11px] text-muted-foreground group-hover:text-foreground">
+                        {stats.text} →
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div class="mt-5 flex items-center justify-between border-t border-border/60 pt-3.5 font-mono text-xs">
+            <span class="text-muted-foreground">/docs/category/{group.slug}</span>
+            <a
+              href={`/docs/category/${group.slug}`}
+              class="font-semibold text-x0-pink hover:underline"
+            >
+              View Category →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

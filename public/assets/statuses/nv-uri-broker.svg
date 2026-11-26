@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="rs-vaults nv:// URI Secrets Broker Routing Architecture">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d0717"/>
+      <stop offset="50%" stop-color="#1b0f30"/>
+      <stop offset="100%" stop-color="#120822"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="50%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#a855f7" fill-opacity="0.2"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+
+  <text x="80" y="90" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" letter-spacing="2">RS-VAULTS // UNIFIED TRAIT BOUNDARY</text>
+  <text x="80" y="130" fill="#ffffff" font-family="Inter, sans-serif" font-size="30" font-weight="800">nv:// URI Secret, Key &amp; X.509 Broker</text>
+
+  <!-- Caller Box -->
+  <g transform="translate(80, 225)">
+    <rect width="260" height="190" rx="18" fill="#1e1035" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="22" y="42" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">CALLER CONTRACT</text>
+    <text x="22" y="76" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="700">Single Rust API</text>
+    <rect x="22" y="98" width="216" height="68" rx="10" fill="#0d0717" stroke="#8b5cf6" stroke-opacity="0.4"/>
+    <text x="34" y="122" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="11">vault.get("nv://...")</text>
+    <text x="34" y="142" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Read retries: Backoff</text>
+    <text x="34" y="158" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="11">Write retries: NEVER</text>
+  </g>
+
+  <!-- Center Registry Router -->
+  <path d="M 348 320 L 408 320" stroke="url(#accent)" stroke-width="3"/>
+  <polygon points="408,313 422,320 408,327" fill="#ec4899"/>
+
+  <g transform="translate(428, 195)">
+    <rect width="280" height="250" rx="18" fill="#130a24" stroke="#ec4899" stroke-width="2"/>
+    <text x="22" y="42" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">NV:// URI ROUTER</text>
+    <text x="22" y="76" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="700">15 Modular Crates</text>
+    <text x="22" y="106" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12">· UUIDv7 Versioning</text>
+    <text x="22" y="130" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12">· Bound Expiry &amp; AAD</text>
+    <text x="22" y="154" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12">· Soft-Delete + Purge</text>
+    <text x="22" y="178" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12">· Method-&gt;Client-&gt;Global</text>
+    <rect x="22" y="198" width="236" height="32" rx="8" fill="#ec4899" fill-opacity="0.16"/>
+    <text x="140" y="219" fill="#fbcfe8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">13 PROVIDER DRIVERS</text>
+  </g>
+
+  <!-- Branches to Drivers -->
+  <path d="M 716 250 L 784 215" stroke="#8b5cf6" stroke-width="2.5"/>
+  <path d="M 716 320 L 784 320" stroke="#ec4899" stroke-width="2.5"/>
+  <path d="M 716 390 L 784 425" stroke="#f97316" stroke-width="2.5"/>
+
+  <!-- Driver 1: Local First -->
+  <g transform="translate(792, 162)">
+    <rect width="328" height="96" rx="14" fill="#1e1035" stroke="#8b5cf6" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">LOCAL ENCRYPTED</text>
+    <text x="20" y="60" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="13">age-sqlite · age-json</text>
+    <text x="20" y="80" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">KeePass KDBX 4.1 · OS Keyring</text>
+  </g>
+
+  <!-- Driver 2: Self-Hosted -->
+  <g transform="translate(792, 274)">
+    <rect width="328" height="96" rx="14" fill="#1e1035" stroke="#ec4899" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">SELF-HOSTED VAULTS</text>
+    <text x="20" y="60" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="13">OpenBao · HashiCorp Vault</text>
+    <text x="20" y="80" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">Infisical · Bitwarden / Vaultwarden</text>
+  </g>
+
+  <!-- Driver 3: Cloud KMS -->
+  <g transform="translate(792, 386)">
+    <rect width="328" height="96" rx="14" fill="#1e1035" stroke="#f97316" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">CLOUD SECRET MANAGERS</text>
+    <text x="20" y="60" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="13">Azure Key Vault · AWS Secrets</text>
+    <text x="20" y="80" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">GCP Secret Manager · Container E2E</text>
+  </g>
+
+  <text x="80" y="582" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">Same trait boundary from laptop KDBX to production cloud KMS</text>
+  <text x="1120" y="582" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">github.com/neotales/rs-vaults</text>
+</svg>

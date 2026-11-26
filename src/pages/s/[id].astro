@@ -1,0 +1,266 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AnimeAvatar from '@components/brand/AnimeAvatar.astro';
+import StatusMedia from '@components/StatusMedia.astro';
+import { formatDate, getReadingStats, getStatusMedia } from '@lib/utils';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const statuses = await getCollection('statuses');
+  return statuses.map((status) => ({
+    params: { id: status.data.shortId },
+    props: { status },
+  }));
+};
+
+interface Props {
+  status: CollectionEntry<'statuses'>;
+}
+
+const { status } = Astro.props;
+const { Content } = await status.render();
+const stats = getReadingStats(status.body);
+const charCount = status.body.trim().length;
+const permalink = `/s/${status.data.shortId}`;
+const media = getStatusMedia(status.data);
+const hasMedia = media.length > 0;
+const plainBody = status.body.trim().replace(/\s+/g, ' ');
+const quoteMarkdown = `> ${plainBody}\n> — @x0craft (${permalink})`;
+
+const allDocs = await getCollection('docs');
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+
+const relatedDoc = status.data.relatedDoc
+  ? allDocs.find((d) => d.slug === status.data.relatedDoc)
+  : undefined;
+
+const relatedPost = status.data.relatedPost
+  ? allPosts.find((p) => p.slug === status.data.relatedPost)
+  : undefined;
+
+const backlinkPosts = allPosts.filter((p) =>
+  p.data.referencedStatuses?.includes(status.data.shortId)
+);
+
+const excerpt = plainBody.slice(0, 155);
+const timeStr = new Intl.DateTimeFormat('en-US', {
+  hour: 'numeric',
+  minute: '2-digit',
+  timeZone: 'UTC',
+}).format(status.data.pubDate);
+---
+
+<BaseLayout
+  title={`Post ${permalink}`}
+  description={excerpt}
+  image={media[0]?.src ?? '/assets/x0craft-logo.svg'}
+  type="article"
+  pubDate={status.data.pubDate}
+>
+  <section class="mx-auto min-h-screen max-w-2xl border-x border-border bg-background/60">
+    <!-- Sticky Back Header -->
+    <div class="sticky top-16 z-20 flex items-center justify-between border-b border-border bg-background/85 px-4 py-3 backdrop-blur-md">
+      <a href="/s" class="inline-flex items-center gap-2 text-sm font-bold text-foreground hover:text-x0-purple dark:hover:text-x0-lavender">
+        <span aria-hidden="true">←</span>
+        <span>Post</span>
+      </a>
+      <div class="flex items-center gap-2">
+        {hasMedia && (
+          <span class="inline-flex items-center gap-1 rounded-full border border-x0-purple/35 bg-x0-purple/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#7c3aed] dark:text-[#c084fc]">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+            </svg>
+            Media
+          </span>
+        )}
+        <span class="font-mono text-xs text-x0-orange">{permalink}</span>
+      </div>
+    </div>
+
+    <article data-pagefind-body class="px-4 py-5 sm:px-6">
+      <meta data-pagefind-meta="type:status" />
+      <meta data-pagefind-meta={`title:Status ${status.data.shortId}`} />
+      <meta data-pagefind-meta={`date:${formatDate(status.data.pubDate, 'short')}`} />
+
+      <!-- Author Header -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <AnimeAvatar size="md" showStatusDot={true} />
+          <div class="leading-tight">
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold text-base text-foreground">x0craft</span>
+              <span class="inline-flex items-center rounded-full bg-x0-gradient px-1.5 py-[1px] font-mono text-[10px] font-bold text-white">
+                \x0
+              </span>
+            </div>
+            <p class="mt-0.5 font-mono text-xs text-muted-foreground">
+              @x0craft · 0x00 // Null Craft
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="/s"
+          class="rounded-full border border-border bg-card px-3 py-1 font-mono text-xs font-semibold text-muted-foreground transition-colors hover:border-x0-purple/50 hover:text-foreground"
+        >
+          Timeline
+        </a>
+      </div>
+
+      <!-- Tweet Content -->
+      <div class="mt-4 text-base sm:text-[17px] leading-relaxed text-foreground [&>p]:mb-3 [&>p:last-child]:mb-0 [&_code]:rounded [&_code]:bg-secondary/80 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[14px] [&_a]:text-x0-purple dark:[&_a]:text-x0-lavender [&_a]:underline">
+        <Content />
+      </div>
+
+      <!-- Media Attachment Card -->
+      <StatusMedia media={media} eager={true} class="mt-4" />
+
+      <!-- Tags -->
+      {status.data.tags.length > 0 && (
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          {status.data.tags.map((tag) => (
+            <a
+              href={`/tags/${encodeURIComponent(tag)}`}
+              class="rounded-full bg-secondary/75 px-2.5 py-0.5 font-mono text-xs text-x0-purple dark:text-x0-lavender hover:bg-x0-purple/15"
+            >
+              #{tag}
+            </a>
+          ))}
+        </div>
+      )}
+
+      <!-- Embedded Link Preview Cards -->
+      {(status.data.linkUrl || relatedDoc || relatedPost || backlinkPosts.length > 0) && (
+        <div class="mt-5 space-y-2.5">
+          {status.data.linkUrl && (
+            <a
+              href={status.data.linkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block rounded-2xl border border-border bg-card/80 p-4 transition-colors hover:border-x0-purple/50"
+            >
+              <div class="flex items-center justify-between font-mono text-xs text-muted-foreground">
+                <span class="font-semibold text-x0-purple dark:text-x0-lavender">{status.data.linkDomain ?? 'github.com'}</span>
+                <span>Repository ↗</span>
+              </div>
+              <p class="mt-1 text-sm font-semibold text-foreground">
+                {status.data.linkTitle ?? status.data.linkUrl}
+              </p>
+            </a>
+          )}
+
+          {relatedDoc && (
+            <a
+              href={`/docs/${relatedDoc.slug}`}
+              class="block rounded-2xl border border-border bg-card/80 p-4 transition-colors hover:border-x0-pink/50"
+            >
+              <span class="font-mono text-[11px] font-semibold uppercase text-x0-pink">
+                Reference Doc · {relatedDoc.data.category}
+              </span>
+              <h2 class="mt-1 font-semibold text-sm text-foreground">{relatedDoc.data.title}</h2>
+              <p class="mt-1 text-xs text-muted-foreground">{relatedDoc.data.description}</p>
+            </a>
+          )}
+
+          {relatedPost && (
+            <a
+              href={`/blog/${relatedPost.slug}`}
+              class="block rounded-2xl border border-border bg-card/80 p-4 transition-colors hover:border-x0-purple/50"
+            >
+              <span class="font-mono text-[11px] font-semibold uppercase text-[#7c3aed] dark:text-[#c084fc]">
+                Blog Article
+              </span>
+              <h2 class="mt-1 font-semibold text-sm text-foreground">{relatedPost.data.title}</h2>
+              <p class="mt-1 text-xs text-muted-foreground">{relatedPost.data.description}</p>
+            </a>
+          )}
+
+          {backlinkPosts
+            .filter((bp) => bp.slug !== relatedPost?.slug)
+            .map((bp) => (
+              <a
+                href={`/blog/${bp.slug}`}
+                class="block rounded-2xl border border-border bg-card/80 p-4 transition-colors hover:border-x0-orange/50"
+              >
+                <span class="font-mono text-[11px] font-semibold uppercase text-x0-orange">
+                  Referenced In Article
+                </span>
+                <h2 class="mt-1 font-semibold text-sm text-foreground">{bp.data.title}</h2>
+                <p class="mt-1 text-xs text-muted-foreground">{bp.data.description}</p>
+              </a>
+            ))}
+        </div>
+      )}
+
+      <!-- Timestamp & Metrics Line -->
+      <div class="mt-5 flex flex-wrap items-center gap-2 border-y border-border py-3 font-mono text-xs text-muted-foreground">
+        <time datetime={status.data.pubDate.toISOString()}>
+          {timeStr} UTC · {formatDate(status.data.pubDate, 'short')}
+        </time>
+        <span>·</span>
+        <span>{charCount} chars · {stats.wordCount} words</span>
+      </div>
+
+      <!-- Action Bar -->
+      <div class="flex items-center justify-between pt-3 text-xs text-muted-foreground">
+        <button
+          type="button"
+          id="quote-single-status-btn"
+          data-quote-markdown={quoteMarkdown}
+          class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono transition-colors hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400"
+        >
+          Quote
+        </button>
+        <button
+          type="button"
+          id="copy-single-status-btn"
+          class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono transition-colors hover:bg-x0-pink/10 hover:text-x0-pink"
+        >
+          Copy link
+        </button>
+        <span class="font-mono text-x0-orange">#{status.data.shortId}</span>
+      </div>
+    </article>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const copyBtn = document.getElementById('copy-single-status-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            const prev = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+              copyBtn.textContent = prev;
+            }, 1500);
+          } catch {
+            // ignore
+          }
+        });
+      }
+
+      const quoteBtn = document.getElementById('quote-single-status-btn');
+      if (quoteBtn) {
+        quoteBtn.addEventListener('click', async () => {
+          const quote = quoteBtn.getAttribute('data-quote-markdown');
+          if (!quote) return;
+          try {
+            await navigator.clipboard.writeText(quote);
+            const prev = quoteBtn.textContent;
+            quoteBtn.textContent = 'Quoted!';
+            setTimeout(() => {
+              quoteBtn.textContent = prev;
+            }, 1500);
+          } catch {
+            // ignore
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

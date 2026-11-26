@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Terraform Topological DAG Wave Execution">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d0717"/>
+      <stop offset="50%" stop-color="#1e1035"/>
+      <stop offset="100%" stop-color="#130924"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="50%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="315" r="280" fill="#a855f7" fill-opacity="0.09"/>
+
+  <text x="96" y="104" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">YAML STACK TOPOLOGY // -40% DEPLOY TIME</text>
+  <text x="96" y="144" fill="#ffffff" font-family="Inter, sans-serif" font-size="30" font-weight="700">Topological Wave Orchestration</text>
+
+  <!-- Edges -->
+  <path d="M 330 250 C 400 250, 410 250, 470 250" stroke="url(#edge)" stroke-width="3" fill="none"/>
+  <path d="M 330 250 C 400 250, 410 410, 470 410" stroke="url(#edge)" stroke-width="3" fill="none"/>
+  <path d="M 330 410 C 400 410, 410 250, 470 250" stroke="url(#edge)" stroke-width="3" fill="none"/>
+  <path d="M 330 410 C 400 410, 410 410, 470 410" stroke="url(#edge)" stroke-width="3" fill="none"/>
+
+  <path d="M 710 250 C 780 250, 790 250, 850 250" stroke="url(#edge)" stroke-width="3" fill="none"/>
+  <path d="M 710 250 C 780 250, 790 410, 850 410" stroke="url(#edge)" stroke-width="3" fill="none"/>
+  <path d="M 710 410 C 780 410, 790 250, 850 250" stroke="url(#edge)" stroke-width="3" fill="none"/>
+  <path d="M 710 410 C 780 410, 790 410, 850 410" stroke="url(#edge)" stroke-width="3" fill="none"/>
+
+  <!-- Wave 1 -->
+  <text x="210" y="192" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">WAVE 1: FOUNDATION</text>
+  <rect x="96" y="210" width="234" height="80" rx="14" fill="#1e1035" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="213" y="256" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">network-hub</text>
+  <rect x="96" y="370" width="234" height="80" rx="14" fill="#1e1035" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="213" y="416" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">kms-vault</text>
+
+  <!-- Wave 2 -->
+  <text x="590" y="192" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">WAVE 2: DATA PLANE</text>
+  <rect x="470" y="210" width="240" height="80" rx="14" fill="#1e1035" stroke="#ec4899" stroke-width="2"/>
+  <text x="590" y="256" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">sql-primary</text>
+  <rect x="470" y="370" width="240" height="80" rx="14" fill="#1e1035" stroke="#ec4899" stroke-width="2"/>
+  <text x="590" y="416" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">redis-cluster</text>
+
+  <!-- Wave 3 -->
+  <text x="970" y="192" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">WAVE 3: COMPUTE &amp; EDGE</text>
+  <rect x="850" y="210" width="244" height="80" rx="14" fill="#1e1035" stroke="#f97316" stroke-width="2"/>
+  <text x="972" y="256" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">aks-workload</text>
+  <rect x="850" y="370" width="244" height="80" rx="14" fill="#1e1035" stroke="#f97316" stroke-width="2"/>
+  <text x="972" y="416" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">frontdoor-waf</text>
+
+  <!-- Direction Footer -->
+  <rect x="96" y="498" width="998" height="54" rx="12" fill="#130a24" stroke="#8b5cf6" stroke-opacity="0.35"/>
+  <text x="595" y="530" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">
+    PROVISION: Wave 1 -> Wave 2 -> Wave 3   |   DR TEARDOWN: Wave 3 -> Wave 2 -> Wave 1
+  </text>
+</svg>

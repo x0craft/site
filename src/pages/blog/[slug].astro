@@ -1,0 +1,55 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BlogPostLayout from '@layouts/BlogPostLayout.astro';
+import { getReadingStats } from '@lib/utils';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const sorted = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+  return sorted.map((post, index) => ({
+    params: { slug: post.slug },
+    props: {
+      post,
+      nextPost: index > 0 ? sorted[index - 1] : null,
+      prevPost: index < sorted.length - 1 ? sorted[index + 1] : null,
+    },
+  }));
+};
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  prevPost: CollectionEntry<'blog'> | null;
+  nextPost: CollectionEntry<'blog'> | null;
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { Content, headings } = await post.render();
+const readingStats = getReadingStats(post.body);
+
+const allDocs = await getCollection('docs');
+const allStatuses = await getCollection('statuses');
+
+const docRefIds = new Set(post.data.referencedDocs ?? []);
+const referencedDocs = allDocs.filter(
+  (doc) => docRefIds.has(doc.slug) || docRefIds.has(doc.id)
+);
+
+const statusRefIds = new Set(post.data.referencedStatuses ?? []);
+const referencedStatuses = allStatuses.filter(
+  (s) => statusRefIds.has(s.data.shortId) || statusRefIds.has(s.slug)
+);
+---
+
+<BlogPostLayout
+  post={post}
+  headings={headings}
+  readingStats={readingStats}
+  referencedDocs={referencedDocs}
+  referencedStatuses={referencedStatuses}
+  prevPost={prevPost}
+  nextPost={nextPost}
+>
+  <Content />
+</BlogPostLayout>

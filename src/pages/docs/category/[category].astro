@@ -1,0 +1,213 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { groupDocsByCategory, type DocCategoryGroup } from '@lib/docs';
+import { formatDate, getReadingStats } from '@lib/utils';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const docs = await getCollection('docs');
+  const allGroups = groupDocsByCategory(docs);
+
+  return allGroups.map((group) => ({
+    params: { category: group.slug },
+    props: { group, allGroups },
+  }));
+};
+
+interface Props {
+  group: DocCategoryGroup;
+  allGroups: DocCategoryGroup[];
+}
+
+const { group, allGroups } = Astro.props;
+---
+
+<BaseLayout
+  title={`${group.name} — Reference Docs`}
+  description={group.meta.description}
+>
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+      <a href="/" class="hover:text-foreground transition-colors">~</a>
+      <span>/</span>
+      <a href="/docs" class="hover:text-foreground transition-colors">docs</a>
+      <span>/</span>
+      <span class="text-x0-pink font-medium">{group.name}</span>
+    </nav>
+
+    <!-- Mobile Category Switcher -->
+    <div class="lg:hidden mb-6 flex flex-wrap gap-2">
+      <a
+        href="/docs"
+        class="rounded-full border border-border bg-card px-3 py-1 font-mono text-xs font-medium text-muted-foreground hover:text-foreground"
+      >
+        ← All Categories
+      </a>
+      {allGroups.map((cat) => {
+        const isCurrent = cat.slug === group.slug;
+        return (
+          <a
+            href={`/docs/category/${cat.slug}`}
+            aria-current={isCurrent ? 'page' : undefined}
+            class={`rounded-full px-3 py-1 font-mono text-xs font-semibold transition-colors ${
+              isCurrent
+                ? 'bg-x0-gradient text-white shadow-sm'
+                : 'border border-border bg-card text-muted-foreground hover:border-x0-pink/50 hover:text-foreground'
+            }`}
+          >
+            {cat.name} ({cat.docs.length})
+          </a>
+        );
+      })}
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+      <!-- Left Sidebar Category Switcher -->
+      <aside class="hidden lg:block lg:col-span-3">
+        <div class="sticky top-24 space-y-4 rounded-xl border border-border bg-card/75 p-4 backdrop-blur-sm shadow-sm">
+          <div class="flex items-center justify-between border-b border-border/70 pb-3">
+            <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Categories
+            </h2>
+            <a href="/docs" class="font-mono text-[11px] text-x0-pink hover:underline">
+              Index ↗
+            </a>
+          </div>
+
+          <nav aria-label="Reference doc categories" class="space-y-1">
+            {allGroups.map((cat) => {
+              const isCurrent = cat.slug === group.slug;
+              return (
+                <a
+                  href={`/docs/category/${cat.slug}`}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  class={`flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors ${
+                    isCurrent
+                      ? 'bg-x0-purple/15 font-semibold text-foreground border-l-2 border-x0-pink'
+                      : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
+                  }`}
+                >
+                  <span class="truncate">{cat.name}</span>
+                  <span class="rounded-full bg-secondary px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+                    {cat.docs.length}
+                  </span>
+                </a>
+              );
+            })}
+          </nav>
+
+          <div class="border-t border-border/70 pt-3">
+            <a
+              href="/docs"
+              class="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-foreground"
+            >
+              ← All Categories
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Category Overview & Docs List -->
+      <div class="min-w-0 lg:col-span-9 space-y-8">
+        <header class="rounded-2xl border border-border bg-card/80 p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span
+                class={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${group.meta.iconBgClass} ${group.meta.iconTextClass}`}
+                aria-hidden="true"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="h-5 w-5"
+                >
+                  <path d={group.meta.iconPath} />
+                </svg>
+              </span>
+              <div>
+                <p class="font-mono text-xs font-semibold uppercase tracking-widest text-x0-pink">
+                  {group.meta.code} // Reference Category
+                </p>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+                  {group.name}
+                </h1>
+              </div>
+            </div>
+
+            <span class={`rounded-full border px-3 py-1 font-mono text-xs font-semibold ${group.meta.badgeClass}`}>
+              {group.docs.length} {group.docs.length === 1 ? 'reference doc' : 'reference docs'}
+            </span>
+          </div>
+
+          <p class="mt-4 max-w-3xl text-sm sm:text-base leading-relaxed text-muted-foreground">
+            {group.meta.description}
+          </p>
+        </header>
+
+        <!-- Full Doc Cards -->
+        <div class="grid gap-5">
+          {group.docs.map((doc) => {
+            const stats = getReadingStats(doc.body);
+            return (
+              <article class="group rounded-2xl border border-border bg-card/85 p-6 transition-all hover:-translate-y-0.5 hover:border-x0-pink/50 hover:shadow-lg hover:shadow-x0-pink/10">
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${group.meta.badgeClass}`}>
+                      {doc.data.category}
+                    </span>
+                    <span>•</span>
+                    <span>{stats.wordCount.toLocaleString('en-US')} words</span>
+                    <span>•</span>
+                    <span class="text-x0-orange font-medium">{stats.text}</span>
+                  </div>
+                  <time datetime={(doc.data.updatedDate ?? doc.data.pubDate).toISOString()}>
+                    {doc.data.updatedDate ? `Updated ${formatDate(doc.data.updatedDate)}` : formatDate(doc.data.pubDate)}
+                  </time>
+                </div>
+
+                <h2 class="mt-3 text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+                  <a
+                    href={`/docs/${doc.slug}`}
+                    class="hover:text-x0-purple dark:hover:text-x0-lavender transition-colors"
+                  >
+                    {doc.data.title}
+                  </a>
+                </h2>
+
+                <p class="mt-2 text-sm sm:text-base leading-relaxed text-muted-foreground">
+                  {doc.data.description}
+                </p>
+
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4">
+                  <div class="flex flex-wrap gap-1.5">
+                    {doc.data.tags.map((tag) => (
+                      <a
+                        href={`/tags/${encodeURIComponent(tag)}`}
+                        class="rounded-md bg-secondary/80 px-2 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-x0-purple/15 hover:text-foreground"
+                      >
+                        #{tag}
+                      </a>
+                    ))}
+                  </div>
+                  <a
+                    href={`/docs/${doc.slug}`}
+                    class="font-mono text-xs font-semibold text-x0-pink hover:underline"
+                  >
+                    Read reference doc →
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

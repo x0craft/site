@@ -1,0 +1,134 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { formatDate, getReadingStats } from '@lib/utils';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const docs = await getCollection('docs');
+  const statuses = await getCollection('statuses');
+
+  const tagSet = new Set<string>();
+  for (const p of posts) p.data.tags.forEach((t) => tagSet.add(t));
+  for (const d of docs) d.data.tags.forEach((t) => tagSet.add(t));
+  for (const s of statuses) s.data.tags.forEach((t) => tagSet.add(t));
+
+  return Array.from(tagSet).map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts
+        .filter((p) => p.data.tags.includes(tag))
+        .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()),
+      docs: docs
+        .filter((d) => d.data.tags.includes(tag))
+        .sort((a, b) => a.data.order - b.data.order),
+      statuses: statuses
+        .filter((s) => s.data.tags.includes(tag))
+        .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()),
+    },
+  }));
+};
+
+const { tag, posts, docs, statuses } = Astro.props;
+const totalMatches = posts.length + docs.length + statuses.length;
+---
+
+<BaseLayout
+  title={`Tag: #${tag}`}
+  description={`All blog articles, reference docs, and statuses tagged with #${tag} on x0craft.`}
+>
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mb-10 space-y-3">
+      <a href="/blog" class="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-foreground">
+        ← Back to all articles
+      </a>
+      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+        <span class="text-x0-purple dark:text-x0-lavender">#</span>{tag}
+      </h1>
+      <p class="font-mono text-xs text-muted-foreground">
+        {totalMatches} matching {totalMatches === 1 ? 'entry' : 'entries'} ({posts.length} blog, {docs.length} docs, {statuses.length} statuses)
+      </p>
+    </div>
+
+    <div class="space-y-12">
+      {posts.length > 0 && (
+        <div class="space-y-4">
+          <h2 class="font-mono text-sm font-bold uppercase tracking-wider text-x0-purple dark:text-x0-lavender">
+            Blog Articles ({posts.length})
+          </h2>
+          <div class="grid gap-4">
+            {posts.map((post) => {
+              const stats = getReadingStats(post.body);
+              return (
+                <a
+                  href={`/blog/${post.slug}`}
+                  class="group block rounded-xl border border-border bg-card/80 p-5 transition-all hover:-translate-y-0.5 hover:border-x0-purple/50"
+                >
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+                    <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                    <span>•</span>
+                    <span>{stats.wordCount.toLocaleString('en-US')} words</span>
+                    <span>•</span>
+                    <span class="text-x0-orange">{stats.text}</span>
+                  </div>
+                  <h3 class="mt-2 text-lg font-bold text-foreground group-hover:text-x0-purple dark:group-hover:text-x0-lavender">
+                    {post.data.title}
+                  </h3>
+                  <p class="mt-1 text-sm text-muted-foreground line-clamp-2">{post.data.description}</p>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {docs.length > 0 && (
+        <div class="space-y-4">
+          <h2 class="font-mono text-sm font-bold uppercase tracking-wider text-x0-pink">
+            Reference Docs ({docs.length})
+          </h2>
+          <div class="grid gap-4 sm:grid-cols-2">
+            {docs.map((doc) => (
+              <a
+                href={`/docs/${doc.slug}`}
+                class="group block rounded-xl border border-border bg-card/80 p-5 transition-all hover:-translate-y-0.5 hover:border-x0-pink/50"
+              >
+                <span class="rounded-full border border-x0-pink/35 bg-x0-pink/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#be185d] dark:text-[#f472b6]">
+                  {doc.data.category}
+                </span>
+                <h3 class="mt-2 text-base font-bold text-foreground group-hover:text-x0-pink">
+                  {doc.data.title}
+                </h3>
+                <p class="mt-1 text-xs text-muted-foreground line-clamp-2">{doc.data.description}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {statuses.length > 0 && (
+        <div class="space-y-4">
+          <h2 class="font-mono text-sm font-bold uppercase tracking-wider text-x0-orange">
+            Micro Statuses ({statuses.length})
+          </h2>
+          <div class="grid gap-4">
+            {statuses.map((status) => (
+              <a
+                href={`/s/${status.data.shortId}`}
+                class="group block rounded-xl border border-border bg-card/80 p-5 transition-all hover:-translate-y-0.5 hover:border-x0-orange/50"
+              >
+                <div class="flex items-center justify-between font-mono text-xs text-muted-foreground">
+                  <span class="text-x0-orange font-semibold">/s/{status.data.shortId}</span>
+                  <time datetime={status.data.pubDate.toISOString()}>{formatDate(status.data.pubDate)}</time>
+                </div>
+                <p class="mt-2 text-sm text-foreground line-clamp-3">{status.body.trim()}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

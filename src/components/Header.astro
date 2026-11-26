@@ -1,0 +1,143 @@
+---
+import Logo from '@components/brand/Logo.astro';
+import SearchModal from '@components/SearchModal.svelte';
+import ThemeToggle from '@components/ThemeToggle.svelte';
+
+const pathname = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/blog', label: 'Blog', match: (p: string) => p.startsWith('/blog') || p.startsWith('/tags') },
+  { href: '/s', label: 'Statuses', match: (p: string) => p === '/s' || p.startsWith('/s/') },
+  { href: '/docs', label: 'Docs', match: (p: string) => p.startsWith('/docs') },
+  { href: '/projects', label: 'Projects', match: (p: string) => p.startsWith('/projects') },
+  { href: '/cv', label: 'CV', match: (p: string) => p.startsWith('/cv') },
+  { href: '/about', label: 'About', match: (p: string) => p.startsWith('/about') },
+];
+---
+
+<header class="sticky top-0 z-40 w-full border-b border-border/80 bg-background/85 backdrop-blur-md print:hidden">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <!-- Brand Logo -->
+    <a href="/" class="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg">
+      <Logo size="sm" />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+      {navLinks.map((link) => {
+        const active = link.match(pathname);
+        return (
+          <a
+            href={link.href}
+            class={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+              active
+                ? 'bg-x0-purple/15 text-[#7c3aed] dark:text-[#c084fc]'
+                : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
+            }`}
+            aria-current={active ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2">
+      <SearchModal client:load mode="modal" />
+      <ThemeToggle client:load />
+
+      <a
+        href="/rss.xml"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card/70 text-muted-foreground transition-colors hover:border-x0-orange/50 hover:text-x0-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        aria-label="RSS Feed"
+        title="RSS Feed"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-4 w-4"
+          aria-hidden="true"
+        >
+          <path d="M4 11a9 9 0 0 1 9 9" />
+          <path d="M4 4a16 16 0 0 1 16 16" />
+          <circle cx="5" cy="19" r="1" />
+        </svg>
+      </a>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-lg border border-border bg-card/70 text-foreground hover:bg-accent"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-4 w-4"
+          aria-hidden="true"
+        >
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden md:hidden border-t border-border bg-background/95 px-4 py-3 backdrop-blur-md"
+  >
+    <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+      {navLinks.map((link) => {
+        const active = link.match(pathname);
+        return (
+          <a
+            href={link.href}
+            class={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+              active
+                ? 'bg-x0-purple/15 text-[#7c3aed] dark:text-[#c084fc]'
+                : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
+            }`}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+      <a
+        href="/search"
+        class="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+      >
+        Search
+      </a>
+    </nav>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const btn = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', () => {
+          const isHidden = drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+    })();
+  </script>
+</header>

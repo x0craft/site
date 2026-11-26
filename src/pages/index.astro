@@ -1,0 +1,391 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AnimeAvatar from '@components/brand/AnimeAvatar.astro';
+import StatusMedia from '@components/StatusMedia.astro';
+import { projects } from '@data/projects';
+import { formatDate, getReadingStats, getStatusMedia } from '@lib/utils';
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const sortedPosts = allPosts.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const featuredOrRecentPosts = [
+  ...sortedPosts.filter((p) => p.data.featured),
+  ...sortedPosts.filter((p) => !p.data.featured),
+].slice(0, 4);
+
+const allStatuses = await getCollection('statuses');
+const latestStatuses = await Promise.all(
+  allStatuses
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+    .slice(0, 3)
+    .map(async (status) => {
+      const { Content } = await status.render();
+      const media = getStatusMedia(status.data);
+      return { status, Content, media, hasMedia: media.length > 0 };
+    })
+);
+
+const allDocs = await getCollection('docs');
+const recentDocs = allDocs
+  .sort((a, b) => (b.data.updatedDate ?? b.data.pubDate).valueOf() - (a.data.updatedDate ?? a.data.pubDate).valueOf())
+  .slice(0, 4);
+
+const featuredProjects = projects.slice(0, 3);
+
+const quickStats = [
+  { value: '20+ Yrs', label: 'Experience', accent: 'text-[#9333ea] dark:text-[#c084fc]' },
+  { value: '0 Breaches', label: 'As CISO (12 Yrs)', accent: 'text-x0-pink' },
+  { value: '~30%', label: 'Cloud FinOps Savings', accent: 'text-x0-orange' },
+  { value: 'SOC 2 Type II', label: 'Ran Multiple Successful Audits', accent: 'text-emerald-600 dark:text-emerald-400' },
+];
+---
+
+<BaseLayout
+  title="x0craft — 0x00 // Null Craft"
+  description="Principal / Staff Engineer — Cloud Infrastructure, Platform & Security. Technical deep dives, reference docs, statuses, and engineering portfolio."
+>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-border/70">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-x0-purple/35 bg-x0-purple/10 px-3.5 py-1 font-mono text-xs font-semibold">
+            <span class="h-2 w-2 rounded-full bg-x0-gradient animate-pulse"></span>
+            <span class="text-[#7c3aed] dark:text-[#c084fc]">\x0</span>
+            <span class="text-muted-foreground">/</span>
+            <span class="text-x0-pink">0x00</span>
+            <span class="text-muted-foreground">—</span>
+            <span class="text-foreground">Null Craft</span>
+          </div>
+
+          <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+            <span class="text-x0-gradient">x0craft</span>
+            <span class="block mt-2 text-2xl sm:text-3xl lg:text-[2.15rem] font-bold text-foreground">
+              Principal / Staff Engineer — Cloud Infrastructure, Platform &amp; Security
+            </span>
+          </h1>
+
+          <p class="max-w-2xl text-base sm:text-lg leading-relaxed text-muted-foreground">
+            Notes from two decades of building production software, scaling multi-tenant Azure &amp; AWS platforms,
+            leading SOC 2 Type II &amp; CIS enclave security, and crafting deterministic Terraform and AI-agent-ready tooling.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="/blog"
+              class="inline-flex items-center gap-2 rounded-xl bg-x0-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-x0-purple/25 transition-transform hover:-translate-y-0.5"
+            >
+              Read the Blog
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/cv"
+              class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-x0-purple/50 hover:bg-accent"
+            >
+              View CV
+            </a>
+            <a
+              href="/projects"
+              class="inline-flex items-center gap-2 rounded-xl border border-border bg-card/60 px-5 py-2.5 text-sm font-semibold text-muted-foreground transition-colors hover:border-x0-orange/50 hover:text-foreground"
+            >
+              Explore Projects
+            </a>
+          </div>
+        </div>
+
+        <!-- Anime Avatar Showcase -->
+        <div class="lg:col-span-4 flex flex-col items-center lg:items-end">
+          <div class="relative rounded-3xl border border-border bg-card/60 p-6 backdrop-blur-sm shadow-xl shadow-x0-purple/10 flex flex-col items-center text-center">
+            <AnimeAvatar size="xl" showStatusDot={true} />
+            <div class="mt-4 space-y-1">
+              <p class="font-mono text-base font-bold text-foreground">@x0craft</p>
+              <p class="font-mono text-xs text-muted-foreground">0x00 // Null Craft</p>
+            </div>
+            <div class="mt-4 flex flex-wrap justify-center gap-1.5 font-mono text-[11px]">
+              <span class="rounded-full border border-x0-purple/30 bg-x0-purple/10 px-2.5 py-0.5 text-[#7c3aed] dark:text-[#c084fc]">
+                Cloud / FinOps
+              </span>
+              <span class="rounded-full border border-x0-pink/30 bg-x0-pink/10 px-2.5 py-0.5 text-[#be185d] dark:text-[#f472b6]">
+                CISO / Security
+              </span>
+              <span class="rounded-full border border-x0-orange/30 bg-x0-orange/10 px-2.5 py-0.5 text-[#c2410c] dark:text-[#fb923c]">
+                Terraform / Go
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Strip -->
+      <div class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        {quickStats.map((stat) => (
+          <div class="rounded-2xl border border-border bg-card/75 px-4 py-4 backdrop-blur-sm">
+            <p class={`font-mono text-xl sm:text-2xl font-extrabold tracking-tight ${stat.accent}`}>
+              {stat.value}
+            </p>
+            <p class="mt-1 text-xs sm:text-sm text-muted-foreground">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Micro Statuses -->
+  <section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+    <div class="mb-6 flex items-center justify-between gap-4">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-x0-orange">
+          0x01 // Micro Feed
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight">Latest Statuses</h2>
+      </div>
+      <a href="/s" class="font-mono text-xs font-semibold text-x0-orange hover:underline">
+        All Statuses →
+      </a>
+    </div>
+
+    <div class="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card/80">
+      {latestStatuses.map(({ status, Content, media, hasMedia }) => (
+        <article class="flex gap-3 px-4 py-4 transition-colors hover:bg-accent/35 sm:px-5">
+          <div class="shrink-0">
+            <AnimeAvatar size="sm" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-sm font-bold text-foreground">x0craft</span>
+                <span class="inline-flex items-center rounded-full bg-x0-gradient px-1.5 py-[1px] font-mono text-[9px] font-bold text-white">
+                  \x0
+                </span>
+                <span class="font-mono text-xs text-muted-foreground">@x0craft</span>
+                <span class="text-xs text-muted-foreground" aria-hidden="true">·</span>
+                <time datetime={status.data.pubDate.toISOString()} class="font-mono text-xs text-muted-foreground">
+                  {formatDate(status.data.pubDate)}
+                </time>
+              </div>
+              <div class="flex items-center gap-2">
+                {hasMedia && (
+                  <span class="inline-flex items-center gap-1 rounded-full border border-x0-purple/35 bg-x0-purple/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#7c3aed] dark:text-[#c084fc]">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true">
+                      <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                      <circle cx="9" cy="9" r="2" />
+                      <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                    </svg>
+                    Media
+                  </span>
+                )}
+                <a
+                  href={`/s/${status.data.shortId}`}
+                  class="font-mono text-xs font-semibold text-x0-orange hover:underline"
+                >
+                  /s/{status.data.shortId} →
+                </a>
+              </div>
+            </div>
+            <div class="mt-1.5 text-sm leading-relaxed text-foreground [&>p]:mb-1.5 [&>p:last-child]:mb-0 [&_code]:rounded [&_code]:bg-secondary/80 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_a]:text-x0-purple dark:[&_a]:text-x0-lavender [&_a]:underline">
+              <Content />
+            </div>
+            <StatusMedia media={media} href={`/s/${status.data.shortId}`} class="mt-3 max-w-xl" />
+            <div class="mt-2.5 flex flex-wrap items-center gap-2">
+              {status.data.tags.slice(0, 4).map((tag) => (
+                <a
+                  href={`/tags/${encodeURIComponent(tag)}`}
+                  class="rounded-full bg-secondary/80 px-2 py-0.5 font-mono text-[11px] text-x0-purple dark:text-x0-lavender hover:bg-x0-purple/15"
+                >
+                  #{tag}
+                </a>
+              ))}
+              {status.data.linkUrl && (
+                <a
+                  href={status.data.linkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ml-auto inline-flex items-center gap-1 rounded-full border border-border bg-background/70 px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground hover:border-x0-purple/50 hover:text-foreground"
+                >
+                  {status.data.linkDomain ?? 'github.com'} ↗
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Featured & Recent Blog Articles -->
+  <section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+    <div class="mb-6 flex items-center justify-between gap-4">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-x0-purple dark:text-x0-lavender">
+          0x02 // Deep Dives
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight">Featured &amp; Recent Articles</h2>
+      </div>
+      <a href="/blog" class="font-mono text-xs font-semibold text-x0-purple dark:text-x0-lavender hover:underline">
+        View All Posts →
+      </a>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      {featuredOrRecentPosts.map((post) => {
+        const stats = getReadingStats(post.body);
+        return (
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card/85 transition-all hover:-translate-y-0.5 hover:border-x0-purple/50 hover:shadow-lg hover:shadow-x0-purple/10">
+            {post.data.heroImage && (
+              <a href={`/blog/${post.slug}`} class="aspect-[16/9] w-full overflow-hidden bg-secondary/40">
+                <img
+                  src={post.data.heroImage}
+                  alt={post.data.HeroCaption ?? post.data.title}
+                  class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </a>
+            )}
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+                  <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                  <span>•</span>
+                  <span>{stats.wordCount.toLocaleString('en-US')} words</span>
+                  <span>•</span>
+                  <span class="text-x0-orange">{stats.text}</span>
+                </div>
+                <h3 class="mt-2.5 text-xl font-bold tracking-tight text-foreground">
+                  <a href={`/blog/${post.slug}`} class="hover:text-x0-purple dark:hover:text-x0-lavender">
+                    {post.data.title}
+                  </a>
+                </h3>
+                <p class="mt-2 text-sm text-muted-foreground line-clamp-3">
+                  {post.data.description}
+                </p>
+              </div>
+              <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3">
+                <div class="flex flex-wrap gap-1.5">
+                  {post.data.tags.slice(0, 3).map((tag) => (
+                    <a
+                      href={`/tags/${encodeURIComponent(tag)}`}
+                      class="rounded bg-secondary/80 px-2 py-0.5 font-mono text-[11px] text-muted-foreground hover:text-foreground"
+                    >
+                      #{tag}
+                    </a>
+                  ))}
+                </div>
+                <a
+                  href={`/blog/${post.slug}`}
+                  class="font-mono text-xs font-semibold text-x0-purple dark:text-x0-lavender hover:underline"
+                >
+                  Read →
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Reference Docs & Featured Projects -->
+  <section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <!-- Reference Docs -->
+      <div>
+        <div class="mb-5 flex items-center justify-between">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-x0-pink">
+              0x03 // Reference
+            </p>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight">Reference Docs</h2>
+          </div>
+          <a href="/docs" class="font-mono text-xs font-semibold text-x0-pink hover:underline">
+            All Docs →
+          </a>
+        </div>
+
+        <div class="space-y-3">
+          {recentDocs.map((doc) => {
+            const stats = getReadingStats(doc.body);
+            return (
+              <a
+                href={`/docs/${doc.slug}`}
+                class="group block rounded-xl border border-border bg-card/80 p-4 transition-all hover:border-x0-pink/50"
+              >
+                <div class="flex items-center justify-between font-mono text-[11px] text-muted-foreground">
+                  <span class="rounded-full border border-x0-pink/35 bg-x0-pink/10 px-2 py-0.5 font-semibold text-[#be185d] dark:text-[#f472b6]">
+                    {doc.data.category}
+                  </span>
+                  <span>{stats.text}</span>
+                </div>
+                <h3 class="mt-2 font-bold text-foreground group-hover:text-x0-pink">
+                  {doc.data.title}
+                </h3>
+                <p class="mt-1 text-xs text-muted-foreground line-clamp-2">
+                  {doc.data.description}
+                </p>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Featured Projects -->
+      <div>
+        <div class="mb-5 flex items-center justify-between">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-x0-purple dark:text-x0-lavender">
+              0x04 // Systems
+            </p>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight">Featured Projects</h2>
+          </div>
+          <a href="/projects" class="font-mono text-xs font-semibold text-x0-purple dark:text-x0-lavender hover:underline">
+            All Projects →
+          </a>
+        </div>
+
+        <div class="space-y-3">
+          {featuredProjects.map((project) => (
+            <article class="group rounded-xl border border-border bg-card/80 p-4 transition-all hover:border-x0-purple/50">
+              <div class="flex items-center justify-between gap-2">
+                <a
+                  href={`/projects#${project.slug}`}
+                  class="font-mono text-sm font-bold text-foreground hover:text-x0-purple dark:hover:text-x0-lavender"
+                >
+                  {project.name}
+                </a>
+                <span class="rounded-full border border-x0-purple/30 bg-x0-purple/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#7c3aed] dark:text-[#c084fc]">
+                  {project.status}
+                </span>
+              </div>
+              <p class="mt-1 text-xs font-medium text-foreground/90">{project.tagline}</p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                {project.metrics.slice(0, 3).map((metric) => (
+                  <span class="rounded bg-secondary/80 px-2 py-0.5 font-mono text-[11px] text-x0-orange">
+                    {metric}
+                  </span>
+                ))}
+              </div>
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-2.5 font-mono text-[11px]">
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 rounded-md border border-x0-purple/35 bg-x0-purple/10 px-2.5 py-1 font-semibold text-[#7c3aed] dark:text-[#c084fc] transition-colors hover:border-x0-orange/50 hover:text-foreground"
+                >
+                  GitHub Repository ↗
+                </a>
+                <a
+                  href={`/projects#${project.slug}`}
+                  class="font-semibold text-muted-foreground hover:text-foreground"
+                >
+                  Details →
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

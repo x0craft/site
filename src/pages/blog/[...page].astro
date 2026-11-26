@@ -1,0 +1,240 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { formatDate, getReadingStats } from '@lib/utils';
+
+export const getStaticPaths: GetStaticPaths = async ({ paginate }) => {
+  const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+  const sortedPosts = allPosts.sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+
+  const tagCounts = new Map<string, number>();
+  for (const post of sortedPosts) {
+    for (const tag of post.data.tags) {
+      tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+    }
+  }
+  const allTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
+
+  return paginate(sortedPosts, {
+    pageSize: 5,
+    props: { allTags, totalCount: sortedPosts.length },
+  });
+};
+
+interface Props {
+  page: Page<CollectionEntry<'blog'>>;
+  allTags: Array<[string, number]>;
+  totalCount: number;
+}
+
+const { page, allTags, totalCount } = Astro.props;
+const pageNumbers = Array.from({ length: page.lastPage }, (_, i) => i + 1);
+const pageUrlFor = (num: number) => (num === 1 ? '/blog' : `/blog/${num}`);
+---
+
+<BaseLayout
+  title={page.currentPage === 1 ? 'Blog' : `Blog — Page ${page.currentPage}`}
+  description="Engineering deep dives on cloud infrastructure, security architecture, FinOps, Terraform, and agent ergonomics."
+>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-10 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-x0-pink">
+            0x00 // Technical Writing
+          </p>
+          <h1 class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            Engineering <span class="text-x0-gradient">Blog</span>
+          </h1>
+        </div>
+        <div class="rounded-xl border border-border bg-card/70 px-4 py-2 font-mono text-xs text-muted-foreground">
+          {totalCount} {totalCount === 1 ? 'article' : 'articles'} • Page {page.currentPage} of {page.lastPage}
+        </div>
+      </div>
+
+      <p class="max-w-2xl text-sm sm:text-base text-muted-foreground">
+        Architecture postmortems, infrastructure hardening patterns, cloud cost teardowns, and production security notes.
+      </p>
+
+      <!-- Tag Filter Cloud -->
+      {allTags.length > 0 && (
+        <div class="flex flex-wrap items-center gap-2 pt-2">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground mr-1">
+            Tags:
+          </span>
+          {allTags.map(([tag, count]) => (
+            <a
+              href={`/tags/${encodeURIComponent(tag)}`}
+              class="inline-flex items-center gap-1 rounded-full border border-border bg-card/80 px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-x0-purple/50 hover:text-foreground"
+            >
+              <span class="text-x0-purple dark:text-x0-lavender">#</span>{tag}
+              <span class="text-[10px] opacity-70">({count})</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <!-- Article List -->
+    <div class="space-y-6">
+      {page.data.map((post) => {
+        const stats = getReadingStats(post.body);
+        const docRefs = post.data.referencedDocs?.length ?? 0;
+        const statusRefs = post.data.referencedStatuses?.length ?? 0;
+
+        return (
+          <article class="group overflow-hidden rounded-2xl border border-border bg-card/80 transition-all duration-200 hover:-translate-y-0.5 hover:border-x0-purple/50 hover:shadow-lg hover:shadow-x0-purple/10">
+            <div class={`grid grid-cols-1 ${post.data.heroImage ? 'md:grid-cols-12' : ''}`}>
+              {post.data.heroImage && (
+                <a
+                  href={`/blog/${post.slug}`}
+                  class="relative block aspect-[16/9] md:aspect-auto md:col-span-4 overflow-hidden bg-secondary/40"
+                >
+                  <img
+                    src={post.data.heroImage}
+                    alt={post.data.HeroCaption ?? post.data.title}
+                    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </a>
+              )}
+
+              <div class={`p-6 sm:p-7 flex flex-col justify-between ${post.data.heroImage ? 'md:col-span-8' : ''}`}>
+                <div>
+                  <!-- Meta Top -->
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs text-muted-foreground">
+                    <time datetime={post.data.pubDate.toISOString()}>
+                      {formatDate(post.data.pubDate, 'short')}
+                    </time>
+                    <span>•</span>
+                    <span>{stats.wordCount.toLocaleString('en-US')} words</span>
+                    <span>•</span>
+                    <span class="text-x0-orange font-medium">{stats.text}</span>
+                    {post.data.category && (
+                      <>
+                        <span>•</span>
+                        <span class="rounded-full border border-x0-pink/35 bg-x0-pink/10 px-2 py-0.5 text-[11px] font-semibold text-[#be185d] dark:text-[#f472b6]">
+                          {post.data.category}
+                        </span>
+                      </>
+                    )}
+                    {post.data.featured && (
+                      <span class="rounded-full border border-x0-orange/40 bg-x0-orange/15 px-2 py-0.5 text-[11px] font-semibold text-x0-orange">
+                        Featured
+                      </span>
+                    )}
+                  </div>
+
+                  <!-- Title & Description -->
+                  <h2 class="mt-3 text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+                    <a
+                      href={`/blog/${post.slug}`}
+                      class="hover:text-x0-purple dark:hover:text-x0-lavender transition-colors"
+                    >
+                      {post.data.title}
+                    </a>
+                  </h2>
+
+                  <p class="mt-2 text-sm sm:text-base leading-relaxed text-muted-foreground line-clamp-3">
+                    {post.data.description}
+                  </p>
+                </div>
+
+                <!-- Tags & Cross-Reference Indicators -->
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    {post.data.tags.map((tag) => (
+                      <a
+                        href={`/tags/${encodeURIComponent(tag)}`}
+                        class="rounded-md bg-secondary/80 px-2 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-x0-purple/15 hover:text-foreground"
+                      >
+                        #{tag}
+                      </a>
+                    ))}
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    {docRefs > 0 && (
+                      <span class="inline-flex items-center rounded-full border border-x0-pink/35 bg-x0-pink/10 px-2.5 py-0.5 font-mono text-[11px] text-[#be185d] dark:text-[#f472b6]">
+                        {docRefs} {docRefs === 1 ? 'Doc' : 'Docs'}
+                      </span>
+                    )}
+                    {statusRefs > 0 && (
+                      <span class="inline-flex items-center rounded-full border border-x0-orange/35 bg-x0-orange/10 px-2.5 py-0.5 font-mono text-[11px] text-[#c2410c] dark:text-[#fb923c]">
+                        {statusRefs} {statusRefs === 1 ? 'Status' : 'Statuses'}
+                      </span>
+                    )}
+                    <a
+                      href={`/blog/${post.slug}`}
+                      class="font-mono text-xs font-semibold text-x0-purple dark:text-x0-lavender hover:underline"
+                    >
+                      Read article →
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Pagination Controls -->
+    {page.lastPage > 1 && (
+      <nav aria-label="Blog pagination" class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">
+        <div>
+          {page.url.prev ? (
+            <a
+              href={page.url.prev}
+              class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 font-mono text-xs font-semibold text-foreground transition-colors hover:border-x0-purple/50 hover:bg-accent"
+            >
+              ← Previous
+            </a>
+          ) : (
+            <span class="inline-flex items-center gap-2 rounded-xl border border-border/50 bg-card/40 px-4 py-2 font-mono text-xs text-muted-foreground/50 cursor-not-allowed">
+              ← Previous
+            </span>
+          )}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          {pageNumbers.map((num) => {
+            const active = num === page.currentPage;
+            return (
+              <a
+                href={pageUrlFor(num)}
+                aria-current={active ? 'page' : undefined}
+                class={`inline-flex h-9 min-w-[2.25rem] items-center justify-center rounded-lg px-2.5 font-mono text-xs font-semibold transition-colors ${
+                  active
+                    ? 'bg-x0-gradient text-white shadow-sm'
+                    : 'border border-border bg-card text-muted-foreground hover:border-x0-purple/50 hover:text-foreground'
+                }`}
+              >
+                {num}
+              </a>
+            );
+          })}
+        </div>
+
+        <div>
+          {page.url.next ? (
+            <a
+              href={page.url.next}
+              class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 font-mono text-xs font-semibold text-foreground transition-colors hover:border-x0-purple/50 hover:bg-accent"
+            >
+              Next →
+            </a>
+          ) : (
+            <span class="inline-flex items-center gap-2 rounded-xl border border-border/50 bg-card/40 px-4 py-2 font-mono text-xs text-muted-foreground/50 cursor-not-allowed">
+              Next →
+            </span>
+          )}
+        </div>
+      </nav>
+    )}
+  </section>
+</BaseLayout>

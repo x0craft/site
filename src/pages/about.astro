@@ -1,0 +1,134 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About"
+  description={"The story behind x0craft (\\x0 / 0x00 — Null Craft): twenty-plus years from web design and software engineering to cloud infrastructure, CISO leadership, and open source."}
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <!-- Header -->
+    <header class="mb-10 space-y-4 border-b border-border/80 pb-8">
+      <div class="inline-flex items-center gap-2 rounded-full border border-x0-purple/35 bg-x0-purple/10 px-3.5 py-1 font-mono text-xs font-semibold">
+        <span class="h-2 w-2 rounded-full bg-x0-gradient"></span>
+        <span class="text-[#7c3aed] dark:text-[#c084fc]">{'\\x0'}</span>
+        <span class="text-muted-foreground">/</span>
+        <span class="text-x0-pink">0x00</span>
+        <span class="text-muted-foreground">—</span>
+        <span class="text-foreground">Null Craft</span>
+      </div>
+
+      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+        About <span class="text-x0-gradient">x0craft</span>
+      </h1>
+
+      <p class="font-mono text-xs sm:text-sm text-muted-foreground">
+        Principal / Staff Engineer — Cloud Infrastructure, Platform &amp; Security
+      </p>
+    </header>
+
+    <!-- Portrait + Story -->
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+      <!-- Character Portrait -->
+      <div class="md:col-span-4 md:order-2">
+        <figure class="mx-auto max-w-[280px] md:max-w-none overflow-hidden rounded-2xl border border-border bg-card/75 p-3 shadow-lg shadow-x0-purple/10">
+          <div class="aspect-square w-full overflow-hidden rounded-xl border border-border/80 bg-[#e6e6e9] dark:bg-[#05030a]">
+            <img
+              src="/assets/x0craft-standing-light.png"
+              alt="x0craft character portrait in light mode"
+              class="block dark:hidden h-full w-full object-cover object-top"
+              loading="eager"
+            />
+            <img
+              src="/assets/x0craft-standing-dark.png"
+              alt="x0craft character portrait in dark mode"
+              class="hidden dark:block h-full w-full object-cover object-top"
+              loading="eager"
+            />
+          </div>
+          <figcaption class="mt-2.5 flex items-center justify-between px-1 font-mono text-xs text-muted-foreground">
+            <span class="font-semibold text-foreground">@x0craft</span>
+            <span class="text-x0-pink">0x00 // Null Craft</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Readable Story Prose -->
+      <div class="md:col-span-8 md:order-1 space-y-5 text-base leading-relaxed text-muted-foreground">
+        <p>
+          I started out over twenty years ago on the design side of the web—graduating with a degree in
+          Media Graphics in 2002—before quickly realizing I cared far more about how the systems behind the
+          interface actually worked. That curiosity pulled me into full-stack web development at a small
+          agency, building custom websites, financial calculators, and e-commerce platforms while learning
+          how to untangle brittle legacy codebases and ship reliable software under tight constraints.
+        </p>
+
+        <p>
+          From there I moved deeper into software engineering across consulting and institutional finance.
+          In consulting—spanning federal defense and intelligence engagements under a Top Secret clearance,
+          university systems, and high-traffic platforms—I worked across Java, Ruby, Python, PHP, and C#,
+          including tracking down client-side bottlenecks that cut a heavy defense application’s load time
+          from roughly a minute down to one or two seconds. Later, at an institutional endowment management
+          firm, I built portfolio operations tooling in C# and SQL Server and replaced error-prone manual
+          schema scripts with an automated, code-first database migration workflow.
+        </p>
+
+        <p>
+          In 2014, I joined an early-stage multi-asset investment analytics SaaS startup when the whole
+          company was around five people. Over the next twelve years, that startup grew into a 100–200
+          person organization serving 100–200 enterprise institutional clients, navigating an acquisition by
+          a major global stock exchange and a later private-equity exit. Along the way I wore a lot of
+          different hats: writing backend services and cryptography glue code, running Azure and AWS
+          infrastructure, managing DevOps teams, serving as VP and Head of DevOps &amp; Infrastructure, and
+          acting as CISO—running multiple SOC 2 Type II audits with zero security breaches, hardening
+          CIS cloud enclaves, building enterprise SAML/OIDC federation, cutting monthly Azure spend by
+          roughly 30%, and breaking apart monolithic Terraform into deterministic DAG-ordered stacks.
+        </p>
+
+        <p>
+          These days I build open-source systems software and polyglot libraries under{' '}
+          <a
+            href="https://github.com/neotales"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-x0-purple dark:text-x0-lavender underline decoration-x0-pink/40 underline-offset-4 hover:decoration-x0-orange"
+          >
+            github.com/neotales
+          </a>{' '}
+          (across Rust, .NET, TypeScript/JS, Go, and Odin) and keep practical field notes, reference
+          baselines, and short engineering dispatches here under{' '}
+          <strong class="font-semibold text-foreground">x0craft</strong> (<code class="rounded bg-secondary/80 px-1.5 py-0.5 font-mono text-sm text-foreground">{'\\x0'}</code> /{' '}
+          <code class="rounded bg-secondary/80 px-1.5 py-0.5 font-mono text-sm text-foreground">0x00</code> — Null Craft):
+          a nod to the null byte boundary and the habit of stripping systems down to clear, predictable fundamentals.
+        </p>
+
+        <p class="rounded-xl border border-border bg-card/60 px-4 py-3 text-xs sm:text-sm leading-relaxed">
+          <strong class="font-semibold text-foreground">Note on anonymity:</strong> Personal names,
+          employer names, client identities, and locations are omitted across this site to respect
+          non-disclosure obligations while keeping architectural details and lessons accurate.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="/cv"
+            class="inline-flex items-center gap-2 rounded-xl bg-x0-gradient px-4 py-2 text-sm font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5"
+          >
+            View CV →
+          </a>
+          <a
+            href="/projects"
+            class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-x0-purple/50 hover:bg-accent"
+          >
+            Open-Source Projects
+          </a>
+          <a
+            href="/blog"
+            class="inline-flex items-center gap-2 rounded-xl border border-border bg-card/60 px-4 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:border-x0-pink/50 hover:text-foreground"
+          >
+            Read the Blog
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

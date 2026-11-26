@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Privacy Policy for x0craft covering static hosting on Cloudflare Pages, localStorage preferences, analytics, and advertising/monetization disclosures."
+>
+  <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mb-8 space-y-2 border-b border-border pb-6">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-x0-purple dark:text-x0-lavender">
+        0x00 // Legal &amp; Compliance
+      </p>
+      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+        Privacy <span class="text-x0-gradient">Policy</span>
+      </h1>
+      <p class="font-mono text-xs text-muted-foreground">
+        Last updated: November 25, 2026
+      </p>
+    </div>
+
+    <div class="prose dark:prose-invert max-w-none space-y-6">
+      <p>
+        <strong>x0craft</strong> (<code>0x00 // Null Craft</code>) is a static technical publication hosted on
+        Cloudflare Pages. We respect your privacy and minimize data collection by design.
+      </p>
+
+      <h2>1. Static Hosting &amp; Server Logs</h2>
+      <p>
+        This website is served via Cloudflare Pages edge infrastructure. Cloudflare may process transient network
+        metadata (such as IP address, TLS fingerprint, HTTP headers, and requested URL) solely for edge delivery,
+        DDoS mitigation, and security filtering in accordance with Cloudflare's privacy policy. x0craft does not
+        maintain a user database, user accounts, or direct server-side access logs of individual visitors.
+      </p>
+
+      <h2>2. Cookies &amp; Browser LocalStorage</h2>
+      <p>
+        x0craft does not require tracking cookies to read articles, browse reference docs, or search the site.
+        We store a single functional preference key in your browser's <code>localStorage</code>:
+      </p>
+      <ul>
+        <li>
+          <code>x0craft-theme</code>: Stores your chosen color theme (<code>dark</code> or <code>light</code>)
+          locally on your device so pages render without theme flicker. This value is never transmitted to our servers.
+        </li>
+      </ul>
+
+      <h2>3. Client-Side Search</h2>
+      <p>
+        Site search is powered by static Pagefind WebAssembly/chunk indexes and a static JSON index bundled at build
+        time. All search queries are evaluated locally inside your browser; search terms are not sent to any third-party
+        search SaaS provider.
+      </p>
+
+      <h2>4. Privacy-First Analytics</h2>
+      <p>
+        If lightweight aggregate analytics (such as Cloudflare Web Analytics) are enabled, they operate without
+        cross-site tracking cookies, without persistent device fingerprinting, and without collecting personally
+        identifiable information (PII).
+      </p>
+
+      <h2>5. Advertising, Sponsorships &amp; Affiliate Disclosures</h2>
+      <p>
+        To support ongoing technical writing and infrastructure tooling research, x0craft may participate in
+        technical sponsorships, display advertising networks, or affiliate referral programs:
+      </p>
+      <ul>
+        <li>
+          <strong>Third-Party Ad Networks:</strong> If display ads are active on select pages, third-party ad
+          providers may use standard cookies or privacy-preserving ad measurement signals subject to your browser
+          privacy settings and applicable consent mechanisms.
+        </li>
+        <li>
+          <strong>Affiliate Links:</strong> Outbound links to cloud tools, books, hardware, or developer services
+          may include affiliate tags. Clicking these links may set a referral cookie by the merchant at no extra cost
+          to you.
+        </li>
+      </ul>
+
+      <h2>6. External Links</h2>
+      <p>
+        Articles, reference docs, and statuses link to external documentation, repositories, and services. We are
+        not responsible for the privacy practices or content of external websites.
+      </p>
+
+      <h2>7. Your Rights &amp; Contact</h2>
+      <p>
+        Because x0craft does not collect or store personal user profiles, there is no personal account data retained
+        on our origin. You may clear your browser <code>localStorage</code> and cookies at any time through your
+        browser settings.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

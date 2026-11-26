@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="AI-Agent-Ready Infrastructure Repository Loop">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d0717"/>
+      <stop offset="60%" stop-color="#1e1035"/>
+      <stop offset="100%" stop-color="#0d0717"/>
+    </linearGradient>
+    <linearGradient id="x0grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="50%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="300" cy="210" r="240" fill="#8b5cf6" fill-opacity="0.12"/>
+  <circle cx="910" cy="430" r="220" fill="#f97316" fill-opacity="0.12"/>
+
+  <!-- Terminal Window -->
+  <rect x="96" y="76" width="1008" height="478" rx="20" fill="#130a24" stroke="url(#x0grad)" stroke-width="1.8"/>
+  <rect x="96" y="76" width="1008" height="48" rx="20" fill="#1e1035"/>
+  <circle cx="132" cy="100" r="7" fill="#ec4899"/>
+  <circle cx="156" cy="100" r="7" fill="#f97316"/>
+  <circle cx="180" cy="100" r="7" fill="#8b5cf6"/>
+  <text x="600" y="105" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">x0craft // agent-ready-infra-gate</text>
+
+  <!-- Left panel: Contract -->
+  <g transform="translate(136, 156)">
+    <rect width="420" height="356" rx="14" fill="#0d0717" stroke="#8b5cf6" stroke-opacity="0.45"/>
+    <text x="22" y="38" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">AGENTS.md CONTRACT</text>
+    <line x1="22" y1="54" x2="398" y2="54" stroke="#8b5cf6" stroke-opacity="0.25"/>
+    <text x="22" y="90" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="13">$ make check  # &lt;15s offline gate</text>
+    <text x="22" y="126" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="13">[PASS] terraform fmt -check</text>
+    <text x="22" y="156" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="13">[PASS] tflint --recursive</text>
+    <text x="22" y="186" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="13">[PASS] conftest CIS policy</text>
+    <text x="22" y="216" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="13">[PASS] go test ./cmd/...</text>
+    <rect x="22" y="252" width="376" height="76" rx="10" fill="#1e1035" stroke="#ec4899" stroke-opacity="0.4"/>
+    <text x="38" y="282" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">INVARIANT:</text>
+    <text x="38" y="308" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="12">Zero live creds • Mandatory --dry-run</text>
+  </g>
+
+  <!-- Right panel: Loop nodes -->
+  <g transform="translate(606, 156)">
+    <rect width="458" height="96" rx="14" fill="#1e1035" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="24" y="36" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">01 // BOUNDED STACK EDIT</text>
+    <text x="24" y="68" fill="#ffffff" font-family="Inter, sans-serif" font-size="19" font-weight="600">Scoped Module + State Contract</text>
+  </g>
+
+  <g transform="translate(606, 286)">
+    <rect width="458" height="96" rx="14" fill="#1e1035" stroke="#ec4899" stroke-width="1.5"/>
+    <text x="24" y="36" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">02 // OPA &amp; STATIC GATES</text>
+    <text x="24" y="68" fill="#ffffff" font-family="Inter, sans-serif" font-size="19" font-weight="600">Deterministic Policy Feedback</text>
+  </g>
+
+  <g transform="translate(606, 416)">
+    <rect width="458" height="96" rx="14" fill="#1e1035" stroke="#f97316" stroke-width="1.5"/>
+    <text x="24" y="36" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">03 // PLAN ARTIFACT DIFF</text>
+    <text x="24" y="68" fill="#ffffff" font-family="Inter, sans-serif" font-size="19" font-weight="600">Exit 0 Clean • Exit 2 Drift</text>
+  </g>
+</svg>

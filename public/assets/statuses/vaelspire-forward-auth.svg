@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Vaelspire /forward-auth Reverse-Proxy Sentinel Architecture">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d0717"/>
+      <stop offset="55%" stop-color="#190d2e"/>
+      <stop offset="100%" stop-color="#120822"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="52%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8b5cf6" stroke-opacity="0.11" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <circle cx="980" cy="140" r="210" fill="#a855f7" fill-opacity="0.12"/>
+  <circle cx="220" cy="500" r="180" fill="#ec4899" fill-opacity="0.10"/>
+
+  <!-- Header -->
+  <text x="80" y="92" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" letter-spacing="2">VAELSPIRE // ZERO-GC RUST IDENTITY</text>
+  <text x="80" y="132" fill="#ffffff" font-family="Inter, sans-serif" font-size="30" font-weight="800">/forward-auth Reverse-Proxy Sentinel</text>
+
+  <!-- Node 1: Client -->
+  <g transform="translate(80, 210)">
+    <rect width="210" height="175" rx="18" fill="#1e1035" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="22" y="40" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">01 // CLIENT</text>
+    <text x="22" y="76" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="700">Browser / API</text>
+    <text x="22" y="108" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12">Passkey / WebAuthn</text>
+    <text x="22" y="130" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12">OIDC / Session Cookie</text>
+    <rect x="22" y="144" width="166" height="18" rx="6" fill="#8b5cf6" fill-opacity="0.18"/>
+    <text x="105" y="157" fill="#ddd6fe" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">TLS 1.3 INGRESS</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 298 298 L 352 298" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="352,291 366,298 352,305" fill="#ec4899"/>
+
+  <!-- Node 2: Reverse Proxy -->
+  <g transform="translate(372, 195)">
+    <rect width="245" height="205" rx="18" fill="#1e1035" stroke="#ec4899" stroke-width="2"/>
+    <text x="22" y="40" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">02 // EDGE PROXY</text>
+    <text x="22" y="76" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="700">Caddy / Traefik</text>
+    <text x="22" y="102" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">or Nginx auth_request</text>
+    <rect x="22" y="122" width="201" height="58" rx="10" fill="#0d0717" stroke="#ec4899" stroke-opacity="0.4"/>
+    <text x="34" y="145" fill="#fbcfe8" font-family="JetBrains Mono, monospace" font-size="11">Subrequest check:</text>
+    <text x="34" y="165" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="11">GET /forward-auth</text>
+  </g>
+
+  <!-- Vertical callout to Sentinel -->
+  <path d="M 495 406 L 495 452" stroke="#ec4899" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <polygon points="488,450 495,464 502,450" fill="#ec4899"/>
+
+  <!-- Sentinel Box -->
+  <g transform="translate(335, 468)">
+    <rect width="320" height="104" rx="16" fill="#130a24" stroke="url(#accent)" stroke-width="2"/>
+    <text x="22" y="34" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">VAELSPIRE SENTINEL (RUST / AXUM)</text>
+    <text x="22" y="60" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="12">200 OK -&gt; X-Vaelspire-User, -Roles, -Org</text>
+    <text x="22" y="82" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">401/302 -&gt; MFA / Passkey Login Redirect</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 625 298 L 680 298" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="680,291 694,298 680,305" fill="#f97316"/>
+
+  <!-- Node 3: Upstream Apps -->
+  <g transform="translate(700, 185)">
+    <rect width="420" height="225" rx="18" fill="#1e1035" stroke="#f97316" stroke-width="2"/>
+    <text x="24" y="40" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">03 // VERIFIED UPSTREAM</text>
+    <text x="24" y="76" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="700">Zero-SSO-Tax Services</text>
+
+    <rect x="24" y="100" width="372" height="104" rx="12" fill="#0d0717" stroke="#f97316" stroke-opacity="0.35"/>
+    <text x="40" y="128" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="12">X-Vaelspire-Sub: usr_01J9...</text>
+    <text x="40" y="152" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="12">X-Vaelspire-Email: ops@x0craft.dev</text>
+    <text x="40" y="176" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="12">X-Vaelspire-Roles: platform-admin</text>
+  </g>
+
+  <!-- Footer Strip -->
+  <text x="80" y="592" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">6 MIT Rust Crates  ·  SQLite &amp; PostgreSQL  ·  Ed25519 Offline Licensing</text>
+  <text x="1120" y="592" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">github.com/neotales/vaelspire</text>
+</svg>

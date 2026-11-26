@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="x0-border-grad" x1="2" y1="32" x2="62" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="42%" stop-color="#ec4899" />
+      <stop offset="82%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#fb923c" />
+    </linearGradient>
+    <linearGradient id="x0-grad" x1="24.66" y1="32" x2="54.55" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="42%" stop-color="#ec4899" />
+      <stop offset="82%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#fb923c" />
+    </linearGradient>
+    <filter id="x0-glow" x="0" y="0" width="64" height="64" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="2.2" />
+    </filter>
+    <path id="x0-glyphs" d="M24.66 39.42L28.81 39.42L30.14 37.21C30.54 36.43 30.97 35.64 31.38 34.89L31.49 34.89C31.97 35.64 32.54 36.45 33.03 37.21L34.56 39.42L38.83 39.42L34.19 32.92L38.56 26.03L34.4 26.03L33.22 28.19C32.86 28.92 32.46 29.73 32.11 30.49L32 30.49C31.54 29.73 31 28.95 30.6 28.19L29.22 26.03L24.95 26.03L29.3 32.46ZM47.96 39.75C51.93 39.75 54.55 36.59 54.55 30.78C54.55 24.95 51.93 21.96 47.96 21.96C43.99 21.96 41.37 24.95 41.37 30.78C41.37 36.59 43.99 39.75 47.96 39.75ZM45.12 33.45C44.98 32.71 44.91 31.83 44.91 30.78C44.91 26.33 46.26 25.03 47.96 25.03C48.78 25.03 49.53 25.34 50.07 26.16L45.12 33.45ZM50.81 28.23C50.94 28.94 51.01 29.78 51.01 30.78C51.01 35.24 49.66 36.67 47.96 36.67C47.14 36.67 46.41 36.34 45.86 35.51L50.81 28.23Z" />
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#000000" stroke="url(#x0-border-grad)" stroke-width="2.5" />
+  <path d="M18.34 43.74L21.66 43.74L12.78 20.25L9.46 20.25Z" fill="#c4b5fd" fill-opacity="0.32" />
+  <use href="#x0-glyphs" fill="url(#x0-grad)" filter="url(#x0-glow)" opacity="0.58" />
+  <use href="#x0-glyphs" fill="url(#x0-grad)" />
+</svg>
