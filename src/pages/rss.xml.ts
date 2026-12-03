@@ -70,7 +70,7 @@ export const GET: APIRoute = async (context) => {
     title: 'x0craft // 0x00 Null Craft',
     description:
       'Principal / Staff Engineering notes on Cloud Infrastructure, Security Architecture, Platform Engineering, FinOps, and Reference Docs.',
-    site: context.site ?? 'https://x0craft.dev',
+    site: context.site ?? 'https://x0craft.com',
     items,
     customData: '<language>en-us</language>',
   });

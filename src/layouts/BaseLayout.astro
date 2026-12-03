@@ -18,7 +18,7 @@ const {
   title,
   description = 'x0craft (0x00 // Null Craft) — Principal / Staff Engineering notes on Cloud Infrastructure, Security Architecture, Platform Engineering, and FinOps.',
   image = '/assets/x0craft-logo-dark.png',
-  canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://x0craft.dev'),
+  canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://x0craft.com'),
   type = 'website',
   pubDate,
   updatedDate,
@@ -28,7 +28,7 @@ const {
 const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 const fullTitle = title.includes('x0craft') ? title : `${title} | x0craft`;
 const resolvedOgImage = image.toLowerCase().endsWith('.svg') ? '/assets/x0craft-logo-dark.png' : image;
-const ogImageURL = new URL(resolvedOgImage, Astro.site ?? 'https://x0craft.dev').toString();
+const ogImageURL = new URL(resolvedOgImage, Astro.site ?? 'https://x0craft.com').toString();
 ---
 
 <!doctype html>

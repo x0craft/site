@@ -5,7 +5,7 @@ import tailwind from '@astrojs/tailwind';
 import remarkGithubAlerts from './src/lib/remark-github-alerts.mjs';
 
 export default defineConfig({
-  site: 'https://x0craft.dev',
+  site: 'https://x0craft.com',
   output: 'static',
   integrations: [
     tailwind({
