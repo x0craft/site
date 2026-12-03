@@ -11,9 +11,9 @@ import BaseLayout from '@layouts/BaseLayout.astro';
     <header class="mb-10 space-y-4 border-b border-border/80 pb-8">
       <div class="inline-flex items-center gap-2 rounded-full border border-x0-purple/35 bg-x0-purple/10 px-3.5 py-1 font-mono text-xs font-semibold">
         <span class="h-2 w-2 rounded-full bg-x0-gradient"></span>
-        <span class="text-[#7c3aed] dark:text-[#c084fc]">{'\\x0'}</span>
+        <span class="text-accent-purple">{'\\x0'}</span>
         <span class="text-muted-foreground">/</span>
-        <span class="text-x0-pink">0x00</span>
+        <span class="text-accent-pink">0x00</span>
         <span class="text-muted-foreground">—</span>
         <span class="text-foreground">Null Craft</span>
       </div>
@@ -48,13 +48,17 @@ import BaseLayout from '@layouts/BaseLayout.astro';
           </div>
           <figcaption class="mt-2.5 flex items-center justify-between px-1 font-mono text-xs text-muted-foreground">
             <span class="font-semibold text-foreground">@x0craft</span>
-            <span class="text-x0-pink">0x00 // Null Craft</span>
+            <span class="text-accent-pink">0x00 // Null Craft</span>
           </figcaption>
         </figure>
       </div>
 
       <!-- Readable Story Prose -->
       <div class="md:col-span-8 md:order-1 space-y-5 text-base leading-relaxed text-muted-foreground">
+        <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-accent-pink">
+          0x01 // Background &amp; Career
+        </h2>
+
         <p>
           I started out over twenty years ago on the design side of the web—graduating with a degree in
           Media Graphics in 2002—before quickly realizing I cared far more about how the systems behind the
@@ -91,7 +95,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
             href="https://github.com/neotales"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-mono text-x0-purple dark:text-x0-lavender underline decoration-x0-pink/40 underline-offset-4 hover:decoration-x0-orange"
+            class="font-mono text-accent-purple underline decoration-x0-pink/40 underline-offset-4 hover:decoration-x0-orange"
           >
             github.com/neotales
           </a>{' '}

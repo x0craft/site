@@ -5,10 +5,14 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && npx pagefind --site dist",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
+    "typecheck": "tsc --noEmit",
     "astro": "astro",
     "gen:assets": "python3 scripts/generate-assets.py"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",

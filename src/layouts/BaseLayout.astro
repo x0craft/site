@@ -17,16 +17,18 @@ interface Props {
 const {
   title,
   description = 'x0craft (0x00 // Null Craft) — Principal / Staff Engineering notes on Cloud Infrastructure, Security Architecture, Platform Engineering, and FinOps.',
-  image = '/assets/x0craft-logo.svg',
+  image = '/assets/x0craft-logo-dark.png',
   canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://x0craft.dev'),
   type = 'website',
   pubDate,
   updatedDate,
-  noindex = false,
+  noindex = true,
 } = Astro.props;
 
+const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 const fullTitle = title.includes('x0craft') ? title : `${title} | x0craft`;
-const ogImageURL = new URL(image, Astro.site ?? 'https://x0craft.dev').toString();
+const resolvedOgImage = image.toLowerCase().endsWith('.svg') ? '/assets/x0craft-logo-dark.png' : image;
+const ogImageURL = new URL(resolvedOgImage, Astro.site ?? 'https://x0craft.dev').toString();
 ---
 
 <!doctype html>
@@ -76,11 +78,20 @@ const ogImageURL = new URL(image, Astro.site ?? 'https://x0craft.dev').toString(
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
+
+    {cfAnalyticsToken && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+      ></script>
+    )}
   </head>
   <body class="min-h-screen flex flex-col bg-background text-foreground selection:bg-x0-purple/30">
     <!-- Subtle ambient top gradient wash -->
     <div
-      class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-96 opacity-40 dark:opacity-70 bg-x0-deep"
+      class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-96 opacity-40 dark:opacity-70 bg-x0-deep [mask-image:linear-gradient(to_bottom,black_0%,black_40%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_40%,transparent_100%)] print:hidden"
       aria-hidden="true"
     ></div>
 

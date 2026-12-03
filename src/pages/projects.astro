@@ -13,7 +13,7 @@ const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)
     <div class="mb-10 space-y-4 border-b border-border pb-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-x0-purple dark:text-x0-lavender">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-purple">
             0x00 // github.com/neotales
           </p>
           <h1 class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -28,7 +28,7 @@ const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)
             href="https://github.com/neotales"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-xl bg-x0-gradient px-4 py-2 font-mono text-xs font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-x0-gradient px-4 py-2 font-mono text-xs font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             github.com/neotales ↗
           </a>
@@ -45,7 +45,8 @@ const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)
           <button
             type="button"
             data-project-filter={cat}
-            class={`project-filter-btn rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-all ${
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class={`project-filter-btn rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               idx === 0
                 ? 'bg-x0-gradient text-white shadow-sm'
                 : 'border border-border bg-card text-muted-foreground hover:border-x0-purple/50 hover:text-foreground'
@@ -63,15 +64,15 @@ const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)
         <article
           id={project.slug}
           data-project-category={project.category}
-          class="project-card scroll-mt-24 flex flex-col justify-between rounded-2xl border border-border bg-card/85 p-6 transition-all hover:border-x0-purple/50 hover:shadow-lg hover:shadow-x0-purple/10"
+          class="project-card scroll-mt-24 flex min-w-0 flex-col justify-between rounded-2xl border border-border bg-card/85 p-6 transition-all hover:border-x0-purple/50 hover:shadow-lg hover:shadow-x0-purple/10"
         >
-          <div>
+          <div class="min-w-0">
             <!-- Header -->
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="rounded-full border border-x0-pink/35 bg-x0-pink/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#be185d] dark:text-[#f472b6]">
+              <span class="rounded-full border border-x0-pink/35 bg-x0-pink/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent-pink">
                 {project.category}
               </span>
-              <span class="rounded-full border border-x0-purple/35 bg-x0-purple/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#7c3aed] dark:text-[#c084fc]">
+              <span class="rounded-full border border-x0-purple/35 bg-x0-purple/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent-purple">
                 {project.status}
               </span>
             </div>
@@ -81,12 +82,12 @@ const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-x0-purple dark:hover:text-x0-lavender transition-colors"
+                class="hover:text-accent-purple transition-colors"
               >
                 {project.name}
               </a>
             </h2>
-            <p class="mt-1 text-sm font-semibold text-x0-purple dark:text-x0-lavender">
+            <p class="mt-1 text-sm font-semibold text-accent-purple">
               {project.tagline}
             </p>
             <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -96,16 +97,26 @@ const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)
             <!-- Impact Metrics -->
             <div class="mt-4 flex flex-wrap gap-2">
               {project.metrics.map((metric) => (
-                <span class="rounded-lg border border-x0-orange/30 bg-x0-orange/10 px-2.5 py-1 font-mono text-xs font-semibold text-[#c2410c] dark:text-[#fb923c]">
+                <span class="rounded-lg border border-x0-orange/30 bg-x0-orange/10 px-2.5 py-1 font-mono text-xs font-semibold text-accent-orange">
                   {metric}
                 </span>
               ))}
             </div>
 
             {project.installCommand && (
-              <div class="mt-4 rounded-xl border border-border/80 bg-secondary/50 px-3 py-2 font-mono text-[11px] text-foreground overflow-x-auto">
-                <span class="select-none text-x0-orange mr-1.5">$</span>
-                <code>{project.installCommand}</code>
+              <div class="mt-4 flex items-center justify-between gap-2 rounded-xl border border-border/80 bg-secondary/50 px-3 py-2 font-mono text-[11px] text-foreground">
+                <div class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap">
+                  <span class="select-none text-accent-orange mr-1.5">$</span>
+                  <code>{project.installCommand}</code>
+                </div>
+                <button
+                  type="button"
+                  data-copy-install={project.installCommand}
+                  class="copy-install-btn shrink-0 rounded-md border border-border bg-card/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground transition-colors hover:border-x0-purple/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  aria-label={`Copy install command for ${project.name}`}
+                >
+                  Copy
+                </button>
               </div>
             )}
 
@@ -140,7 +151,7 @@ const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-x0-purple/40 bg-x0-purple/10 px-3 py-1.5 font-semibold text-[#7c3aed] dark:text-[#c084fc] transition-colors hover:border-x0-orange/50 hover:bg-x0-purple/20 hover:text-foreground"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-x0-purple/40 bg-x0-purple/10 px-3 py-1.5 font-semibold text-accent-purple transition-colors hover:border-x0-orange/50 hover:bg-x0-purple/20 hover:text-foreground"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5" aria-hidden="true">
                   <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
@@ -154,7 +165,7 @@ const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)
                     href={project.docsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="font-semibold text-x0-orange hover:underline"
+                    class="font-semibold text-accent-orange hover:underline"
                   >
                     Docs ↗
                   </a>
@@ -162,7 +173,7 @@ const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)
                 {project.relatedDoc && (
                   <a
                     href={`/docs/${project.relatedDoc}`}
-                    class="font-semibold text-x0-pink hover:underline"
+                    class="font-semibold text-accent-pink hover:underline"
                   >
                     Reference Doc →
                   </a>
@@ -170,7 +181,7 @@ const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)
                 {project.relatedPost && (
                   <a
                     href={`/blog/${project.relatedPost}`}
-                    class="font-semibold text-x0-purple dark:text-x0-lavender hover:underline"
+                    class="font-semibold text-accent-purple hover:underline"
                   >
                     Case Study Article →
                   </a>
@@ -193,11 +204,13 @@ const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)
           const selected = btn.getAttribute('data-project-filter');
 
           buttons.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
             b.className =
-              'project-filter-btn rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-all border border-border bg-card text-muted-foreground hover:border-x0-purple/50 hover:text-foreground';
+              'project-filter-btn rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring border border-border bg-card text-muted-foreground hover:border-x0-purple/50 hover:text-foreground';
           });
+          btn.setAttribute('aria-pressed', 'true');
           btn.className =
-            'project-filter-btn rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-all bg-x0-gradient text-white shadow-sm';
+            'project-filter-btn rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring bg-x0-gradient text-white shadow-sm';
 
           cards.forEach((card) => {
             const cat = card.getAttribute('data-project-category');
@@ -207,6 +220,23 @@ const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)
               card.classList.add('hidden');
             }
           });
+        });
+      });
+
+      document.querySelectorAll('.copy-install-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const cmd = btn.getAttribute('data-copy-install');
+          if (!cmd) return;
+          try {
+            await navigator.clipboard.writeText(cmd);
+            const prev = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(() => {
+              btn.textContent = prev || 'Copy';
+            }, 1600);
+          } catch {
+            // ignore clipboard failure
+          }
         });
       });
     })();

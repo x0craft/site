@@ -23,15 +23,15 @@ const navLinks = [
     </a>
 
     <!-- Desktop Navigation -->
-    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+    <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1">
       {navLinks.map((link) => {
         const active = link.match(pathname);
         return (
           <a
             href={link.href}
-            class={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+            class={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               active
-                ? 'bg-x0-purple/15 text-[#7c3aed] dark:text-[#c084fc]'
+                ? 'bg-x0-purple/15 text-accent-purple'
                 : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
             }`}
             aria-current={active ? 'page' : undefined}
@@ -49,7 +49,7 @@ const navLinks = [
 
       <a
         href="/rss.xml"
-        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card/70 text-muted-foreground transition-colors hover:border-x0-orange/50 hover:text-x0-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card/70 text-muted-foreground transition-colors hover:border-x0-orange/50 hover:text-accent-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label="RSS Feed"
         title="RSS Feed"
       >
@@ -74,7 +74,7 @@ const navLinks = [
       <button
         id="mobile-menu-toggle"
         type="button"
-        class="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-lg border border-border bg-card/70 text-foreground hover:bg-accent"
+        class="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-lg border border-border bg-card/70 text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
@@ -101,7 +101,7 @@ const navLinks = [
   <!-- Mobile Nav Drawer -->
   <div
     id="mobile-nav-drawer"
-    class="hidden md:hidden border-t border-border bg-background/95 px-4 py-3 backdrop-blur-md"
+    class="hidden lg:hidden border-t border-border bg-background/95 px-4 py-3 backdrop-blur-md"
   >
     <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
       {navLinks.map((link) => {
@@ -109,11 +109,12 @@ const navLinks = [
         return (
           <a
             href={link.href}
-            class={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+            class={`rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               active
-                ? 'bg-x0-purple/15 text-[#7c3aed] dark:text-[#c084fc]'
+                ? 'bg-x0-purple/15 text-accent-purple'
                 : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
             }`}
+            aria-current={active ? 'page' : undefined}
           >
             {link.label}
           </a>
@@ -121,7 +122,7 @@ const navLinks = [
       })}
       <a
         href="/search"
-        class="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+        class="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         Search
       </a>
@@ -133,9 +134,23 @@ const navLinks = [
       const btn = document.getElementById('mobile-menu-toggle');
       const drawer = document.getElementById('mobile-nav-drawer');
       if (btn && drawer) {
+        const closeDrawer = (restoreFocus = false) => {
+          if (drawer.classList.contains('hidden')) return;
+          drawer.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+          if (restoreFocus) btn.focus();
+        };
+
         btn.addEventListener('click', () => {
           const isHidden = drawer.classList.toggle('hidden');
           btn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
+            e.preventDefault();
+            closeDrawer(true);
+          }
         });
       }
     })();

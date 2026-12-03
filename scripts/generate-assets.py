@@ -6,8 +6,8 @@ source so every image across the site shares the exact same character, corrected
 close-shaved hard-part hair, and uniform monospace `\\x0craft` wordmark.
 
 Outputs written to `public/assets/` (and mirrored into `tmp/`):
-  - x0craft-logo-dark.png       (1792x1008, pure #000000 bg, white `craft`)
-  - x0craft-logo-light.png      (1792x1008, soft #e5e5e5 studio grey bg, dark `craft`)
+  - x0craft-logo-dark.png       (1920x1080, pure #000000 bg, white `craft`)
+  - x0craft-logo-light.png      (1920x1080, soft #e5e5e5 studio grey bg, dark `craft`)
   - x0craft-standing-dark.png   (1024x1024, pure #000000 bg, flush bottom)
   - x0craft-standing-light.png  (1024x1024, soft #e6e6e9 studio grey bg, flush bottom)
   - me-anime.png                (1024x1024, transparent RGBA, flush bottom)

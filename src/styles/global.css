@@ -38,6 +38,12 @@
     --x0-violet: #a855f7;
     --x0-pink: #ec4899;
     --x0-orange: #f97316;
+
+    /* WCAG AA semantic accent colors for light mode */
+    --accent-purple: #6d28d9;
+    --accent-pink: #be185d;
+    --accent-orange: #9a3412;
+    --accent-emerald: #047857;
   }
 
   .dark {
@@ -68,6 +74,12 @@
     --border: 263 32% 18%;
     --input: 263 32% 18%;
     --ring: 263 86% 68%;
+
+    /* Vibrant accessible accent colors for dark mode */
+    --accent-purple: #c084fc;
+    --accent-pink: #f472b6;
+    --accent-orange: #fb923c;
+    --accent-emerald: #34d399;
   }
 
   * {
@@ -111,17 +123,22 @@
   background: hsl(var(--primary) / 0.65);
 }
 
-/* Brand Gradient Utilities */
+/* Brand Gradient & Accessible Accent Utilities */
 @layer utilities {
-  .bg-x0-gradient {
-    background-image: linear-gradient(135deg, #8b5cf6 0%, #ec4899 52%, #f97316 100%);
+  .text-accent-purple {
+    color: var(--accent-purple);
   }
 
-  .text-x0-gradient {
-    background-image: linear-gradient(135deg, #a855f7 0%, #ec4899 52%, #f97316 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .text-accent-pink {
+    color: var(--accent-pink);
+  }
+
+  .text-accent-orange {
+    color: var(--accent-orange);
+  }
+
+  .text-accent-emerald {
+    color: var(--accent-emerald);
   }
 
   .border-x0-gradient {
@@ -130,16 +147,37 @@
   }
 }
 
+.bg-x0-gradient {
+  background-image: linear-gradient(135deg, #6d28d9 0%, #be185d 52%, #c2410c 100%);
+}
+
+.text-x0-gradient {
+  background-image: linear-gradient(135deg, #6d28d9 0%, #be185d 52%, #c2410c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .text-x0-gradient {
+  background-image: linear-gradient(135deg, #a855f7 0%, #ec4899 52%, #f97316 100%);
+}
+
 /* Dual-theme Shiki code blocks */
 .astro-code,
 .astro-code span {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-html.dark .astro-code,
-html.dark .astro-code span {
-  color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
+html:not(.dark) .astro-code span[style*='#6E7781' i] {
+  color: #57606a !important;
+}
+
+@media not print {
+  html.dark .astro-code,
+  html.dark .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
 }
 
 .prose pre {
@@ -157,7 +195,8 @@ html.dark .astro-code span {
 }
 
 .prose a {
-  @apply text-x0-purple dark:text-x0-lavender underline decoration-x0-pink/40 underline-offset-4 hover:decoration-x0-orange transition-colors;
+  color: var(--accent-purple);
+  @apply underline decoration-x0-pink/40 underline-offset-4 hover:decoration-x0-orange transition-colors;
 }
 
 .prose blockquote {
@@ -167,7 +206,7 @@ html.dark .astro-code span {
 /* GitHub-Style Alerts / Admonitions */
 .gh-alert {
   @apply my-6 rounded-r-xl rounded-l-sm border border-border border-l-4 px-4 py-3.5 shadow-sm;
-  --gh-alert-accent: #0969da;
+  --gh-alert-accent: #0550ae;
   --gh-alert-bg: rgba(9, 105, 218, 0.06);
   --gh-alert-border: rgba(9, 105, 218, 0.28);
   border-color: var(--gh-alert-border);
@@ -204,7 +243,7 @@ html.dark .astro-code span {
 
 .gh-alert-note,
 .gh-alert-info {
-  --gh-alert-accent: #0969da;
+  --gh-alert-accent: #0550ae;
   --gh-alert-bg: rgba(9, 105, 218, 0.06);
   --gh-alert-border: rgba(9, 105, 218, 0.28);
 }
@@ -217,7 +256,7 @@ html.dark .astro-code span {
 }
 
 .gh-alert-tip {
-  --gh-alert-accent: #1a7f37;
+  --gh-alert-accent: #116329;
   --gh-alert-bg: rgba(26, 127, 55, 0.06);
   --gh-alert-border: rgba(26, 127, 55, 0.28);
 }
@@ -229,7 +268,7 @@ html.dark .astro-code span {
 }
 
 .gh-alert-important {
-  --gh-alert-accent: #7c3aed;
+  --gh-alert-accent: #6d28d9;
   --gh-alert-bg: rgba(139, 92, 246, 0.08);
   --gh-alert-border: rgba(139, 92, 246, 0.3);
 }
@@ -241,9 +280,9 @@ html.dark .astro-code span {
 }
 
 .gh-alert-warning {
-  --gh-alert-accent: #9a6700;
-  --gh-alert-bg: rgba(154, 103, 0, 0.07);
-  --gh-alert-border: rgba(154, 103, 0, 0.3);
+  --gh-alert-accent: #92400e;
+  --gh-alert-bg: #fffbeb;
+  --gh-alert-border: rgba(180, 83, 9, 0.35);
 }
 
 .dark .gh-alert-warning {
@@ -255,7 +294,7 @@ html.dark .astro-code span {
 .gh-alert-caution,
 .gh-alert-danger,
 .gh-alert-error {
-  --gh-alert-accent: #cf222e;
+  --gh-alert-accent: #b91c1c;
   --gh-alert-bg: rgba(207, 34, 46, 0.06);
   --gh-alert-border: rgba(207, 34, 46, 0.28);
 }
@@ -271,7 +310,7 @@ html.dark .astro-code span {
 /* Pagefind UI Theme Overrides */
 :root {
   --pagefind-ui-scale: 0.95;
-  --pagefind-ui-primary: #8b5cf6;
+  --pagefind-ui-primary: #6d28d9;
   --pagefind-ui-text: hsl(var(--foreground));
   --pagefind-ui-background: hsl(var(--card));
   --pagefind-ui-border: hsl(var(--border));
@@ -294,9 +333,64 @@ html.dark .astro-code span {
 }
 
 .pagefind-ui__result-link {
-  @apply text-foreground hover:text-x0-purple dark:hover:text-x0-lavender !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.pagefind-ui__result-link:hover {
+  color: var(--accent-purple) !important;
 }
 
 .pagefind-ui__result-excerpt mark {
   @apply bg-x0-pink/25 text-foreground rounded px-0.5;
+}
+
+/* Print stylesheet: force crisp light-mode palette even when printing from Dark Mode */
+@media print {
+  :root,
+  html,
+  html.dark,
+  .dark {
+    color-scheme: light !important;
+    --background: 0 0% 100%;
+    --foreground: 221 39% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 221 39% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 221 39% 11%;
+    --primary: 263 70% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 221 39% 11%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 215 16% 35%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 221 39% 11%;
+    --border: 220 13% 82%;
+    --input: 220 13% 82%;
+    --ring: 263 70% 50%;
+    --accent-purple: #6d28d9;
+    --accent-pink: #be185d;
+    --accent-orange: #9a3412;
+    --accent-emerald: #047857;
+  }
+
+  html,
+  html.dark,
+  body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .text-x0-gradient,
+  .dark .text-x0-gradient {
+    background-image: linear-gradient(135deg, #6d28d9 0%, #be185d 52%, #9a3412 100%) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
 }

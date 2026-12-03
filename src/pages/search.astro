@@ -9,7 +9,7 @@ import SearchModal from '@components/SearchModal.svelte';
 >
   <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="mb-8 space-y-2">
-      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-x0-purple dark:text-x0-lavender">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-purple">
         0x00 // Static Index + Pagefind
       </p>
       <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -20,54 +20,7 @@ import SearchModal from '@components/SearchModal.svelte';
       </p>
     </div>
 
-    <!-- Instant Svelte Search Client (auto-uses Pagefind in production or /search-index.json in dev) -->
+    <!-- Unified Search Client (Pagefind full-text + merged JSON projects index) -->
     <SearchModal client:load mode="embedded" />
-
-    <!-- Optional Pagefind UI mount container (enhanced progressively when /pagefind/pagefind-ui.js exists in production) -->
-    <div class="mt-10 rounded-2xl border border-border bg-card/50 p-6">
-      <div class="mb-3 flex items-center justify-between">
-        <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Pagefind Static Full-Text Index
-        </h2>
-        <span class="font-mono text-[11px] text-muted-foreground">/pagefind/pagefind-ui.js</span>
-      </div>
-      <div id="pagefind-search-container"></div>
-      <p id="pagefind-dev-note" class="text-xs text-muted-foreground">
-        The instant Svelte search bar above works in both dev and production; Pagefind's native UI widget loads automatically on production builds.
-      </p>
-    </div>
   </section>
-
-  <script is:inline>
-    (() => {
-      window.addEventListener('DOMContentLoaded', async () => {
-        try {
-          const check = await fetch('/pagefind/pagefind-ui.js', { method: 'HEAD' });
-          if (!check.ok) return;
-
-          const css = document.createElement('link');
-          css.rel = 'stylesheet';
-          css.href = '/pagefind/pagefind-ui.css';
-          document.head.appendChild(css);
-
-          const script = document.createElement('script');
-          script.src = '/pagefind/pagefind-ui.js';
-          script.onload = () => {
-            if (window.PagefindUI) {
-              new window.PagefindUI({
-                element: '#pagefind-search-container',
-                showSubResults: true,
-                showImages: false,
-              });
-              const note = document.getElementById('pagefind-dev-note');
-              if (note) note.classList.add('hidden');
-            }
-          };
-          document.head.appendChild(script);
-        } catch {
-          // Pagefind UI not built yet (expected during astro dev)
-        }
-      });
-    })();
-  </script>
 </BaseLayout>

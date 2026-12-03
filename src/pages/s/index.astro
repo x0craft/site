@@ -86,7 +86,7 @@ const renderedStatuses = await Promise.all(
           <div class="flex items-center gap-2 pb-1">
             <a
               href="/rss.xml"
-              class="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 font-mono text-xs font-semibold text-foreground transition-colors hover:border-x0-orange/50 hover:text-x0-orange"
+              class="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 font-mono text-xs font-semibold text-foreground transition-colors hover:border-x0-orange/50 hover:text-accent-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               title="Subscribe via RSS"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5" aria-hidden="true">
@@ -100,7 +100,7 @@ const renderedStatuses = await Promise.all(
               href="https://github.com/neotales"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 rounded-full bg-x0-gradient px-4 py-1.5 font-mono text-xs font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5"
+              class="inline-flex items-center gap-1.5 rounded-full bg-x0-gradient px-4 py-1.5 font-mono text-xs font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               GitHub ↗
             </a>
@@ -124,7 +124,7 @@ const renderedStatuses = await Promise.all(
 
         <p class="mt-3 text-sm leading-relaxed text-foreground">
           Principal / Staff Engineer — Cloud Infrastructure, Security &amp; Systems. Shipping open-source Rust, TypeScript, .NET &amp; Odin libraries under{' '}
-          <a href="https://github.com/neotales" target="_blank" rel="noopener noreferrer" class="font-mono text-x0-purple dark:text-x0-lavender hover:underline">
+          <a href="https://github.com/neotales" target="_blank" rel="noopener noreferrer" class="font-mono text-accent-purple hover:underline">
             github.com/neotales
           </a>.
         </p>
@@ -132,14 +132,14 @@ const renderedStatuses = await Promise.all(
         <!-- Meta Details Row -->
         <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-muted-foreground">
           <span class="inline-flex items-center gap-1.5">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5 text-x0-purple dark:text-x0-lavender" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5 text-accent-purple" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
             </svg>
             Cloud, Security &amp; Rust
           </span>
           <a
             href="/projects"
-            class="inline-flex items-center gap-1.5 text-x0-pink hover:underline"
+            class="inline-flex items-center gap-1.5 text-accent-pink hover:underline"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5" aria-hidden="true">
               <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
@@ -148,13 +148,13 @@ const renderedStatuses = await Promise.all(
             neotales OSS
           </a>
           <span class="inline-flex items-center gap-1.5">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5 text-x0-orange" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5 text-accent-orange" aria-hidden="true">
               <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
               <line x1="16" x2="16" y1="2" y2="6" />
               <line x1="8" x2="8" y1="2" y2="6" />
               <line x1="3" x2="21" y1="10" y2="10" />
             </svg>
-            {renderedStatuses.length} Posts
+            {renderedStatuses.length} {renderedStatuses.length === 1 ? 'Post' : 'Posts'}
           </span>
         </div>
       </div>
@@ -165,8 +165,9 @@ const renderedStatuses = await Promise.all(
           type="button"
           role="tab"
           aria-selected="true"
+          tabindex="0"
           data-status-filter="all"
-          class="status-tab relative py-3 font-semibold text-foreground transition-colors hover:bg-accent/50"
+          class="status-tab relative flex items-center justify-center px-2 py-3 text-center font-semibold text-foreground transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           <span>Posts</span>
           <span class="status-tab-indicator absolute bottom-0 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-x0-gradient"></span>
@@ -175,8 +176,9 @@ const renderedStatuses = await Promise.all(
           type="button"
           role="tab"
           aria-selected="false"
+          tabindex="-1"
           data-status-filter="pinned"
-          class="status-tab relative py-3 font-medium text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
+          class="status-tab relative flex items-center justify-center px-2 py-3 text-center font-medium text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           <span>Pinned</span>
           <span class="status-tab-indicator hidden absolute bottom-0 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-x0-gradient"></span>
@@ -185,231 +187,250 @@ const renderedStatuses = await Promise.all(
           type="button"
           role="tab"
           aria-selected="false"
+          tabindex="-1"
           data-status-filter="links"
-          class="status-tab relative py-3 font-medium text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
+          class="status-tab relative flex items-center justify-center px-2 py-3 text-center font-medium text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
-          <span>With Media / Links</span>
-          <span class="status-tab-indicator hidden absolute bottom-0 left-1/2 h-1 w-24 -translate-x-1/2 rounded-full bg-x0-gradient"></span>
+          <span>Media &amp; Links</span>
+          <span class="status-tab-indicator hidden absolute bottom-0 left-1/2 h-1 w-20 -translate-x-1/2 rounded-full bg-x0-gradient"></span>
         </button>
       </div>
     </header>
 
     <!-- Flush Twitter-style Timeline Stream -->
+    <h2 class="sr-only">Status Timeline</h2>
     <div class="divide-y divide-border" id="status-timeline">
-      {renderedStatuses.map(({ status, Content, relatedDoc, relatedPost, media, hasMedia, hasLink, hasMediaOrLink, quoteMarkdown }) => {
-        const permalink = `/s/${status.data.shortId}`;
-        return (
-          <article
-            class="status-post px-4 py-3.5 transition-colors hover:bg-card/55"
-            data-pinned={status.data.pinned ? 'true' : 'false'}
-            data-has-media={hasMedia ? 'true' : 'false'}
-            data-has-link={hasLink ? 'true' : 'false'}
-            data-has-media-or-link={hasMediaOrLink ? 'true' : 'false'}
-          >
-            {status.data.pinned && (
-              <div class="mb-1.5 flex items-center gap-2 pl-6 font-mono text-[11px] font-semibold text-muted-foreground">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5 text-x0-orange" aria-hidden="true">
-                  <path d="M16 3a1 1 0 0 1 .707.293l4 4a1 1 0 0 1-.162 1.547l-3.425 2.055-.71 4.259a1 1 0 0 1-1.693.541L11.414 12.4l-5.707 5.707a1 1 0 0 1-1.414-1.414L10 10.986 6.707 7.693a1 1 0 0 1 .541-1.693l4.259-.71 2.055-3.425A1 1 0 0 1 14.414 1.5h.001L16 3z" />
-                </svg>
-                <span>Pinned Post</span>
-              </div>
-            )}
+      {renderedStatuses.length === 0 ? (
+        <div class="px-6 py-12 text-center">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-orange">
+            0x01 // Micro Feed
+          </p>
+          <p class="mt-2 text-sm font-semibold text-foreground">
+            No status updates published yet.
+          </p>
+          <p class="mt-1 text-xs text-muted-foreground">
+            Check back soon for release notes and engineering dispatches.
+          </p>
+        </div>
+      ) : (
+        renderedStatuses.map(({ status, Content, relatedDoc, relatedPost, media, hasMedia, hasLink, hasMediaOrLink, quoteMarkdown }) => {
+          const permalink = `/s/${status.data.shortId}`;
+          return (
+            <article
+              class="status-post px-4 py-3.5 transition-colors hover:bg-card/55"
+              data-pinned={status.data.pinned ? 'true' : 'false'}
+              data-has-media={hasMedia ? 'true' : 'false'}
+              data-has-link={hasLink ? 'true' : 'false'}
+              data-has-media-or-link={hasMediaOrLink ? 'true' : 'false'}
+            >
+              {status.data.pinned && (
+                <div class="mb-1.5 flex items-center gap-2 pl-6 font-mono text-[11px] font-semibold text-muted-foreground">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5 text-accent-orange" aria-hidden="true">
+                    <path d="M16 3a1 1 0 0 1 .707.293l4 4a1 1 0 0 1-.162 1.547l-3.425 2.055-.71 4.259a1 1 0 0 1-1.693.541L11.414 12.4l-5.707 5.707a1 1 0 0 1-1.414-1.414L10 10.986 6.707 7.693a1 1 0 0 1 .541-1.693l4.259-.71 2.055-3.425A1 1 0 0 1 14.414 1.5h.001L16 3z" />
+                  </svg>
+                  <span>Pinned Post</span>
+                </div>
+              )}
 
-            <div class="flex gap-3">
-              <!-- Left Column: Avatar + vertical thread connector when linked -->
-              <div class="flex w-10 shrink-0 flex-col items-center">
-                <AnimeAvatar size="sm" />
-                {hasLink && (
-                  <span class="mt-2 w-0.5 flex-1 rounded-full bg-border/80" aria-hidden="true"></span>
-                )}
-              </div>
+              <div class="flex gap-3">
+                <!-- Left Column: Avatar + vertical thread connector when linked -->
+                <div class="flex w-10 shrink-0 flex-col items-center">
+                  <AnimeAvatar size="sm" />
+                  {hasLink && (
+                    <span class="mt-2 w-0.5 flex-1 rounded-full bg-border/80" aria-hidden="true"></span>
+                  )}
+                </div>
 
-              <!-- Right Column: Author, Tweet Body, Embedded Media & Link Previews, Action Bar -->
-              <div class="min-w-0 flex-1">
-                <!-- Single-line Author Header -->
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex min-w-0 flex-wrap items-center gap-1.5">
-                    <span class="font-bold text-[15px] text-foreground truncate">x0craft</span>
-                    <span
-                      class="inline-flex items-center rounded-full bg-x0-gradient px-1.5 py-[1px] font-mono text-[9px] font-bold text-white"
-                      title="Verified // Null Craft"
-                    >
-                      \x0
-                    </span>
-                    <span class="font-mono text-xs text-muted-foreground">@x0craft</span>
-                    <span class="text-xs text-muted-foreground" aria-hidden="true">·</span>
-                    <a
-                      href={permalink}
-                      class="font-mono text-xs text-muted-foreground hover:underline"
-                    >
-                      <time datetime={status.data.pubDate.toISOString()}>
-                        {formatFeedDate(status.data.pubDate)}
-                      </time>
-                    </a>
-                  </div>
-
-                  <div class="flex shrink-0 items-center gap-1.5">
-                    {hasMedia && (
+                <!-- Right Column: Author, Tweet Body, Embedded Media & Link Previews, Action Bar -->
+                <div class="min-w-0 flex-1">
+                  <!-- Single-line Author Header -->
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+                      <span class="font-bold text-[15px] text-foreground truncate">x0craft</span>
                       <span
-                        class="inline-flex items-center gap-1 rounded-full border border-x0-purple/35 bg-x0-purple/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#7c3aed] dark:text-[#c084fc]"
-                        title="Includes media attachment"
+                        class="inline-flex items-center rounded-full bg-x0-gradient px-1.5 py-[1px] font-mono text-[9px] font-bold text-white"
+                        title="Verified // Null Craft"
                       >
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true">
-                          <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
-                          <circle cx="9" cy="9" r="2" />
-                          <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-                        </svg>
-                        Media
+                        \x0
                       </span>
-                    )}
+                      <span class="font-mono text-xs text-muted-foreground">@x0craft</span>
+                      <span class="text-xs text-muted-foreground" aria-hidden="true">·</span>
+                      <a
+                        href={permalink}
+                        class="font-mono text-xs text-muted-foreground hover:underline"
+                      >
+                        <time datetime={status.data.pubDate.toISOString()}>
+                          {formatFeedDate(status.data.pubDate)}
+                        </time>
+                      </a>
+                    </div>
+
+                    <div class="flex shrink-0 items-center gap-1.5">
+                      {hasMedia && (
+                        <span
+                          class="inline-flex items-center gap-1 rounded-full border border-x0-purple/35 bg-x0-purple/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-accent-purple"
+                          title="Includes media attachment"
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true">
+                            <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                            <circle cx="9" cy="9" r="2" />
+                            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                          </svg>
+                          Media
+                        </span>
+                      )}
+                      <a
+                        href={permalink}
+                        class="shrink-0 font-mono text-[11px] text-muted-foreground hover:text-accent-orange"
+                      >
+                        {permalink}
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- Tweet Text Body -->
+                  <div class="mt-1 text-[15px] leading-normal text-foreground [&>p]:mb-2 [&>p:last-child]:mb-0 [&_code]:rounded [&_code]:bg-secondary/80 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[13px] [&_a]:text-accent-purple [&_a]:underline">
+                    <Content />
+                  </div>
+
+                  <!-- Embedded Twitter-style Media Attachment Card -->
+                  <StatusMedia media={media} href={permalink} />
+
+                  <!-- Inline Hashtag Pills -->
+                  {status.data.tags.length > 0 && (
+                    <div class="mt-2.5 flex flex-wrap gap-1.5">
+                      {status.data.tags.map((tag) => (
+                        <a
+                          href={`/tags/${encodeURIComponent(tag)}`}
+                          class="rounded-full bg-secondary/70 px-2 py-0.5 font-mono text-[11px] text-accent-purple transition-colors hover:bg-x0-purple/15"
+                        >
+                          #{tag}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+
+                  <!-- Embedded Quote / Link-Preview Cards -->
+                  {hasLink && (
+                    <div class="mt-3 space-y-2">
+                      {status.data.linkUrl && (
+                        <a
+                          href={status.data.linkUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="block rounded-2xl border border-border bg-card/70 p-3.5 transition-colors hover:border-x0-purple/50 hover:bg-card"
+                        >
+                          <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
+                            <span class="inline-flex items-center gap-1.5 text-accent-purple font-semibold">
+                              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5" aria-hidden="true">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                              </svg>
+                              {status.data.linkDomain ?? 'github.com'}
+                            </span>
+                            <span>Repository ↗</span>
+                          </div>
+                          <p class="mt-1 text-sm font-semibold text-foreground">
+                            {status.data.linkTitle ?? status.data.linkUrl}
+                          </p>
+                        </a>
+                      )}
+
+                      {relatedDoc && (
+                        <a
+                          href={`/docs/${relatedDoc.slug}`}
+                          class="block rounded-2xl border border-border bg-card/70 p-3.5 transition-colors hover:border-x0-pink/50 hover:bg-card"
+                        >
+                          <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                            <span class="font-semibold uppercase text-accent-pink">
+                              Reference Doc · {relatedDoc.data.category}
+                            </span>
+                            <span class="text-muted-foreground">/docs/{relatedDoc.slug}</span>
+                          </div>
+                          <p class="mt-1 text-sm font-semibold text-foreground">{relatedDoc.data.title}</p>
+                          <p class="mt-0.5 text-xs text-muted-foreground line-clamp-2">{relatedDoc.data.description}</p>
+                        </a>
+                      )}
+
+                      {relatedPost && (
+                        <a
+                          href={`/blog/${relatedPost.slug}`}
+                          class="block rounded-2xl border border-border bg-card/70 p-3.5 transition-colors hover:border-x0-purple/50 hover:bg-card"
+                        >
+                          <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                            <span class="font-semibold uppercase text-accent-purple">
+                              Blog Article
+                            </span>
+                            <span class="text-muted-foreground">/blog/{relatedPost.slug}</span>
+                          </div>
+                          <p class="mt-1 text-sm font-semibold text-foreground">{relatedPost.data.title}</p>
+                          <p class="mt-0.5 text-xs text-muted-foreground line-clamp-2">{relatedPost.data.description}</p>
+                        </a>
+                      )}
+                    </div>
+                  )}
+
+                  <!-- Bottom Twitter-style Action Bar -->
+                  <div class="mt-3 flex max-w-md items-center justify-between gap-2 text-xs text-muted-foreground">
                     <a
                       href={permalink}
-                      class="shrink-0 font-mono text-[11px] text-muted-foreground hover:text-x0-orange"
+                      class="inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors hover:bg-x0-purple/10 hover:text-accent-purple"
+                      title="Open post permalink"
                     >
-                      {permalink}
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                      </svg>
+                      <span class="font-mono text-[11px]">Open</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      data-quote-markdown={quoteMarkdown}
+                      class="quote-status-btn inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-400"
+                      title="Copy markdown quote"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
+                        <path d="m17 2 4 4-4 4" />
+                        <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+                        <path d="m7 22-4-4 4-4" />
+                        <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+                      </svg>
+                      <span class="font-mono text-[11px]">Quote</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      data-copy-permalink={permalink}
+                      class="copy-status-btn inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors hover:bg-x0-pink/10 hover:text-accent-pink"
+                      title={`Copy link to ${permalink}`}
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
+                        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                        <polyline points="16 6 12 2 8 6" />
+                        <line x1="12" x2="12" y1="2" y2="15" />
+                      </svg>
+                      <span class="font-mono text-[11px]">Share</span>
+                    </button>
+
+                    <a
+                      href={permalink}
+                      class="inline-flex items-center gap-1 rounded-full px-2 py-1 font-mono text-[11px] transition-colors hover:bg-x0-orange/10 hover:text-accent-orange"
+                      title={`Bookmark #${status.data.shortId}`}
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-3.5 w-3.5" aria-hidden="true">
+                        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+                      </svg>
+                      <span>#{status.data.shortId}</span>
                     </a>
                   </div>
                 </div>
-
-                <!-- Tweet Text Body -->
-                <div class="mt-1 text-[15px] leading-normal text-foreground [&>p]:mb-2 [&>p:last-child]:mb-0 [&_code]:rounded [&_code]:bg-secondary/80 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[13px] [&_a]:text-x0-purple dark:[&_a]:text-x0-lavender [&_a]:underline">
-                  <Content />
-                </div>
-
-                <!-- Embedded Twitter-style Media Attachment Card -->
-                <StatusMedia media={media} href={permalink} />
-
-                <!-- Inline Hashtag Pills -->
-                {status.data.tags.length > 0 && (
-                  <div class="mt-2.5 flex flex-wrap gap-1.5">
-                    {status.data.tags.map((tag) => (
-                      <a
-                        href={`/tags/${encodeURIComponent(tag)}`}
-                        class="rounded-full bg-secondary/70 px-2 py-0.5 font-mono text-[11px] text-x0-purple dark:text-x0-lavender transition-colors hover:bg-x0-purple/15"
-                      >
-                        #{tag}
-                      </a>
-                    ))}
-                  </div>
-                )}
-
-                <!-- Embedded Quote / Link-Preview Cards -->
-                {hasLink && (
-                  <div class="mt-3 space-y-2">
-                    {status.data.linkUrl && (
-                      <a
-                        href={status.data.linkUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="block rounded-2xl border border-border bg-card/70 p-3.5 transition-colors hover:border-x0-purple/50 hover:bg-card"
-                      >
-                        <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
-                          <span class="inline-flex items-center gap-1.5 text-x0-purple dark:text-x0-lavender font-semibold">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5" aria-hidden="true">
-                              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                            </svg>
-                            {status.data.linkDomain ?? 'github.com'}
-                          </span>
-                          <span>Repository ↗</span>
-                        </div>
-                        <p class="mt-1 text-sm font-semibold text-foreground">
-                          {status.data.linkTitle ?? status.data.linkUrl}
-                        </p>
-                      </a>
-                    )}
-
-                    {relatedDoc && (
-                      <a
-                        href={`/docs/${relatedDoc.slug}`}
-                        class="block rounded-2xl border border-border bg-card/70 p-3.5 transition-colors hover:border-x0-pink/50 hover:bg-card"
-                      >
-                        <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
-                          <span class="font-semibold uppercase text-x0-pink">
-                            Reference Doc · {relatedDoc.data.category}
-                          </span>
-                          <span class="text-muted-foreground">/docs/{relatedDoc.slug}</span>
-                        </div>
-                        <p class="mt-1 text-sm font-semibold text-foreground">{relatedDoc.data.title}</p>
-                        <p class="mt-0.5 text-xs text-muted-foreground line-clamp-2">{relatedDoc.data.description}</p>
-                      </a>
-                    )}
-
-                    {relatedPost && (
-                      <a
-                        href={`/blog/${relatedPost.slug}`}
-                        class="block rounded-2xl border border-border bg-card/70 p-3.5 transition-colors hover:border-x0-purple/50 hover:bg-card"
-                      >
-                        <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
-                          <span class="font-semibold uppercase text-[#7c3aed] dark:text-[#c084fc]">
-                            Blog Article
-                          </span>
-                          <span class="text-muted-foreground">/blog/{relatedPost.slug}</span>
-                        </div>
-                        <p class="mt-1 text-sm font-semibold text-foreground">{relatedPost.data.title}</p>
-                        <p class="mt-0.5 text-xs text-muted-foreground line-clamp-2">{relatedPost.data.description}</p>
-                      </a>
-                    )}
-                  </div>
-                )}
-
-                <!-- Bottom Twitter-style Action Bar -->
-                <div class="mt-3 flex max-w-md items-center justify-between gap-2 text-xs text-muted-foreground">
-                  <a
-                    href={permalink}
-                    class="inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors hover:bg-x0-purple/10 hover:text-x0-purple dark:hover:text-x0-lavender"
-                    title="Open post permalink"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
-                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                    </svg>
-                    <span class="font-mono text-[11px]">Open</span>
-                  </a>
-
-                  <button
-                    type="button"
-                    data-quote-markdown={quoteMarkdown}
-                    class="quote-status-btn inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400"
-                    title="Copy markdown quote"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
-                      <path d="m17 2 4 4-4 4" />
-                      <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
-                      <path d="m7 22-4-4 4-4" />
-                      <path d="M21 13v1a4 4 0 0 1-4 4H3" />
-                    </svg>
-                    <span class="font-mono text-[11px]">Quote</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    data-copy-permalink={permalink}
-                    class="copy-status-btn inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors hover:bg-x0-pink/10 hover:text-x0-pink"
-                    title={`Copy link to ${permalink}`}
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
-                      <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-                      <polyline points="16 6 12 2 8 6" />
-                      <line x1="12" x2="12" y1="2" y2="15" />
-                    </svg>
-                    <span class="font-mono text-[11px]">Share</span>
-                  </button>
-
-                  <a
-                    href={permalink}
-                    class="inline-flex items-center gap-1 rounded-full px-2 py-1 font-mono text-[11px] transition-colors hover:bg-x0-orange/10 hover:text-x0-orange"
-                    title={`Bookmark #${status.data.shortId}`}
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-3.5 w-3.5" aria-hidden="true">
-                      <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
-                    </svg>
-                    <span>#{status.data.shortId}</span>
-                  </a>
-                </div>
               </div>
-            </div>
-          </article>
-        );
-      })}
+            </article>
+          );
+        })
+      )}
+      <div id="status-filter-empty" class="hidden px-6 py-10 text-center font-mono text-xs text-muted-foreground">
+        No statuses match the selected filter.
+      </div>
     </div>
 
     <!-- Floating Toast Notification -->
@@ -423,8 +444,9 @@ const renderedStatuses = await Promise.all(
 
   <script is:inline>
     (() => {
-      const tabs = document.querySelectorAll('.status-tab');
+      const tabs = Array.from(document.querySelectorAll('.status-tab'));
       const posts = document.querySelectorAll('.status-post');
+      const filterEmpty = document.getElementById('status-filter-empty');
       const toast = document.getElementById('status-toast');
       let toastTimer;
 
@@ -438,30 +460,59 @@ const renderedStatuses = await Promise.all(
         }, 1800);
       }
 
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const mode = tab.getAttribute('data-status-filter') || 'all';
+      function activateTab(tab, shouldFocus = false) {
+        const mode = tab.getAttribute('data-status-filter') || 'all';
 
-          tabs.forEach((t) => {
-            const active = t === tab;
-            t.setAttribute('aria-selected', String(active));
-            t.classList.toggle('font-semibold', active);
-            t.classList.toggle('text-foreground', active);
-            t.classList.toggle('font-medium', !active);
-            t.classList.toggle('text-muted-foreground', !active);
-            const bar = t.querySelector('.status-tab-indicator');
-            if (bar) bar.classList.toggle('hidden', !active);
-          });
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          t.setAttribute('tabindex', active ? '0' : '-1');
+          t.classList.toggle('font-semibold', active);
+          t.classList.toggle('text-foreground', active);
+          t.classList.toggle('font-medium', !active);
+          t.classList.toggle('text-muted-foreground', !active);
+          const bar = t.querySelector('.status-tab-indicator');
+          if (bar) bar.classList.toggle('hidden', !active);
+        });
 
-          posts.forEach((post) => {
-            const isPinned = post.getAttribute('data-pinned') === 'true';
-            const hasMediaOrLink = post.getAttribute('data-has-media-or-link') === 'true';
-            const visible =
-              mode === 'all' ||
-              (mode === 'pinned' && isPinned) ||
-              (mode === 'links' && hasMediaOrLink);
-            post.classList.toggle('hidden', !visible);
-          });
+        let visibleCount = 0;
+        posts.forEach((post) => {
+          const isPinned = post.getAttribute('data-pinned') === 'true';
+          const hasMediaOrLink = post.getAttribute('data-has-media-or-link') === 'true';
+          const visible =
+            mode === 'all' ||
+            (mode === 'pinned' && isPinned) ||
+            (mode === 'links' && hasMediaOrLink);
+          post.classList.toggle('hidden', !visible);
+          if (visible) visibleCount += 1;
+        });
+
+        if (filterEmpty && posts.length > 0) {
+          filterEmpty.classList.toggle('hidden', visibleCount > 0);
+        }
+
+        if (shouldFocus) {
+          tab.focus();
+        }
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateTab(tab, false));
+
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            activateTab(tabs[(idx + 1) % tabs.length], true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            activateTab(tabs[0], true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            activateTab(tabs[tabs.length - 1], true);
+          }
         });
       });
 

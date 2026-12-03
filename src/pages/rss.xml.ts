@@ -2,6 +2,33 @@ import rss from '@astrojs/rss';
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
+function stripMarkdown(input: string): string {
+  return input
+    .replace(/^---[\s\S]*?---\s*/, '')
+    .replace(/```[^\n]*\n?([\s\S]*?)```/g, '$1')
+    .replace(/~~~[^\n]*\n?([\s\S]*?)~~~/g, '$1')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\[([^\]]+)\]\[[^\]]*\]/g, '$1')
+    .replace(/(^|\n)\s{0,3}#{1,6}\s+([^\n]*?)(?:\s+#+\s*)?(?=\n|$)/g, '$1$2')
+    .replace(/(^|\n)\s{0,3}>\s?/g, '$1')
+    .replace(/(^|\n)\s*[-*+]\s+/g, '$1')
+    .replace(/\*\*(\S(?:[\s\S]*?\S)?)\*\*/g, '$1')
+    .replace(/(^|[^\w])__([^_]+)__(?=[^\w]|$)/g, '$1$2')
+    .replace(
+      /(^|[\s([{"'—-])\*([^\s*](?:[^*]*?[^\s*])?)\*(?=[\s.,!?;:)\]}"'—-]|$)/g,
+      '$1$2'
+    )
+    .replace(
+      /(^|[\s([{"'—-])_([^\s_](?:[^_]*?[^\s_])?)_(?=[\s.,!?;:)\]}"'—-]|$)/g,
+      '$1$2'
+    )
+    .replace(/~~([^~]+)~~/g, '$1')
+    .replace(/`+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export const GET: APIRoute = async (context) => {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   const docs = await getCollection('docs');
@@ -11,7 +38,7 @@ export const GET: APIRoute = async (context) => {
     ...posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.pubDate,
-      description: post.data.description,
+      description: stripMarkdown(post.data.description),
       link: `/blog/${post.slug}`,
       categories: [
         ...(post.data.category ? [post.data.category] : []),
@@ -21,12 +48,12 @@ export const GET: APIRoute = async (context) => {
     ...docs.map((doc) => ({
       title: `[Doc] ${doc.data.title}`,
       pubDate: doc.data.updatedDate ?? doc.data.pubDate,
-      description: doc.data.description,
+      description: stripMarkdown(doc.data.description),
       link: `/docs/${doc.slug}`,
       categories: [doc.data.category, ...doc.data.tags],
     })),
     ...statuses.map((status) => {
-      const cleanBody = status.body.trim().replace(/\s+/g, ' ');
+      const cleanBody = stripMarkdown(status.body);
       const shortTitle =
         cleanBody.length > 72 ? `${cleanBody.slice(0, 69)}...` : cleanBody;
       return {

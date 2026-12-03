@@ -1,0 +1,113 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const quickRoutes = [
+  { href: '/search', label: 'Search', hint: 'Full-text index' },
+  { href: '/blog', label: 'Blog', hint: 'Deep-dive articles' },
+  { href: '/docs', label: 'Docs', hint: 'Reference baselines' },
+  { href: '/projects', label: 'Projects', hint: 'Open-source tooling' },
+  { href: '/cv', label: 'CV', hint: 'Engineering profile' },
+];
+---
+
+<BaseLayout
+  title="404 — Page Not Found"
+  description="The requested route does not exist on x0craft (0x00 // Null Craft)."
+  noindex={true}
+>
+  <section class="mx-auto flex max-w-3xl flex-col justify-center px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div class="overflow-hidden rounded-2xl border border-border bg-card/85 shadow-xl shadow-x0-purple/10 backdrop-blur-sm">
+      <!-- Terminal Window Chrome -->
+      <div class="flex items-center justify-between border-b border-border bg-secondary/60 px-4 py-2.5">
+        <div class="flex items-center gap-2">
+          <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80" aria-hidden="true"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80" aria-hidden="true"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80" aria-hidden="true"></span>
+          <span class="ml-2 font-mono text-xs font-semibold text-muted-foreground">
+            <span class="text-[#7c3aed] dark:text-[#c084fc]">{'\\x0'}</span>
+            <span> // </span>
+            <span class="text-x0-pink">0x00</span>
+            <span> — route-lookup</span>
+          </span>
+        </div>
+        <span class="rounded-md border border-x0-pink/30 bg-x0-pink/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#be185d] dark:text-[#f472b6]">
+          HTTP 404
+        </span>
+      </div>
+
+      <!-- Terminal Body -->
+      <div class="space-y-6 p-6 sm:p-8">
+        <div class="space-y-3">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#7c3aed] dark:text-[#c084fc]">
+            {'\\x0'} // 0x00 — ENOENT
+          </p>
+          <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <span class="font-mono text-x0-gradient">404</span>
+            <span class="text-foreground"> — Page Not Found</span>
+          </h1>
+          <p class="text-sm sm:text-base leading-relaxed text-muted-foreground">
+            The requested route does not exist, or the page has been removed or moved to a different path.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-border/80 bg-background/80 p-4 font-mono text-xs sm:text-sm leading-relaxed">
+          <p class="text-muted-foreground">
+            <span class="text-[#7c3aed] dark:text-[#c084fc] select-none">$ </span>
+            <span>resolve-route </span>
+            <span id="not-found-path" class="text-foreground font-semibold">/unknown</span>
+          </p>
+          <p class="mt-1.5 text-[#be185d] dark:text-[#f472b6]">
+            error[0x00]: null pointer at target path — no static artifact matched
+          </p>
+          <p class="mt-1 text-muted-foreground">
+            hint: return to <span class="text-foreground">/</span> or jump to one of the active sections below
+          </p>
+        </div>
+
+        <!-- Primary & Section Navigation -->
+        <div class="space-y-3 pt-1">
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="/"
+              class="inline-flex items-center gap-2 rounded-xl bg-x0-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-x0-purple/25 transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Back to Home
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/search"
+              class="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary/50 px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-x0-purple/50 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Search Site
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-2 sm:grid-cols-3 md:grid-cols-5">
+            {quickRoutes.map((route) => (
+              <a
+                href={route.href}
+                class="group rounded-xl border border-border/80 bg-background/60 px-3.5 py-2.5 transition-colors hover:border-x0-purple/50 hover:bg-accent/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span class="block font-mono text-xs font-bold text-foreground group-hover:text-[#7c3aed] dark:group-hover:text-[#c084fc]">
+                  {route.label}
+                </span>
+                <span class="mt-0.5 block text-[11px] text-muted-foreground">
+                  {route.hint}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const pathEl = document.getElementById('not-found-path');
+      if (pathEl && typeof window !== 'undefined' && window.location?.pathname) {
+        pathEl.textContent = window.location.pathname;
+      }
+    })();
+  </script>
+</BaseLayout>

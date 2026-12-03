@@ -42,7 +42,7 @@ const backlinkStatuses = allStatuses
 <BaseLayout
   title={`${doc.data.title} — Reference Docs`}
   description={doc.data.description}
-  image={doc.data.heroImage ?? '/assets/x0craft-logo.svg'}
+  image={doc.data.heroImage ?? '/assets/x0craft-logo-dark.png'}
   type="article"
   pubDate={doc.data.pubDate}
   updatedDate={doc.data.updatedDate}
@@ -56,7 +56,7 @@ const backlinkStatuses = allStatuses
       <span>/</span>
       <a
         href={`/docs/category/${currentCategorySlug}`}
-        class="text-x0-pink hover:underline transition-colors"
+        class="text-accent-pink hover:underline transition-colors"
       >
         {doc.data.category}
       </a>
@@ -76,7 +76,7 @@ const backlinkStatuses = allStatuses
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="h-4 w-4 text-x0-pink"
+            class="h-4 w-4 text-accent-pink"
             aria-hidden="true"
           >
             <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
@@ -103,17 +103,17 @@ const backlinkStatuses = allStatuses
 
       <nav aria-label="Mobile documentation navigation" class="border-t border-border px-3 py-3 space-y-4 max-h-80 overflow-y-auto">
         <div class="flex items-center justify-between px-1">
-          <a href="/docs" class="font-mono text-xs font-semibold text-x0-purple dark:text-x0-lavender hover:underline">
+          <a href="/docs" class="font-mono text-xs font-semibold text-accent-purple hover:underline">
             ← All Categories
           </a>
-          <a href={`/docs/category/${currentCategorySlug}`} class="font-mono text-xs text-x0-pink hover:underline">
+          <a href={`/docs/category/${currentCategorySlug}`} class="font-mono text-xs text-accent-pink hover:underline">
             {doc.data.category} ↗
           </a>
         </div>
 
         {currentGroup && (
           <div>
-            <p class="px-2 mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-x0-pink">
+            <p class="px-2 mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-pink">
               {currentGroup.name}
             </p>
             <ul class="space-y-1 border-l border-border/80 pl-2">
@@ -191,7 +191,7 @@ const backlinkStatuses = allStatuses
                 <div class="flex items-center justify-between gap-2">
                   <a
                     href={`/docs/category/${currentGroup.slug}`}
-                    class="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-x0-pink hover:underline"
+                    class="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-accent-pink hover:underline"
                   >
                     <span class="inline-block h-2 w-2 rounded-full bg-x0-gradient"></span>
                     <span>{currentGroup.name}</span>
@@ -252,7 +252,7 @@ const backlinkStatuses = allStatuses
                     <div class="border-t border-border/60 px-2.5 py-2 space-y-1">
                       <a
                         href={`/docs/category/${group.slug}`}
-                        class="block rounded px-2 py-1 font-mono text-[11px] font-semibold text-x0-pink hover:bg-secondary/60"
+                        class="block rounded px-2 py-1 font-mono text-[11px] font-semibold text-accent-pink hover:bg-secondary/60"
                       >
                         Category Overview ↗
                       </a>
@@ -279,14 +279,14 @@ const backlinkStatuses = allStatuses
           <div class="flex flex-wrap items-center gap-2">
             <a
               href={`/docs/category/${currentCategorySlug}`}
-              class="inline-flex items-center rounded-full border border-x0-pink/40 bg-x0-pink/10 px-3 py-0.5 font-mono text-xs font-semibold text-[#be185d] dark:text-[#f472b6] transition-colors hover:border-x0-pink"
+              class="inline-flex items-center rounded-full border border-x0-pink/40 bg-x0-pink/10 px-3 py-0.5 font-mono text-xs font-semibold text-accent-pink transition-colors hover:border-x0-pink"
             >
               {doc.data.category}
             </a>
             {doc.data.tags.map((tag) => (
               <a
                 href={`/tags/${encodeURIComponent(tag)}`}
-                class="inline-flex items-center rounded-full border border-x0-purple/30 bg-x0-purple/10 px-2.5 py-0.5 font-mono text-xs text-[#7c3aed] dark:text-[#c084fc] hover:border-x0-orange/50"
+                class="inline-flex items-center rounded-full border border-x0-purple/30 bg-x0-purple/10 px-2.5 py-0.5 font-mono text-xs text-accent-purple hover:border-x0-orange/50"
               >
                 #{tag}
               </a>
@@ -307,12 +307,12 @@ const backlinkStatuses = allStatuses
             </span>
             {doc.data.updatedDate && (
               <span>
-                <span class="text-x0-pink">Updated:</span>{' '}
+                <span class="text-accent-pink">Updated:</span>{' '}
                 <time datetime={doc.data.updatedDate.toISOString()}>{formatDate(doc.data.updatedDate, 'short')}</time>
               </span>
             )}
             <span>{readingStats.wordCount.toLocaleString('en-US')} words</span>
-            <span class="text-x0-orange font-medium">{readingStats.text}</span>
+            <span class="text-accent-orange font-medium">{readingStats.text}</span>
           </div>
         </header>
 
@@ -341,7 +341,7 @@ const backlinkStatuses = allStatuses
           <Content />
         </article>
 
-        <!-- Backlinks Section -->
+        <!-- Backlinks Section (Unified Grid) -->
         {(backlinkPosts.length > 0 || backlinkStatuses.length > 0) && (
           <section class="mt-12 rounded-2xl border border-border bg-card/70 p-6 space-y-4">
             <div class="flex items-center gap-2">
@@ -351,44 +351,41 @@ const backlinkStatuses = allStatuses
               </h2>
             </div>
 
-            {backlinkPosts.length > 0 && (
-              <div class="grid gap-3 sm:grid-cols-2">
-                {backlinkPosts.map((post) => (
-                  <a
-                    href={`/blog/${post.slug}`}
-                    class="group block rounded-xl border border-border bg-background/70 p-4 transition-all hover:border-x0-purple/50"
-                  >
-                    <span class="font-mono text-[10px] font-semibold uppercase text-[#7c3aed] dark:text-[#c084fc]">
-                      Blog Article
-                    </span>
-                    <h3 class="mt-1 text-sm font-semibold text-foreground group-hover:text-x0-purple dark:group-hover:text-x0-lavender">
-                      {post.data.title}
-                    </h3>
-                    <p class="mt-1 text-xs text-muted-foreground line-clamp-2">
-                      {post.data.description}
-                    </p>
-                  </a>
-                ))}
-              </div>
-            )}
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {backlinkPosts.map((post) => (
+                <a
+                  href={`/blog/${post.slug}`}
+                  class="group block min-w-0 rounded-xl border border-border bg-background/70 p-4 transition-all hover:border-x0-purple/50"
+                >
+                  <span class="font-mono text-[10px] font-semibold uppercase text-accent-purple">
+                    Blog Article
+                  </span>
+                  <h3 class="mt-1 text-sm font-semibold text-foreground group-hover:text-accent-purple">
+                    {post.data.title}
+                  </h3>
+                  <p class="mt-1 text-xs text-muted-foreground line-clamp-2">
+                    {post.data.description}
+                  </p>
+                </a>
+              ))}
 
-            {backlinkStatuses.length > 0 && (
-              <div class="grid gap-3 sm:grid-cols-2">
-                {backlinkStatuses.map((status) => (
-                  <a
-                    href={`/s/${status.data.shortId}`}
-                    class="block rounded-xl border border-border bg-background/70 p-4 transition-all hover:border-x0-orange/50"
-                  >
-                    <span class="font-mono text-[10px] font-semibold uppercase text-x0-orange">
-                      Status /s/{status.data.shortId}
-                    </span>
-                    <p class="mt-1 text-xs text-foreground line-clamp-2">
-                      {status.body.trim()}
-                    </p>
-                  </a>
-                ))}
-              </div>
-            )}
+              {backlinkStatuses.map((status) => (
+                <a
+                  href={`/s/${status.data.shortId}`}
+                  class="group block min-w-0 rounded-xl border border-border bg-background/70 p-4 transition-all hover:border-x0-orange/50"
+                >
+                  <span class="font-mono text-[10px] font-semibold uppercase text-accent-orange">
+                    Status /s/{status.data.shortId}
+                  </span>
+                  <h3 class="mt-1 text-sm font-semibold text-foreground group-hover:text-accent-orange">
+                    @x0craft dispatch
+                  </h3>
+                  <p class="mt-1 text-xs text-muted-foreground line-clamp-2">
+                    {status.body.trim()}
+                  </p>
+                </a>
+              ))}
+            </div>
           </section>
         )}
       </div>
@@ -400,7 +397,7 @@ const backlinkStatuses = allStatuses
           <div class="rounded-xl border border-border bg-card/60 p-3 flex flex-col gap-2">
             <a
               href={`/docs/category/${currentCategorySlug}`}
-              class="inline-flex items-center gap-1.5 font-mono text-xs text-x0-pink hover:underline"
+              class="inline-flex items-center gap-1.5 font-mono text-xs text-accent-pink hover:underline"
             >
               ← {doc.data.category}
             </a>

@@ -111,8 +111,7 @@ const uid = `x0-ava-${Math.random().toString(36).slice(2, 8)}`;
         alt={alt}
         loading="eager"
         decoding="async"
-        class="absolute inset-0 h-full w-full object-cover object-center"
-        onerror="this.style.display='none';"
+        class="x0-avatar-img absolute inset-0 h-full w-full object-cover object-center"
       />
     </div>
   </div>
@@ -127,3 +126,16 @@ const uid = `x0-ava-${Math.random().toString(36).slice(2, 8)}`;
     />
   )}
 </div>
+
+<script>
+  document.querySelectorAll<HTMLImageElement>('img.x0-avatar-img').forEach((img) => {
+    const hideBroken = () => {
+      img.style.display = 'none';
+    };
+    if (img.complete && img.naturalWidth === 0) {
+      hideBroken();
+    } else {
+      img.addEventListener('error', hideBroken, { once: true });
+    }
+  });
+</script>

@@ -34,15 +34,22 @@
   let isOpen = $state(false);
   let query = $state('');
   let activeFilter = $state<'all' | 'blog' | 'docs' | 'status' | 'project'>('all');
-  let loading = $state(false);
+  let indexLoading = $state(false);
+  let searchLoading = $state(false);
+  const loading = $derived(indexLoading || searchLoading);
   let engineMode = $state<'detecting' | 'pagefind' | 'index'>('detecting');
   let indexItems = $state<SearchItem[]>([]);
   let pagefindResults = $state<DisplayResult[]>([]);
   let selectedIndex = $state(0);
   let inputEl = $state<HTMLInputElement | null>(null);
+  let triggerEl = $state<HTMLButtonElement | null>(null);
+  let modalDialogEl = $state<HTMLDivElement | null>(null);
+  let lastFocusedEl: HTMLElement | null = null;
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let pagefindApi: any = null;
+  let pagefindChecked = false;
+  let initPromise: Promise<void> | null = null;
   let searchTimer: ReturnType<typeof setTimeout> | null = null;
 
   const filterTabs: Array<{ id: 'all' | 'blog' | 'docs' | 'status' | 'project'; label: string }> = [
@@ -53,9 +60,7 @@
     { id: 'project', label: 'Projects' },
   ];
 
-  async function initSearchEngine() {
-    if (engineMode !== 'detecting') return;
-
+  async function initPagefind() {
     // Try Pagefind first (available in production after `astro build && npx pagefind`)
     try {
       const pfPath = '/pagefind/pagefind.js';
@@ -71,17 +76,23 @@
       }
     } catch {
       // Fallback to JSON index in dev or when pagefind isn't generated yet
+    } finally {
+      pagefindChecked = true;
     }
 
-    await loadJsonIndex();
+    if (engineMode !== 'pagefind') {
+      engineMode = 'index';
+    }
   }
 
   async function loadJsonIndex() {
     if (indexItems.length > 0) {
-      engineMode = 'index';
+      if (pagefindChecked && engineMode !== 'pagefind') {
+        engineMode = 'index';
+      }
       return;
     }
-    loading = true;
+    indexLoading = true;
     try {
       const res = await fetch('/search-index.json');
       if (res.ok) {
@@ -93,9 +104,21 @@
     } catch {
       // ignore network error
     } finally {
-      engineMode = 'index';
-      loading = false;
+      if (pagefindChecked && engineMode !== 'pagefind') {
+        engineMode = 'index';
+      }
+      indexLoading = false;
     }
+  }
+
+  async function initSearchEngine() {
+    if (initPromise) return initPromise;
+    initPromise = Promise.all([initPagefind(), loadJsonIndex()]).then(() => {
+      if (engineMode !== 'pagefind') {
+        engineMode = 'index';
+      }
+    });
+    return initPromise;
   }
 
   function scoreItem(item: SearchItem, terms: string[]): number {
@@ -147,11 +170,14 @@
     const trimmed = q.trim();
     if (!trimmed) {
       pagefindResults = [];
-      await loadJsonIndex();
+      searchLoading = false;
+      if (indexItems.length === 0) {
+        await loadJsonIndex();
+      }
       return;
     }
 
-    loading = true;
+    searchLoading = true;
     try {
       const search = await pagefindApi.search(trimmed);
       const top = search.results.slice(0, 20);
@@ -174,84 +200,145 @@
       );
       pagefindResults = resolved;
     } catch {
-      await loadJsonIndex();
+      pagefindResults = [];
     } finally {
-      loading = false;
+      searchLoading = false;
     }
   }
 
-  const localResults = $derived.by<DisplayResult[]>(() => {
-    const terms = query
+  const queryTerms = $derived.by(() =>
+    query
       .trim()
       .toLowerCase()
       .split(/\s+/)
-      .filter(Boolean);
+      .filter(Boolean)
+  );
 
+  function toIndexDisplayResult(item: SearchItem): DisplayResult {
+    return {
+      id: item.id,
+      type: item.type,
+      title: item.title,
+      excerpt: item.description,
+      url: item.url,
+      tags: item.tags,
+      pubDate: item.pubDate,
+      source: 'index',
+    };
+  }
+
+  const matchingProjectResults = $derived.by<DisplayResult[]>(() => {
+    if (queryTerms.length === 0) return [];
+    return indexItems
+      .filter((item) => item.type === 'project')
+      .map((item) => ({ item, score: scoreItem(item, queryTerms) }))
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 20)
+      .map(({ item }) => toIndexDisplayResult(item));
+  });
+
+  const localResults = $derived.by<DisplayResult[]>(() => {
     const filtered = indexItems.filter((item) =>
       activeFilter === 'all' ? true : item.type === activeFilter
     );
 
-    if (terms.length === 0) {
-      return filtered.slice(0, mode === 'embedded' ? 24 : 8).map((item) => ({
-        id: item.id,
-        type: item.type,
-        title: item.title,
-        excerpt: item.description,
-        url: item.url,
-        tags: item.tags,
-        pubDate: item.pubDate,
-        source: 'index',
-      }));
+    if (queryTerms.length === 0) {
+      return filtered.slice(0, mode === 'embedded' ? 24 : 8).map(toIndexDisplayResult);
     }
 
     return filtered
-      .map((item) => ({ item, score: scoreItem(item, terms) }))
+      .map((item) => ({ item, score: scoreItem(item, queryTerms) }))
       .filter((entry) => entry.score > 0)
       .sort((a, b) => b.score - a.score)
       .slice(0, 20)
-      .map(({ item }) => ({
-        id: item.id,
-        type: item.type,
-        title: item.title,
-        excerpt: item.description,
-        url: item.url,
-        tags: item.tags,
-        pubDate: item.pubDate,
-        source: 'index',
-      }));
+      .map(({ item }) => toIndexDisplayResult(item));
   });
 
   const displayedResults = $derived.by<DisplayResult[]>(() => {
-    if (engineMode === 'pagefind' && query.trim().length > 0 && pagefindResults.length > 0) {
-      return pagefindResults.filter((r) =>
-        activeFilter === 'all' ? true : r.type === activeFilter
+    if (engineMode === 'pagefind' && queryTerms.length > 0) {
+      if (activeFilter === 'project') {
+        return matchingProjectResults;
+      }
+      const pfFiltered = pagefindResults.filter(
+        (r) => r.type !== 'project' && (activeFilter === 'all' ? true : r.type === activeFilter)
       );
+      if (activeFilter === 'all') {
+        return [...pfFiltered, ...matchingProjectResults];
+      }
+      return pfFiltered;
     }
     return localResults;
   });
 
   $effect(() => {
     const currentQuery = query;
+    const currentMode = engineMode;
     selectedIndex = 0;
 
-    if (engineMode === 'pagefind') {
+    if (currentMode === 'pagefind') {
       if (searchTimer) clearTimeout(searchTimer);
+      if (!currentQuery.trim()) {
+        pagefindResults = [];
+        searchLoading = false;
+        return;
+      }
+      searchLoading = true;
       searchTimer = setTimeout(() => {
         runPagefindSearch(currentQuery);
       }, 120);
+      return () => {
+        if (searchTimer) clearTimeout(searchTimer);
+      };
     }
   });
 
   function openModal() {
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : triggerEl;
     isOpen = true;
     initSearchEngine();
-    setTimeout(() => {
+    requestAnimationFrame(() => {
       inputEl?.focus();
-    }, 30);
+    });
   }
 
-  function closeModal() {
+  function closeModal(restoreFocus = true) {
+    if (!isOpen) return;
     isOpen = false;
+    if (restoreFocus) {
+      const target = lastFocusedEl && lastFocusedEl.isConnected ? lastFocusedEl : triggerEl;
+      requestAnimationFrame(() => {
+        target?.focus();
+      });
+    }
+  }
+
+  function trapModalTab(e: KeyboardEvent) {
+    if (!modalDialogEl) return;
+    const focusable = Array.from(
+      modalDialogEl.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => el.getClientRects().length > 0);
+
+    if (focusable.length === 0) {
+      e.preventDefault();
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+
+    if (e.shiftKey) {
+      if (!active || active === first || !modalDialogEl.contains(active)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (!active || active === last || !modalDialogEl.contains(active)) {
+      e.preventDefault();
+      first.focus();
+    }
   }
 
   function handleGlobalKeydown(e: KeyboardEvent) {
@@ -260,7 +347,7 @@
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (isOpen) {
-        closeModal();
+        closeModal(true);
       } else {
         openModal();
       }
@@ -269,7 +356,12 @@
 
     if (e.key === 'Escape' && isOpen) {
       e.preventDefault();
-      closeModal();
+      closeModal(true);
+      return;
+    }
+
+    if (e.key === 'Tab' && isOpen) {
+      trapModalTab(e);
     }
   }
 
@@ -294,11 +386,11 @@
   function typeBadgeClass(type: string): string {
     switch (type) {
       case 'blog':
-        return 'border-x0-purple/35 bg-x0-purple/15 text-[#7c3aed] dark:text-[#c084fc]';
+        return 'border-x0-purple/35 bg-x0-purple/15 text-accent-purple';
       case 'docs':
-        return 'border-x0-pink/35 bg-x0-pink/15 text-[#be185d] dark:text-[#f472b6]';
+        return 'border-x0-pink/35 bg-x0-pink/15 text-accent-pink';
       case 'status':
-        return 'border-x0-orange/35 bg-x0-orange/15 text-[#c2410c] dark:text-[#fb923c]';
+        return 'border-x0-orange/35 bg-x0-orange/15 text-accent-orange';
       case 'project':
         return 'border-emerald-500/35 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
       default:
@@ -311,16 +403,12 @@
       query = initialQuery;
     }
     if (mode === 'embedded') {
-      initSearchEngine().then(() => {
-        if (indexItems.length === 0) {
-          loadJsonIndex();
-        }
-        const urlParams = new URLSearchParams(window.location.search);
-        const q = urlParams.get('q');
-        if (q) {
-          query = q;
-        }
-      });
+      const urlParams = new URLSearchParams(window.location.search);
+      const q = urlParams.get('q');
+      if (q) {
+        query = q;
+      }
+      initSearchEngine();
     } else {
       window.addEventListener('keydown', handleGlobalKeydown);
       return () => {
@@ -332,6 +420,7 @@
 
 {#if mode === 'modal'}
   <button
+    bind:this={triggerEl}
     type="button"
     onclick={openModal}
     class="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-card/70 px-2.5 sm:px-3 text-sm text-muted-foreground transition-colors hover:border-x0-purple/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -345,13 +434,13 @@
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
-      class="h-4 w-4 text-x0-purple dark:text-x0-lavender"
+      class="h-4 w-4 text-accent-purple"
       aria-hidden="true"
     >
       <circle cx="11" cy="11" r="8" />
       <path d="m21 21-4.3-4.3" />
     </svg>
-    <span class="hidden md:inline">Search</span>
+    <span class="hidden lg:inline">Search</span>
     <kbd class="hidden sm:inline-flex items-center gap-0.5 rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
       ⌘K
     </kbd>
@@ -367,12 +456,15 @@
       <button
         type="button"
         class="fixed inset-0 h-full w-full cursor-default"
-        onclick={closeModal}
+        onclick={() => closeModal(true)}
         aria-label="Close search modal"
         tabindex="-1"
       ></button>
 
-      <div class="relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-x0-purple/20">
+      <div
+        bind:this={modalDialogEl}
+        class="relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-x0-purple/20"
+      >
         <!-- Search Input Bar -->
         <div class="flex items-center gap-3 border-b border-border px-4 py-3.5">
           <svg
@@ -383,7 +475,7 @@
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="h-5 w-5 shrink-0 text-x0-purple dark:text-x0-lavender"
+            class="h-5 w-5 shrink-0 text-accent-purple"
             aria-hidden="true"
           >
             <circle cx="11" cy="11" r="8" />
@@ -394,14 +486,15 @@
             bind:value={query}
             onkeydown={handleInputKeydown}
             type="search"
+            aria-label="Search blog posts, reference docs, statuses, and projects"
             placeholder="Search blog posts, reference docs, statuses, projects..."
             class="w-full bg-transparent text-sm sm:text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
             autocomplete="off"
           />
           <button
             type="button"
-            onclick={closeModal}
-            class="rounded-md border border-border bg-secondary px-2 py-0.5 font-mono text-xs text-muted-foreground hover:text-foreground"
+            onclick={() => closeModal(true)}
+            class="rounded-md border border-border bg-secondary px-2 py-0.5 font-mono text-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             ESC
           </button>
@@ -414,7 +507,7 @@
               <button
                 type="button"
                 onclick={() => (activeFilter = tab.id)}
-                class={`rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors ${
+                class={`rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   activeFilter === tab.id
                     ? 'bg-x0-gradient text-white shadow-sm'
                     : 'bg-secondary text-muted-foreground hover:text-foreground'
@@ -442,17 +535,17 @@
           {:else}
             <ul class="space-y-1">
               {#each displayedResults as result, idx (result.id + result.url)}
-                <li>
+                <li class="min-w-0">
                   <a
                     href={result.url}
-                    onclick={closeModal}
-                    class={`block rounded-xl px-3.5 py-2.5 transition-colors ${
+                    onclick={() => closeModal(false)}
+                    class={`block min-w-0 overflow-hidden rounded-xl px-3.5 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       selectedIndex === idx
                         ? 'bg-x0-purple/15 ring-1 ring-x0-purple/40'
                         : 'hover:bg-secondary/70'
                     }`}
                   >
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="flex min-w-0 items-center justify-between gap-2">
                       <div class="flex items-center gap-2 min-w-0">
                         <span
                           class={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${typeBadgeClass(result.type)}`}
@@ -470,7 +563,7 @@
                       {/if}
                     </div>
                     {#if result.excerpt}
-                      <p class="mt-1 line-clamp-2 text-xs text-muted-foreground">
+                      <p class="mt-1 line-clamp-2 break-words text-xs text-muted-foreground [&_mark]:rounded [&_mark]:bg-x0-pink/25 [&_mark]:px-0.5 [&_mark]:text-foreground">
                         {#if result.source === 'pagefind'}
                           {@html result.excerpt}
                         {:else}
@@ -491,7 +584,11 @@
             <span>↑↓ navigate</span>
             <span>↵ open</span>
           </div>
-          <a href="/search" onclick={closeModal} class="font-medium text-x0-purple dark:text-x0-lavender hover:underline">
+          <a
+            href="/search"
+            onclick={() => closeModal(false)}
+            class="font-medium text-accent-purple hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+          >
             Full Search Page →
           </a>
         </div>
@@ -510,7 +607,7 @@
         stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
-        class="h-5 w-5 shrink-0 text-x0-purple dark:text-x0-lavender"
+        class="h-5 w-5 shrink-0 text-accent-purple"
         aria-hidden="true"
       >
         <circle cx="11" cy="11" r="8" />
@@ -520,6 +617,7 @@
         bind:value={query}
         onkeydown={handleInputKeydown}
         type="search"
+        aria-label="Search articles, reference docs, statuses, or projects"
         placeholder="Search articles, reference docs, statuses, or projects..."
         class="w-full bg-transparent text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
         autocomplete="off"
@@ -534,7 +632,7 @@
         <button
           type="button"
           onclick={() => (activeFilter = tab.id)}
-          class={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+          class={`rounded-full px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
             activeFilter === tab.id
               ? 'bg-x0-gradient text-white shadow-sm'
               : 'border border-border bg-card text-muted-foreground hover:text-foreground'
@@ -554,29 +652,29 @@
         No matching entries found{query.trim() ? ` for "${query}"` : ''}.
       </div>
     {:else}
-      <div class="grid gap-3">
+      <div class="grid grid-cols-1 gap-3">
         {#each displayedResults as result (result.id + result.url)}
           <a
             href={result.url}
-            class="group block rounded-xl border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-x0-purple/50 hover:shadow-md hover:shadow-x0-purple/10"
+            class="group block min-w-0 overflow-hidden rounded-xl border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-x0-purple/50 hover:shadow-md hover:shadow-x0-purple/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <span
                   class={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${typeBadgeClass(result.type)}`}
                 >
                   {result.type}
                 </span>
-                <h3 class="truncate text-base font-semibold text-foreground group-hover:text-x0-purple dark:group-hover:text-x0-lavender">
+                <h2 class="min-w-0 truncate text-base font-semibold text-foreground group-hover:text-accent-purple">
                   {result.title}
-                </h3>
+                </h2>
               </div>
               {#if result.pubDate}
-                <span class="font-mono text-xs text-muted-foreground">{result.pubDate}</span>
+                <span class="shrink-0 font-mono text-xs text-muted-foreground">{result.pubDate}</span>
               {/if}
             </div>
             {#if result.excerpt}
-              <p class="mt-2 text-sm text-muted-foreground line-clamp-2">
+              <p class="mt-2 text-sm text-muted-foreground line-clamp-2 break-words [&_mark]:rounded [&_mark]:bg-x0-pink/25 [&_mark]:px-0.5 [&_mark]:text-foreground">
                 {#if result.source === 'pagefind'}
                   {@html result.excerpt}
                 {:else}

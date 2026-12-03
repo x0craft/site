@@ -4,7 +4,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Privacy Policy"
-  description="Privacy Policy for x0craft covering static hosting on Cloudflare Pages, localStorage preferences, analytics, and advertising/monetization disclosures."
+  description="Privacy Policy for x0craft covering static hosting on Cloudflare, localStorage preferences, Cloudflare Web Analytics, and monetization disclosure policy."
 >
   <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="mb-8 space-y-2 border-b border-border pb-6">
@@ -15,22 +15,23 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         Privacy <span class="text-x0-gradient">Policy</span>
       </h1>
       <p class="font-mono text-xs text-muted-foreground">
-        Last updated: November 25, 2026
+        Last updated: December 3, 2026
       </p>
     </div>
 
     <div class="prose dark:prose-invert max-w-none space-y-6">
       <p>
         <strong>x0craft</strong> (<code>0x00 // Null Craft</code>) is a static technical publication hosted on
-        Cloudflare Pages. We respect your privacy and minimize data collection by design.
+        Cloudflare edge infrastructure. We respect your privacy and minimize data collection by design.
       </p>
 
-      <h2>1. Static Hosting &amp; Server Logs</h2>
+      <h2>1. Static Hosting &amp; Edge Request Metrics</h2>
       <p>
-        This website is served via Cloudflare Pages edge infrastructure. Cloudflare may process transient network
-        metadata (such as IP address, TLS fingerprint, HTTP headers, and requested URL) solely for edge delivery,
-        DDoS mitigation, and security filtering in accordance with Cloudflare's privacy policy. x0craft does not
-        maintain a user database, user accounts, or direct server-side access logs of individual visitors.
+        This website is served via Cloudflare edge infrastructure (Cloudflare Pages / Workers Static Assets).
+        Cloudflare edge request metrics are gathered from HTTP requests at the edge, and Cloudflare may process
+        transient network metadata (such as IP address, TLS fingerprint, HTTP headers, and requested URL) for
+        content delivery, DDoS mitigation, observability, and security filtering in accordance with Cloudflare's
+        privacy policy. x0craft does not maintain a user database, user accounts, or personal visitor profiles.
       </p>
 
       <h2>2. Cookies &amp; Browser LocalStorage</h2>
@@ -54,26 +55,28 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 
       <h2>4. Privacy-First Analytics</h2>
       <p>
-        If lightweight aggregate analytics (such as Cloudflare Web Analytics) are enabled, they operate without
+        <strong>Cloudflare Web Analytics</strong> (served from <code>static.cloudflareinsights.com</code>) may be
+        enabled to collect cookie-free aggregate pageviews, referrers, and Core Web Vitals. It operates without
         cross-site tracking cookies, without persistent device fingerprinting, and without collecting personally
         identifiable information (PII).
       </p>
 
       <h2>5. Advertising, Sponsorships &amp; Affiliate Disclosures</h2>
       <p>
-        To support ongoing technical writing and infrastructure tooling research, x0craft may participate in
-        technical sponsorships, display advertising networks, or affiliate referral programs:
+        x0craft does not currently run third-party display advertising networks or affiliate tracking cookies. If
+        sponsorships, display ads, or affiliate links are introduced in the future to support technical writing and
+        infrastructure tooling research, they will be clearly labeled and subject to the following practices:
       </p>
       <ul>
         <li>
-          <strong>Third-Party Ad Networks:</strong> If display ads are active on select pages, third-party ad
-          providers may use standard cookies or privacy-preserving ad measurement signals subject to your browser
-          privacy settings and applicable consent mechanisms.
+          <strong>Third-Party Ad Networks:</strong> If display ads are introduced on select pages in the future,
+          third-party ad providers may use standard cookies or privacy-preserving ad measurement signals subject to
+          your browser privacy settings and applicable consent mechanisms.
         </li>
         <li>
-          <strong>Affiliate Links:</strong> Outbound links to cloud tools, books, hardware, or developer services
-          may include affiliate tags. Clicking these links may set a referral cookie by the merchant at no extra cost
-          to you.
+          <strong>Affiliate Links:</strong> If affiliate referral links to cloud tools, books, hardware, or developer
+          services are included in the future, clicking those links will be disclosed and may set a referral cookie by
+          the merchant at no extra cost to you.
         </li>
       </ul>
 
@@ -88,6 +91,13 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         Because x0craft does not collect or store personal user profiles, there is no personal account data retained
         on our origin. You may clear your browser <code>localStorage</code> and cookies at any time through your
         browser settings.
+      </p>
+      <p>
+        For privacy questions, corrections, or legal inquiries, please contact <code>@x0craft</code> via the{' '}
+        <a href="https://github.com/neotales" target="_blank" rel="noopener noreferrer">
+          github.com/neotales
+        </a>{' '}
+        GitHub profile or open an issue on an associated repository.
       </p>
     </div>
   </section>

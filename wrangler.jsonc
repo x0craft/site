@@ -1,0 +1,20 @@
+// Cloudflare static assets configuration for x0craft-site.
+//
+// Deployment modes:
+//   - Cloudflare Pages: build command `bun run build`, build output directory `dist`.
+//   - Wrangler Workers Static Assets: `bun run build && wrangler deploy`.
+//
+// Cloudflare Web Analytics:
+//   Enable directly in the Cloudflare dashboard (auto-injected beacon) OR set
+//   `PUBLIC_CF_ANALYTICS_TOKEN` at build time (both allowed by `public/_headers` CSP).
+{
+  "name": "x0craft-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
