@@ -49,7 +49,7 @@ const backlinkStatuses = allStatuses
 >
   <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
     <!-- Breadcrumb with Clickable Category -->
-    <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+    <nav aria-label="Breadcrumb" class="rpg-plaque-sm mb-6 flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
       <a href="/" class="hover:text-foreground transition-colors">~</a>
       <span>/</span>
       <a href="/docs" class="hover:text-foreground transition-colors">docs</a>
@@ -65,7 +65,7 @@ const backlinkStatuses = allStatuses
     </nav>
 
     <!-- Collapsible Mobile Category & Docs Nav Drawer -->
-    <details class="lg:hidden mb-4 rounded-md border border-border bg-card group">
+    <details class="rpg-subpanel lg:hidden mb-4 rounded-md border border-border bg-card group">
       <summary class="flex cursor-pointer list-none [&::-webkit-details-marker]:hidden items-center justify-between px-4 py-3 text-sm font-semibold text-foreground">
         <span class="flex items-center gap-2">
           <svg
@@ -171,7 +171,7 @@ const backlinkStatuses = allStatuses
         <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-1 space-y-4">
           <nav
             aria-label="Documentation sidebar"
-            class="rounded-md border border-border bg-card p-4 space-y-4"
+            class="rpg-panel rounded-md border border-border bg-card p-4 space-y-4"
           >
             <div class="flex items-center justify-between border-b border-border pb-3">
               <a
@@ -274,7 +274,7 @@ const backlinkStatuses = allStatuses
 
       <!-- Center Column: Doc Header, Content & Backlinks -->
       <div class="min-w-0 lg:col-span-6">
-        <header class="mb-8 max-w-[68ch] space-y-4">
+        <header class="rpg-plaque mb-8 max-w-[68ch] space-y-4">
           <div class="flex flex-wrap items-center gap-2">
             <a
               href={`/docs/category/${currentCategorySlug}`}
@@ -332,7 +332,7 @@ const backlinkStatuses = allStatuses
 
         <article
           data-pagefind-body
-          class="prose dark:prose-invert max-w-[68ch] prose-headings:scroll-mt-24 prose-pre:border-border prose-img:rounded-md"
+          class="rpg-panel rpg-prose-panel prose dark:prose-invert max-w-[68ch] prose-headings:scroll-mt-24 prose-pre:border-border prose-img:rounded-md"
         >
           <meta data-pagefind-meta="type:docs" />
           <meta data-pagefind-meta={`title:${doc.data.title}`} />
@@ -342,7 +342,7 @@ const backlinkStatuses = allStatuses
 
         <!-- Backlinks Section -->
         {(backlinkPosts.length > 0 || backlinkStatuses.length > 0) && (
-          <section class="mt-12 max-w-[68ch] rounded-md border border-border bg-card p-6 space-y-4">
+          <section class="rpg-panel mt-12 max-w-[68ch] rounded-md border border-border bg-card p-6 space-y-4">
             <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
               Referenced by
             </h2>
@@ -390,7 +390,7 @@ const backlinkStatuses = allStatuses
       <aside class="hidden lg:block lg:col-span-3">
         <div class="sticky top-24 space-y-4">
           <TableOfContents client:load headings={headings} variant="desktop" />
-          <div class="rounded-md border border-border bg-card p-3 flex flex-col gap-2">
+          <div class="rpg-subpanel rounded-md border border-border bg-card p-3 flex flex-col gap-2">
             <a
               href={`/docs/category/${currentCategorySlug}`}
               class="inline-flex items-center gap-1.5 font-mono text-xs text-accent-pink hover:underline"

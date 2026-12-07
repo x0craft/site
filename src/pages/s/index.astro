@@ -44,9 +44,9 @@ const renderedStatuses = await Promise.all(
   title="Statuses"
   description="Developer micro-posts, open-source releases, security notes, and engineering dispatches from x0craft."
 >
-  <section class="mx-auto min-h-screen max-w-2xl border-x border-border bg-background">
+  <section class="rpg-panel mx-auto min-h-screen max-w-2xl border-x border-border bg-background">
     <!-- Sticky Top Header Bar -->
-    <div class="sticky top-16 z-20 flex items-center justify-between border-b border-border bg-background px-4 py-2.5">
+    <div class="x0-sticky-subbar sticky top-16 z-20 flex items-center justify-between border-b border-border bg-background px-4 py-2.5">
       <div class="flex items-center gap-2">
         <h1 class="text-base font-bold tracking-tight text-foreground">x0craft</h1>
         <span
@@ -63,16 +63,14 @@ const renderedStatuses = await Promise.all(
 
     <!-- Profile Header Banner -->
     <header>
-      <div class="flex justify-end sm:block h-44 sm:h-52 w-full overflow-hidden border-b border-border bg-[#e5e5e5] dark:bg-[#000000]">
-        <img
-          src="/assets/x0craft-logo-light.png"
-          alt="x0craft profile cover banner"
-          class="block dark:hidden h-full w-[168%] max-w-none shrink-0 sm:w-full object-cover object-center sm:object-[50%_18%]"
-        />
+      <div class="x0-banner-wrap flex justify-end sm:block h-44 sm:h-52 w-full overflow-hidden border-b border-border">
         <img
           src="/assets/x0craft-logo-dark.png"
+          data-theme-banner
           alt="x0craft profile cover banner"
-          class="hidden dark:block h-full w-[168%] max-w-none shrink-0 sm:w-full object-cover object-center sm:object-[50%_18%]"
+          width="1920"
+          height="1080"
+          class="x0-banner-img h-full w-[168%] max-w-none shrink-0 sm:w-full object-cover object-center sm:object-[50%_18%]"
         />
       </div>
 
@@ -365,7 +363,7 @@ const renderedStatuses = await Promise.all(
                   )}
 
                   <!-- Bottom Action Bar -->
-                  <div class="mt-3 flex max-w-md items-center justify-between gap-2 text-xs text-muted-foreground">
+                  <div class="mt-3 flex max-w-md flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs text-muted-foreground">
                     <a
                       href={permalink}
                       class="inline-flex items-center gap-1.5 rounded px-2 py-1 transition-colors hover:bg-secondary hover:text-foreground"

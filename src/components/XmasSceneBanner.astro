@@ -1,0 +1,87 @@
+---
+import XmasLights from '@components/XmasLights.astro';
+
+interface Props {
+  scene?: 'hero' | 'footer';
+  compact?: boolean;
+  showLights?: boolean;
+  class?: string;
+}
+
+const {
+  scene = 'hero',
+  compact = false,
+  showLights = false,
+  class: className = '',
+} = Astro.props;
+
+const isFooter = scene === 'footer';
+---
+
+{isFooter ? (
+  <div class={`xmas-only-block border-t-2 border-b-2 border-[#B88A32] bg-[#07110D] print:hidden ${className}`} aria-hidden="true">
+    <div class="relative mx-auto max-w-7xl overflow-hidden">
+      <XmasLights compact class="absolute inset-x-0 top-0 z-10" />
+      <picture>
+        <source srcset="/assets/christmas/scene-winter-night.webp" type="image/webp" />
+        <img
+          src="/assets/christmas/scene-winter-night.png"
+          alt=""
+          width="1440"
+          height="420"
+          class="block h-[176px] w-full object-cover object-bottom sm:h-[224px]"
+        />
+      </picture>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-center gap-6 px-6 pb-1.5 sm:gap-14 sm:px-16 sm:pb-2.5">
+        <img src="/assets/christmas/reindeer.png" alt="" width="240" height="240" class="w-20 h-20 object-contain object-bottom sm:w-28 sm:h-28" />
+        <img src="/assets/christmas/santa.png" alt="" width="192" height="224" class="w-11 h-[52px] object-contain object-bottom sm:w-14 sm:h-[66px]" />
+        <img src="/assets/christmas/reindeer.png" alt="" width="240" height="240" class="w-20 h-20 -scale-x-100 object-contain object-bottom sm:w-28 sm:h-28" />
+      </div>
+    </div>
+  </div>
+) : (
+  <div class={`xmas-only-block print:hidden ${className}`} aria-hidden="true">
+    <div class="xmas-scene-frame relative overflow-hidden rounded-lg border-2 border-[#B88A32] bg-[#07110D]">
+      {showLights && (
+        <XmasLights compact class="absolute inset-x-0 top-0 z-10" />
+      )}
+
+      <picture>
+        <source srcset="/assets/christmas/scene-winter-night.webp" type="image/webp" />
+        <img
+          src="/assets/christmas/scene-winter-night.png"
+          alt=""
+          width="1440"
+          height="420"
+          class={`block w-full object-cover object-bottom ${
+            compact ? 'h-[184px] sm:h-[220px]' : 'h-[260px] sm:h-[320px]'
+          }`}
+        />
+      </picture>
+
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-center gap-6 px-4 pb-1.5 sm:gap-14 sm:px-10 sm:pb-2.5">
+        <img
+          src="/assets/christmas/reindeer.png"
+          alt=""
+          width="240"
+          height="240"
+          class="h-20 w-20 shrink-0 object-contain object-bottom sm:h-28 sm:w-28"
+        />
+        <img
+          src="/assets/christmas/santa.png"
+          alt=""
+          width="192"
+          height="224"
+          class="h-[52px] w-11 shrink-0 object-contain object-bottom sm:h-[66px] sm:w-14"
+        />
+        <img
+          src="/assets/christmas/reindeer.png"
+          alt=""
+          width="240"
+          height="240"
+          class="h-20 w-20 shrink-0 -scale-x-100 object-contain object-bottom sm:h-28 sm:w-28"
+        />
+      </div>
+    </div>
+  </div>
+)}

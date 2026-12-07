@@ -7,7 +7,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
   description="Privacy Policy for x0craft covering static hosting on Cloudflare, localStorage preferences, Cloudflare Web Analytics, and monetization disclosure policy."
 >
   <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="mb-8 space-y-2 border-b border-border pb-6">
+    <div class="rpg-plaque mb-8 space-y-2 border-b border-border pb-6">
       <p class="font-mono text-xs text-muted-foreground">
         Legal and compliance
       </p>
@@ -19,7 +19,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
       </p>
     </div>
 
-    <div class="prose dark:prose-invert max-w-[68ch] space-y-6">
+    <div class="rpg-panel rpg-prose-panel prose dark:prose-invert max-w-[68ch] space-y-6">
       <p>
         <strong>x0craft</strong> (<code>Null Craft</code>) is a static technical publication hosted on
         Cloudflare edge infrastructure. We respect your privacy and minimize data collection by design.
@@ -41,8 +41,9 @@ import BaseLayout from '@layouts/BaseLayout.astro';
       </p>
       <ul>
         <li>
-          <code>x0craft-theme</code>: Stores your chosen color theme (<code>dark</code> or <code>light</code>)
-          locally on your device so pages render without theme flicker. This value is never transmitted to our servers.
+          <code>x0craft-theme-v2</code> (migrating legacy <code>x0craft-theme</code>): Stores your chosen
+          theme identifier locally on your device so pages render without theme flicker. This value is never
+          transmitted to our servers.
         </li>
       </ul>
 

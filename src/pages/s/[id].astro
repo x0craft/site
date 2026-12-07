@@ -58,9 +58,9 @@ const timeStr = new Intl.DateTimeFormat('en-US', {
   type="article"
   pubDate={status.data.pubDate}
 >
-  <section class="mx-auto min-h-screen max-w-2xl border-x border-border bg-background">
+  <section class="rpg-panel mx-auto min-h-screen max-w-2xl border-x border-border bg-background">
     <!-- Sticky Back Header -->
-    <div class="sticky top-16 z-20 flex items-center justify-between border-b border-border bg-background px-4 py-3">
+    <div class="x0-sticky-subbar sticky top-16 z-20 flex items-center justify-between border-b border-border bg-background px-4 py-3">
       <a href="/s" class="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-accent-purple transition-colors">
         <span aria-hidden="true">←</span>
         <span>Post</span>
@@ -206,7 +206,7 @@ const timeStr = new Intl.DateTimeFormat('en-US', {
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-3 text-xs text-muted-foreground">
+      <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-3 text-xs text-muted-foreground">
         <button
           type="button"
           id="quote-single-status-btn"

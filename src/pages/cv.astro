@@ -67,7 +67,7 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
 >
   <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 print:py-2 print:px-3">
     <!-- Header Profile -->
-    <header class="mb-10 flex flex-col gap-6 border-b border-border pb-8 sm:flex-row sm:items-start sm:justify-between print:mb-4 print:pb-4">
+    <header class="rpg-plaque mb-10 flex flex-col gap-6 border-b border-border pb-8 sm:flex-row sm:items-start sm:justify-between print:mb-4 print:pb-4">
       <div class="flex items-start gap-5">
         <div class="print:hidden">
           <AnimeAvatar size="lg" />
@@ -101,12 +101,12 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
 
     <!-- Impact Highlights -->
     <section aria-label="Key impact metrics" class="mb-10 print:mb-4">
-      <h2 class="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground print:mb-2 print:break-after-avoid">
+      <h2 class="rpg-plaque-sm mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground print:mb-2 print:break-after-avoid">
         Verified impact metrics
       </h2>
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 print:grid-cols-4 print:gap-2.5">
         {cvData.highlights.map((stat) => (
-          <div class="rounded-md border border-border bg-card p-4 print:p-2.5 print:break-inside-avoid">
+          <div class="rpg-subpanel rounded-md border border-border bg-card p-4 print:p-2.5 print:break-inside-avoid">
             <p class="font-mono text-2xl font-bold text-foreground tabular-nums print:text-xl">
               {stat.value}
             </p>
@@ -120,12 +120,12 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
 
     <!-- Core Skills Matrix -->
     <section aria-label="Core skills matrix" class="mb-12 print:mb-4">
-      <h2 class="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground print:mb-2 print:break-after-avoid">
+      <h2 class="rpg-plaque-sm mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground print:mb-2 print:break-after-avoid">
         Core skills matrix
       </h2>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-2.5">
         {cvData.skills.map((group) => (
-          <div class="rounded-md border border-border bg-card p-4 print:p-2.5 print:break-inside-avoid">
+          <div class="rpg-subpanel rounded-md border border-border bg-card p-4 print:p-2.5 print:break-inside-avoid">
             <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
               {group.category}
             </h3>
@@ -144,7 +144,7 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
 
     <!-- Experience Timeline + Interactive Domain Filter -->
     <section aria-label="Experience timeline" class="mb-12 print:mb-4">
-      <div class="mb-6 flex flex-wrap items-center justify-between gap-4 print:mb-2.5 print:break-after-avoid">
+      <div class="rpg-plaque-sm mb-6 flex flex-wrap items-center justify-between gap-4 print:mb-2.5 print:break-after-avoid">
         <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground print:break-after-avoid">
           Experience timeline
         </h2>
@@ -174,11 +174,11 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
           return (
             <article
               data-cv-entry-domains={entryDomains}
-              class={`cv-entry relative rounded-md border border-border bg-card p-6 print:p-3 ${hasSubsections ? '' : 'print:break-inside-avoid'}`}
+              class={`cv-entry rpg-panel relative rounded-md border border-border bg-card p-6 print:p-3 ${hasSubsections ? '' : 'print:break-inside-avoid'}`}
             >
               <!-- Timeline dot -->
               <span
-                class="absolute -left-[1.7rem] sm:-left-[2.2rem] top-7 print:top-4 h-3 w-3 rounded-full border-2 border-background bg-foreground"
+                class="cv-timeline-dot absolute -left-[1.7rem] sm:-left-[2.2rem] top-7 print:top-4 h-3 w-3 rounded-full border-2 border-background bg-foreground"
                 aria-hidden="true"
               ></span>
 
@@ -260,13 +260,13 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
     </section>
 
     <!-- Education & Clearance -->
-    <section aria-label="Education and credentials" class="rounded-md border border-border bg-card p-6 print:p-3 print:break-inside-avoid">
+    <section aria-label="Education and credentials" class="rpg-panel rounded-md border border-border bg-card p-6 print:p-3 print:break-inside-avoid">
       <h2 class="mb-4 font-mono text-xs font-semibold uppercase tracking-wider text-foreground print:mb-2 print:break-after-avoid">
         Education &amp; clearance
       </h2>
       <div class="grid gap-4 sm:grid-cols-2 print:grid-cols-2 print:gap-2.5">
         {cvData.educationAndClearance.map((cred) => (
-          <div class="rounded-md border border-border bg-background p-4 print:p-2.5">
+          <div class="rpg-subpanel rounded-md border border-border bg-background p-4 print:p-2.5">
             <p class="font-semibold text-sm text-foreground">{cred.label}</p>
             <p class="mt-1 font-mono text-xs text-muted-foreground">{cred.detail}</p>
           </div>

@@ -1,0 +1,108 @@
+---
+import { THEMES, DEFAULT_THEME_ID } from '@data/themes';
+
+interface Props {
+  class?: string;
+  compactMobile?: boolean;
+}
+
+const { class: className = '', compactMobile = false } = Astro.props;
+const defaultTheme = THEMES.find((t) => t.id === DEFAULT_THEME_ID) ?? THEMES[0];
+---
+
+<x0-theme-select class={`relative inline-flex items-center ${className}`}>
+  <span
+    data-theme-dot
+    class="pointer-events-none absolute left-2.5 h-2.5 w-2.5 shrink-0 rounded-full border border-border"
+    style={`background-color: ${defaultTheme.swatch};`}
+    aria-hidden="true"
+  ></span>
+
+  <select
+    data-theme-select
+    aria-label="Select site theme"
+    class={`h-9 cursor-pointer appearance-none truncate rounded-md border border-input bg-card pl-7 pr-6 text-xs font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+      compactMobile ? 'w-[112px] sm:w-auto sm:max-w-[176px]' : 'w-full sm:w-auto sm:min-w-[164px]'
+    }`}
+  >
+    {THEMES.map((theme) => (
+      <option value={theme.id} selected={theme.id === DEFAULT_THEME_ID} class="bg-card text-foreground">
+        {theme.label}
+      </option>
+    ))}
+  </select>
+
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="pointer-events-none absolute right-2 h-3.5 w-3.5 text-muted-foreground"
+    aria-hidden="true"
+  >
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+</x0-theme-select>
+
+<script>
+  import { THEMES, DEFAULT_THEME_ID, type ThemeId } from '@data/themes';
+
+  const SWATCH_MAP: Record<string, string> = Object.fromEntries(
+    THEMES.map((t) => [t.id, t.swatch])
+  );
+
+  class X0ThemeSelect extends HTMLElement {
+    private selectEl: HTMLSelectElement | null = null;
+    private dotEl: HTMLElement | null = null;
+
+    private onSelectChange = () => {
+      if (!this.selectEl) return;
+      const next = this.selectEl.value as ThemeId;
+      const apply = (window as unknown as { __x0ApplyTheme?: (id: string, persist?: boolean) => void })
+        .__x0ApplyTheme;
+      if (typeof apply === 'function') {
+        apply(next, true);
+      }
+      this.syncUI(next);
+    };
+
+    private onThemeEvent = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ theme?: string }>).detail;
+      const active = detail?.theme || document.documentElement.dataset.x0Theme || DEFAULT_THEME_ID;
+      this.syncUI(active);
+    };
+
+    connectedCallback() {
+      this.selectEl = this.querySelector('select[data-theme-select]') || this.querySelector('select');
+      this.dotEl = this.querySelector('[data-theme-dot]');
+
+      const current = document.documentElement.dataset.x0Theme || DEFAULT_THEME_ID;
+      this.syncUI(current);
+
+      this.selectEl?.addEventListener('change', this.onSelectChange);
+      window.addEventListener('x0-theme-change', this.onThemeEvent);
+    }
+
+    disconnectedCallback() {
+      this.selectEl?.removeEventListener('change', this.onSelectChange);
+      window.removeEventListener('x0-theme-change', this.onThemeEvent);
+    }
+
+    private syncUI(themeId: string) {
+      const resolved = SWATCH_MAP[themeId] ? themeId : DEFAULT_THEME_ID;
+      if (this.selectEl && this.selectEl.value !== resolved) {
+        this.selectEl.value = resolved;
+      }
+      if (this.dotEl) {
+        this.dotEl.style.backgroundColor = SWATCH_MAP[resolved] ?? SWATCH_MAP[DEFAULT_THEME_ID];
+      }
+    }
+  }
+
+  if (!customElements.get('x0-theme-select')) {
+    customElements.define('x0-theme-select', X0ThemeSelect);
+  }
+</script>

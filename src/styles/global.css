@@ -6,89 +6,323 @@
 @import '@fontsource/jetbrains-mono/500.css';
 @import '@fontsource/jetbrains-mono/600.css';
 @import '@fontsource/jetbrains-mono/700.css';
+@import '@fontsource/newsreader/500.css';
+@import '@fontsource/newsreader/600.css';
+@import '@fontsource/newsreader/700.css';
+@import '@fontsource/silkscreen/400.css';
+@import '@fontsource/silkscreen/700.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    color-scheme: light;
-
-    --background: 0 0% 98%;
-    --foreground: 240 8% 7%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 240 8% 7%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 8% 7%;
-
-    --primary: 263 70% 50%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 240 5% 96%;
-    --secondary-foreground: 240 8% 7%;
-
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 5% 34%;
-
-    --accent: 240 5% 96%;
-    --accent-foreground: 240 8% 7%;
-
-    --destructive: 0 74% 42%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 263 70% 50%;
-
-    /* Base radius 8px: rounded-md resolves to 6px, rounded resolves to 4px */
-    --radius: 0.5rem;
-
-    /* WCAG AA+ semantic accent tokens for light mode */
-    --accent-purple: #5b21b6;
-    --accent-pink: #9d174d;
-    --accent-orange: #9a3412;
-    --accent-emerald: #047857;
-  }
-
-  .dark {
+  /* 1. Obsidian Dark (obsidian-dark, default) — Black, dark grey, silver + purple/orange/pink */
+  :root,
+  .dark,
+  :root.dark,
+  :root[data-x0-theme="obsidian-dark"] {
     color-scheme: dark;
 
-    --background: 240 10% 4%;
-    --foreground: 240 5% 96%;
+    --background: 240 14% 3%;        /* #060608 */
+    --foreground: 240 20% 92%;       /* #E6E6EE */
 
-    --card: 240 8% 7%;
-    --card-foreground: 240 5% 96%;
+    --card: 240 13% 7%;              /* #111116 */
+    --card-foreground: 240 20% 92%;
 
-    --popover: 240 8% 7%;
-    --popover-foreground: 240 5% 96%;
+    --popover: 240 13% 7%;           /* #111116 */
+    --popover-foreground: 240 20% 92%;
 
-    --primary: 262 83% 58%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 262 83% 58%;          /* #7C3AED */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF */
 
-    --secondary: 240 7% 10%;
-    --secondary-foreground: 240 5% 96%;
+    --secondary: 240 11% 12%;        /* #1B1B22 */
+    --secondary-foreground: 240 20% 92%;
 
-    --muted: 240 7% 10%;
-    --muted-foreground: 240 5% 65%;
+    --muted: 240 11% 12%;            /* #1B1B22 */
+    --muted-foreground: 240 10% 67%; /* #A2A2B2 */
 
-    --accent: 240 7% 10%;
-    --accent-foreground: 240 5% 96%;
+    --accent: 240 11% 12%;           /* #1B1B22 */
+    --accent-foreground: 240 20% 92%;
 
-    --destructive: 0 72% 51%;
+    --destructive: 0 74% 42%;        /* #B91C1C */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 240 8% 16%;
-    --input: 240 8% 16%;
-    --ring: 255 92% 76%;
+    --border: 240 11% 22%;           /* #32323E */
+    --input: 240 11% 22%;            /* #32323E */
+    --ring: 270 95% 75%;             /* #C084FC */
 
-    /* WCAG AA+ semantic accent tokens for dark mode */
-    --accent-purple: #c4b5fd;
-    --accent-pink: #f472b6;
-    --accent-orange: #fb923c;
-    --accent-emerald: #34d399;
+    --radius: 0.5rem;
+
+    --accent-purple: #C084FC;
+    --accent-orange: #FB923C;
+    --accent-pink: #F472B6;
+    --accent-emerald: #34D399;
+
+    --pagefind-ui-scale: 0.95;
+    --pagefind-ui-primary: #C084FC;
+    --pagefind-ui-text: hsl(var(--foreground));
+    --pagefind-ui-background: hsl(var(--card));
+    --pagefind-ui-border: hsl(var(--border));
+    --pagefind-ui-tag: hsl(var(--secondary));
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 0.375rem;
+    --pagefind-ui-font: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  /* 2. Silver Light (silver-light) */
+  :root.light,
+  :root[data-x0-theme="silver-light"] {
+    color-scheme: light;
+
+    --background: 240 20% 97%;       /* #F6F6F9 */
+    --foreground: 240 16% 7%;        /* #101016 */
+
+    --card: 0 0% 100%;               /* #FFFFFF */
+    --card-foreground: 240 16% 7%;
+
+    --popover: 0 0% 100%;            /* #FFFFFF */
+    --popover-foreground: 240 16% 7%;
+
+    --primary: 263 70% 50%;          /* #6D28D9 */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF */
+
+    --secondary: 240 14% 93%;        /* #EAEAEF */
+    --secondary-foreground: 240 16% 7%;
+
+    --muted: 240 14% 93%;            /* #EAEAEF */
+    --muted-foreground: 240 7% 35%;  /* #52525E */
+
+    --accent: 240 14% 93%;           /* #EAEAEF */
+    --accent-foreground: 240 16% 7%;
+
+    --destructive: 0 74% 42%;        /* #B91C1C */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 15% 85%;           /* #D4D4DF */
+    --input: 240 15% 85%;            /* #D4D4DF */
+    --ring: 263 70% 50%;             /* #6D28D9 */
+
+    --radius: 0.5rem;
+
+    --accent-purple: #5B21B6;
+    --accent-orange: #9A3412;
+    --accent-pink: #9D174D;
+    --accent-emerald: #047857;
+
+    --pagefind-ui-primary: #5B21B6;
+  }
+
+  /* 3. Carbon Ember (graphite-ember) */
+  :root[data-x0-theme="graphite-ember"] {
+    color-scheme: dark;
+
+    --background: 220 14% 4%;        /* #090A0C */
+    --foreground: 223 16% 91%;       /* #E5E7EC */
+
+    --card: 220 14% 8%;              /* #121418 */
+    --card-foreground: 223 16% 91%;
+
+    --popover: 220 14% 8%;           /* #121418 */
+    --popover-foreground: 223 16% 91%;
+
+    --primary: 17 88% 40%;           /* #C2410C */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF */
+
+    --secondary: 220 14% 12%;        /* #1B1E24 */
+    --secondary-foreground: 223 16% 91%;
+
+    --muted: 220 14% 12%;            /* #1B1E24 */
+    --muted-foreground: 221 11% 65%; /* #9DA3B0 */
+
+    --accent: 220 14% 12%;           /* #1B1E24 */
+    --accent-foreground: 223 16% 91%;
+
+    --destructive: 0 74% 42%;        /* #B91C1C */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 221 15% 21%;           /* #2E333E */
+    --input: 221 15% 21%;            /* #2E333E */
+    --ring: 27 96% 61%;              /* #FB923C */
+
+    --radius: 0.5rem;
+
+    --accent-purple: #C4B5FD;
+    --accent-orange: #FB923C;
+    --accent-pink: #F472B6;
+    --accent-emerald: #34D399;
+
+    --pagefind-ui-primary: #FB923C;
+  }
+
+  /* 4. Nocturne Plum (amethyst-slate) */
+  :root[data-x0-theme="amethyst-slate"] {
+    color-scheme: dark;
+
+    --background: 262 33% 5%;        /* #0B0810 */
+    --foreground: 260 46% 95%;       /* #F0ECF8 */
+
+    --card: 258 29% 9%;              /* #14101D */
+    --card-foreground: 260 46% 95%;
+
+    --popover: 258 29% 9%;           /* #14101D */
+    --popover-foreground: 260 46% 95%;
+
+    --primary: 262 83% 58%;          /* #7C3AED */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF */
+
+    --secondary: 259 28% 13%;        /* #1E182B */
+    --secondary-foreground: 260 46% 95%;
+
+    --muted: 259 28% 13%;            /* #1E182B */
+    --muted-foreground: 257 19% 70%; /* #ADA5C2 */
+
+    --accent: 259 28% 13%;           /* #1E182B */
+    --accent-foreground: 260 46% 95%;
+
+    --destructive: 0 74% 42%;        /* #B91C1C */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 257 27% 24%;           /* #352C4C */
+    --input: 257 27% 24%;            /* #352C4C */
+    --ring: 330 86% 70%;             /* #F472B6 */
+
+    --radius: 0.5rem;
+
+    --accent-purple: #C4B5FD;
+    --accent-orange: #FB923C;
+    --accent-pink: #F472B6;
+    --accent-emerald: #34D399;
+
+    --pagefind-ui-primary: #F472B6;
+  }
+
+  /* 5. Black Mage HD-2D (black-mage) */
+  :root[data-x0-theme="black-mage"] {
+    color-scheme: dark;
+
+    --background: 257 41% 7%;        /* #0E0A18 */
+    --foreground: 262 48% 95%;       /* #F2EEF9 */
+
+    --card: 256 39% 10%;             /* #140F22 */
+    --card-foreground: 262 48% 95%;
+
+    --popover: 256 39% 10%;          /* #140F22 */
+    --popover-foreground: 262 48% 95%;
+
+    --primary: 263 70% 50%;          /* #6D28D9 */
+    --primary-foreground: 257 100% 99%; /* #FAF8FF */
+
+    --secondary: 257 35% 14%;        /* #1E1730 */
+    --secondary-foreground: 262 48% 95%;
+
+    --muted: 257 35% 14%;            /* #1E1730 */
+    --muted-foreground: 258 19% 73%; /* #B6AEC8 */
+
+    --accent: 257 35% 14%;           /* #1E1730 */
+    --accent-foreground: 262 48% 95%;
+
+    --destructive: 0 74% 42%;        /* #B91C1C */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 260 28% 52%;           /* #7A63A8 */
+    --input: 260 28% 52%;            /* #7A63A8 */
+    --ring: 255 92% 76%;             /* #A78BFA */
+
+    --radius: 0px;
+
+    --accent-purple: #C4B5FD;
+    --accent-orange: #FB923C;
+    --accent-pink: #F472B6;
+    --accent-emerald: #34D399;
+
+    --pagefind-ui-primary: #C4B5FD;
+    --pagefind-ui-border-radius: 0px;
+  }
+
+  /* 6. White Mage HD-2D (white-mage) */
+  :root[data-x0-theme="white-mage"] {
+    color-scheme: light;
+
+    --background: 41 42% 93%;        /* #F4EFE4 */
+    --foreground: 270 23% 10%;       /* #1A1420 */
+
+    --card: 42 50% 96%;              /* #FAF7F0 */
+    --card-foreground: 270 23% 10%;
+
+    --popover: 42 50% 96%;           /* #FAF7F0 */
+    --popover-foreground: 270 23% 10%;
+
+    --primary: 336 74% 35%;          /* #9D174D */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF */
+
+    --secondary: 42 38% 88%;         /* #ECE5D5 */
+    --secondary-foreground: 270 23% 10%;
+
+    --muted: 42 38% 88%;             /* #ECE5D5 */
+    --muted-foreground: 270 12% 32%; /* #52485C */
+
+    --accent: 42 38% 88%;            /* #ECE5D5 */
+    --accent-foreground: 270 23% 10%;
+
+    --destructive: 0 74% 42%;        /* #B91C1C */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 39 60% 39%;            /* #9E7428 */
+    --input: 39 60% 39%;             /* #9E7428 */
+    --ring: 336 74% 35%;             /* #9D174D */
+
+    --radius: 0px;
+
+    --accent-purple: #5B21B6;
+    --accent-orange: #9A3412;
+    --accent-pink: #9D174D;
+    --accent-emerald: #065F46; /* 6.12:1 on #ECE5D5, 7.18:1 on #FAF7F0 */
+
+    --pagefind-ui-primary: #9D174D;
+    --pagefind-ui-border-radius: 0px;
+  }
+
+  /* 7. Christmas (christmas) — Deep evergreen winter night, zero cyan, zero blur */
+  :root[data-x0-theme="christmas"] {
+    color-scheme: dark;
+
+    --background: 156 42% 5%;        /* #07110D */
+    --foreground: 140 16% 96%;       /* #F4F7F5 */
+
+    --card: 152 32% 8%;              /* #0E1B15 */
+    --card-foreground: 140 16% 96%;
+
+    --popover: 152 32% 8%;           /* #0E1B15 */
+    --popover-foreground: 140 16% 96%;
+
+    --primary: 0 74% 42%;            /* #B91C1C */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF */
+
+    --secondary: 155 31% 12%;        /* #152820 */
+    --secondary-foreground: 140 16% 96%;
+
+    --muted: 155 31% 12%;            /* #152820 */
+    --muted-foreground: 150 13% 70%; /* #A8BCB2 */
+
+    --accent: 155 31% 12%;           /* #152820 */
+    --accent-foreground: 140 16% 96%;
+
+    --destructive: 0 74% 42%;        /* #B91C1C */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 153 27% 20%;           /* #254034 */
+    --input: 153 27% 20%;            /* #254034 */
+    --ring: 43 96% 56%;              /* #FBBF24 */
+
+    --radius: 0.5rem;
+
+    --accent-purple: #C4B5FD;
+    --accent-orange: #FBBF24;
+    --accent-pink: #FB7185;
+    --accent-emerald: #4ADE80;
+
+    --pagefind-ui-primary: #FB7185;
   }
 
   * {
@@ -107,6 +341,11 @@
 
   body {
     @apply bg-background text-foreground font-sans selection:bg-primary/25 selection:text-foreground;
+  }
+
+  x0-theme-select option {
+    background-color: hsl(var(--card));
+    color: hsl(var(--foreground));
   }
 
   code,
@@ -164,6 +403,37 @@
   }
 }
 
+/* Theme-specific RPG & Christmas elements are strictly hidden in all clean themes */
+.rpg-only,
+.rpg-only-block,
+.rpg-only-grid,
+.rpg-bm-only,
+.rpg-bm-only-block,
+.rpg-bm-only-grid,
+.rpg-wm-only,
+.rpg-wm-only-block,
+.rpg-wm-only-grid,
+.xmas-only,
+.xmas-only-block,
+.xmas-only-grid {
+  display: none;
+}
+
+.rpg-sprite,
+.rpg-scene-img {
+  image-rendering: auto;
+}
+
+/* Profile banner framing on /s across themes */
+.x0-banner-wrap {
+  background-color: #000000;
+}
+
+:root.light .x0-banner-wrap,
+:root[data-x0-theme="silver-light"] .x0-banner-wrap {
+  background-color: #e5e5e5;
+}
+
 /* Dual-theme Shiki code blocks */
 .astro-code,
 .astro-code span {
@@ -175,11 +445,47 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
 }
 
 @media not print {
-  html.dark .astro-code,
-  html.dark .astro-code span {
+  html.dark .astro-code {
     color: var(--shiki-dark) !important;
     background-color: var(--shiki-dark-bg) !important;
   }
+
+  html.dark .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: transparent !important;
+  }
+}
+
+/* Prose typography mapped cleanly to theme CSS custom properties */
+.prose {
+  --tw-prose-body: hsl(var(--foreground));
+  --tw-prose-headings: hsl(var(--foreground));
+  --tw-prose-lead: hsl(var(--muted-foreground));
+  --tw-prose-links: var(--accent-purple);
+  --tw-prose-bold: hsl(var(--foreground));
+  --tw-prose-counters: hsl(var(--muted-foreground));
+  --tw-prose-bullets: hsl(var(--muted-foreground));
+  --tw-prose-hr: hsl(var(--border));
+  --tw-prose-quotes: hsl(var(--muted-foreground));
+  --tw-prose-quote-borders: hsl(var(--primary));
+  --tw-prose-captions: hsl(var(--muted-foreground));
+  --tw-prose-code: hsl(var(--foreground));
+  --tw-prose-th-borders: hsl(var(--border));
+  --tw-prose-td-borders: hsl(var(--border));
+  --tw-prose-invert-body: hsl(var(--foreground));
+  --tw-prose-invert-headings: hsl(var(--foreground));
+  --tw-prose-invert-lead: hsl(var(--muted-foreground));
+  --tw-prose-invert-links: var(--accent-purple);
+  --tw-prose-invert-bold: hsl(var(--foreground));
+  --tw-prose-invert-counters: hsl(var(--muted-foreground));
+  --tw-prose-invert-bullets: hsl(var(--muted-foreground));
+  --tw-prose-invert-hr: hsl(var(--border));
+  --tw-prose-invert-quotes: hsl(var(--muted-foreground));
+  --tw-prose-invert-quote-borders: hsl(var(--primary));
+  --tw-prose-invert-captions: hsl(var(--muted-foreground));
+  --tw-prose-invert-code: hsl(var(--foreground));
+  --tw-prose-invert-th-borders: hsl(var(--border));
+  --tw-prose-invert-td-borders: hsl(var(--border));
 }
 
 .prose pre {
@@ -205,7 +511,7 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
   @apply border-l-4 border-primary bg-secondary py-1.5 px-4 rounded-r-md not-italic text-muted-foreground;
 }
 
-/* GitHub-Style Alerts / Admonitions */
+/* GitHub-Style Alerts / Admonitions (zero cyan, AA+ contrast) */
 .gh-alert {
   @apply my-6 rounded-r-md rounded-l-sm border border-border border-l-4 px-4 py-3.5;
   --gh-alert-accent: #0550ae;
@@ -217,7 +523,7 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
 }
 
 .dark .gh-alert {
-  --gh-alert-accent: #79c0ff;
+  --gh-alert-accent: #93c5fd;
   --gh-alert-bg: #101726;
   --gh-alert-border: #253b5e;
 }
@@ -252,7 +558,7 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
 
 .dark .gh-alert-note,
 .dark .gh-alert-info {
-  --gh-alert-accent: #79c0ff;
+  --gh-alert-accent: #93c5fd;
   --gh-alert-bg: #101726;
   --gh-alert-border: #253b5e;
 }
@@ -264,7 +570,7 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
 }
 
 .dark .gh-alert-tip {
-  --gh-alert-accent: #3fb950;
+  --gh-alert-accent: #4ade80;
   --gh-alert-bg: #0f1b14;
   --gh-alert-border: #21492e;
 }
@@ -309,27 +615,6 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
   --gh-alert-border: #59262a;
 }
 
-/* Pagefind UI Theme Overrides */
-:root {
-  --pagefind-ui-scale: 0.95;
-  --pagefind-ui-primary: #6d28d9;
-  --pagefind-ui-text: hsl(var(--foreground));
-  --pagefind-ui-background: hsl(var(--card));
-  --pagefind-ui-border: hsl(var(--border));
-  --pagefind-ui-tag: hsl(var(--secondary));
-  --pagefind-ui-border-width: 1px;
-  --pagefind-ui-border-radius: 0.375rem;
-  --pagefind-ui-font: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-}
-
-.dark {
-  --pagefind-ui-primary: #c4b5fd;
-  --pagefind-ui-text: hsl(var(--foreground));
-  --pagefind-ui-background: hsl(var(--card));
-  --pagefind-ui-border: hsl(var(--border));
-  --pagefind-ui-tag: hsl(var(--secondary));
-}
-
 .pagefind-ui__search-input {
   @apply font-sans !important;
 }
@@ -346,12 +631,800 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
   @apply bg-primary/20 text-foreground rounded px-0.5;
 }
 
-/* Print stylesheet: force crisp light-paper palette even when printing from Dark Mode */
+/* ============================================================================
+   Shared HD-2D RPG Structural Rules (scoped strictly to black-mage & white-mage)
+   ============================================================================ */
+
+:root[data-x0-theme="black-mage"] .rpg-only,
+:root[data-x0-theme="white-mage"] .rpg-only {
+  display: flex;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-only-block,
+:root[data-x0-theme="white-mage"] .rpg-only-block {
+  display: block;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-only-grid,
+:root[data-x0-theme="white-mage"] .rpg-only-grid {
+  display: grid;
+}
+
+:root[data-x0-theme="black-mage"] .rounded,
+:root[data-x0-theme="black-mage"] .rounded-md,
+:root[data-x0-theme="black-mage"] .rounded-lg,
+:root[data-x0-theme="black-mage"] .rounded-xl,
+:root[data-x0-theme="white-mage"] .rounded,
+:root[data-x0-theme="white-mage"] .rounded-md,
+:root[data-x0-theme="white-mage"] .rounded-lg,
+:root[data-x0-theme="white-mage"] .rounded-xl {
+  border-radius: 0;
+}
+
+:root[data-x0-theme="black-mage"] x0-theme-select [data-theme-dot],
+:root[data-x0-theme="white-mage"] x0-theme-select [data-theme-dot] {
+  border-radius: 0;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-hero-section,
+:root[data-x0-theme="white-mage"] .rpg-hero-section {
+  background-color: transparent;
+  border-bottom-width: 0;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-sections-wrap,
+:root[data-x0-theme="white-mage"] .rpg-sections-wrap {
+  border-color: transparent;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-sections-wrap > :not([hidden]) ~ :not([hidden]),
+:root[data-x0-theme="white-mage"] .rpg-sections-wrap > :not([hidden]) ~ :not([hidden]) {
+  border-top-width: 0;
+}
+
+:root[data-x0-theme="black-mage"] footer.rpg-footer,
+:root[data-x0-theme="white-mage"] footer.rpg-footer {
+  margin-top: 0;
+}
+
+:root[data-x0-theme="black-mage"] button:not([tabindex="-1"]),
+:root[data-x0-theme="black-mage"] th,
+:root[data-x0-theme="black-mage"] .rpg-hud-font,
+:root[data-x0-theme="white-mage"] button:not([tabindex="-1"]),
+:root[data-x0-theme="white-mage"] th,
+:root[data-x0-theme="white-mage"] .rpg-hud-font {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-tile,
+:root[data-x0-theme="white-mage"] .rpg-tile {
+  border-radius: 0;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-prose-panel,
+:root[data-x0-theme="white-mage"] .rpg-prose-panel {
+  padding: 1.25rem 1.5rem;
+}
+
+:root[data-x0-theme="black-mage"] .cv-timeline-dot,
+:root[data-x0-theme="white-mage"] .cv-timeline-dot {
+  left: calc(-1.7rem - 11px);
+}
+
+@media (min-width: 640px) {
+  :root[data-x0-theme="black-mage"] .cv-timeline-dot,
+  :root[data-x0-theme="white-mage"] .cv-timeline-dot {
+    left: calc(-2.2rem - 11px);
+  }
+}
+
+/* ============================================================================
+   5. Black Mage HD-2D CSS Zen Garden Skin (strictly scoped to black-mage ONLY)
+   Zero blurs, zero cyan, 9-slice obsidian frames, basalt header/footer, twilight biome
+   ============================================================================ */
+
+:root[data-x0-theme="black-mage"] .rpg-bm-only {
+  display: flex;
+}
+:root[data-x0-theme="black-mage"] .rpg-bm-only-block {
+  display: block;
+}
+:root[data-x0-theme="black-mage"] .rpg-bm-only-grid {
+  display: grid;
+}
+
+:root[data-x0-theme="black-mage"] body {
+  background-color: #0E0A18;
+  background-image: url('/assets/rpg/bg-black-mage-overworld.webp');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+  image-rendering: auto;
+}
+
+:root[data-x0-theme="black-mage"] h1,
+:root[data-x0-theme="black-mage"] h2,
+:root[data-x0-theme="black-mage"] h3,
+:root[data-x0-theme="black-mage"] h4 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 0 #07050F, 1px 1px 0 #07050F;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-header {
+  background-image: url('/assets/rpg/bg-black-mage-header.png');
+  background-repeat: repeat;
+  background-size: 128px 64px;
+  background-color: #120D1F;
+  border-bottom: 3px solid #9B82CC;
+  box-shadow: 0 2px 0 0 #06040D, inset 0 -2px 0 0 #352852;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-header #mobile-nav-drawer {
+  background-color: #140F22;
+  border-top: 2px solid #7A63A8;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-header nav[aria-label="Primary navigation"] a {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: -0.02em;
+  padding: 0.35rem 0.52rem;
+  white-space: nowrap;
+  border-radius: 0;
+  background-color: #1E1730;
+  color: #F2EEF9;
+  border: 2px solid #7A63A8;
+  box-shadow: inset 1px 1px 0 0 #B39DDB, inset -1px -1px 0 0 #0C0816, 2px 2px 0 0 #06040D;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-header nav[aria-label="Primary navigation"] a:hover {
+  background-color: #2A2044;
+  border-color: #C4B5FD;
+  color: #FFFFFF;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-header nav[aria-label="Primary navigation"] a[aria-current="page"] {
+  background-color: #6D28D9;
+  border-color: #C4B5FD;
+  color: #FAF8FF;
+  box-shadow: inset 1px 1px 0 0 #A78BFA, inset -1px -1px 0 0 #3B1282, 2px 2px 0 0 #06040D;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-header a[href="/rss.xml"],
+:root[data-x0-theme="black-mage"] .rpg-header #mobile-menu-toggle,
+:root[data-x0-theme="black-mage"] .rpg-header .x0-search-trigger,
+:root[data-x0-theme="black-mage"] x0-theme-select select {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 11px;
+  border-radius: 0;
+  background-color: #1E1730;
+  color: #F2EEF9;
+  border: 2px solid #7A63A8;
+  box-shadow: inset 1px 1px 0 0 #B39DDB, inset -1px -1px 0 0 #0C0816, 2px 2px 0 0 #06040D;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-header .x0-search-trigger kbd {
+  background-color: #140F22;
+  border-color: #7A63A8;
+  color: #C4B5FD;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-footer {
+  background-image: url('/assets/rpg/bg-black-mage-header.png');
+  background-repeat: repeat;
+  background-size: 128px 64px;
+  background-color: #120D1F;
+  border-top: 3px solid #9B82CC;
+  box-shadow: 0 -2px 0 0 #06040D, inset 0 2px 0 0 #352852;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-panel {
+  background-image: url('/assets/rpg/bg-black-mage-weave.png');
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  background-color: #140F22;
+  background-clip: padding-box;
+  border: 14px solid transparent;
+  border-image-source: url('/assets/rpg/frame-black-mage-9slice.png');
+  border-image-slice: 32;
+  border-image-width: 14px;
+  border-image-repeat: round;
+  border-radius: 0;
+  box-shadow: 0 6px 0 0 rgba(5, 4, 10, 0.82), 0 0 0 1px #06040D;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-subpanel,
+:root[data-x0-theme="black-mage"] .rpg-plaque {
+  background-image: url('/assets/rpg/bg-black-mage-weave.png');
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  background-color: #140F22;
+  background-clip: padding-box;
+  border: 10px solid transparent;
+  border-image-source: url('/assets/rpg/frame-black-mage-sub-9slice.png');
+  border-image-slice: 32;
+  border-image-width: 10px;
+  border-image-repeat: round;
+  border-radius: 0;
+  box-shadow: 0 6px 0 0 rgba(5, 4, 10, 0.82), 0 0 0 1px #06040D;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-plaque {
+  padding: 1.25rem 1.5rem;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-plaque-sm {
+  background-image: url('/assets/rpg/bg-black-mage-weave.png');
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  background-color: #140F22;
+  background-clip: padding-box;
+  border: 10px solid transparent;
+  border-image-source: url('/assets/rpg/frame-black-mage-sub-9slice.png');
+  border-image-slice: 32;
+  border-image-width: 10px;
+  border-image-repeat: round;
+  border-radius: 0;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 4px 0 0 rgba(5, 4, 10, 0.78), 0 0 0 1px #06040D;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-scene-frame {
+  background-color: #140F22;
+  background-clip: padding-box;
+  border: 14px solid transparent;
+  border-image-source: url('/assets/rpg/frame-black-mage-9slice.png');
+  border-image-slice: 32;
+  border-image-width: 14px;
+  border-image-repeat: round;
+  border-radius: 0;
+  box-shadow: 0 6px 0 0 rgba(5, 4, 10, 0.82), 0 0 0 1px #06040D;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-tile {
+  border: 2px solid #7A63A8;
+  background-color: #140F22;
+  box-shadow: inset 1px 1px 0 0 #B39DDB, inset -1px -1px 0 0 #0C0816, 2px 2px 0 0 #06040D;
+}
+
+:root[data-x0-theme="black-mage"] .rpg-divider,
+:root[data-x0-theme="black-mage"] .prose hr {
+  border: 0;
+  height: 24px;
+  opacity: 1;
+  background:
+    url('/assets/rpg/divider-black-mage-filigree.png') center center no-repeat,
+    linear-gradient(to bottom, transparent 10px, #584382 10px, #9B82CC 12px, #2B1F45 14px, transparent 14px);
+  background-size: 320px 24px, 100% 24px;
+  image-rendering: pixelated;
+}
+
+:root[data-x0-theme="black-mage"] a.bg-foreground.text-background,
+:root[data-x0-theme="black-mage"] button.bg-foreground.text-background,
+:root[data-x0-theme="black-mage"] a.bg-primary,
+:root[data-x0-theme="black-mage"] button.bg-primary {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 11px;
+  border-radius: 0;
+  border: 2px solid #06040D;
+  background-color: #6D28D9;
+  color: #FAF8FF;
+  box-shadow: inset 2px 2px 0 0 #A78BFA, inset -2px -2px 0 0 #3B1282, 3px 3px 0 0 #06040D;
+}
+
+:root[data-x0-theme="black-mage"] a.bg-foreground.text-background:active,
+:root[data-x0-theme="black-mage"] button.bg-foreground.text-background:active,
+:root[data-x0-theme="black-mage"] a.bg-primary:active,
+:root[data-x0-theme="black-mage"] button.bg-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: inset 2px 2px 0 0 #3B1282, 1px 1px 0 0 #06040D;
+}
+
+:root[data-x0-theme="black-mage"] a.rounded-md.border.bg-card:not(.rpg-panel):not(.rpg-subpanel),
+:root[data-x0-theme="black-mage"] a.rounded-md.border.bg-secondary:not(.rpg-panel):not(.rpg-subpanel),
+:root[data-x0-theme="black-mage"] button.rounded-md.border:not(.rpg-panel):not(.rpg-subpanel),
+:root[data-x0-theme="black-mage"] button.cv-domain-btn:not(.bg-foreground),
+:root[data-x0-theme="black-mage"] button.project-filter-btn:not(.bg-foreground),
+:root[data-x0-theme="black-mage"] button.copy-install-btn {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 11px;
+  border-radius: 0;
+  border: 2px solid #7A63A8;
+  background-color: #1E1730;
+  color: #F2EEF9;
+  box-shadow: inset 1px 1px 0 0 #B39DDB, inset -1px -1px 0 0 #0C0816, 2px 2px 0 0 #06040D;
+}
+
+:root[data-x0-theme="black-mage"] table thead,
+:root[data-x0-theme="black-mage"] .prose table thead {
+  background-color: #1E1730;
+  border-bottom: 2px solid #7A63A8;
+}
+
+:root[data-x0-theme="black-mage"] table th,
+:root[data-x0-theme="black-mage"] .prose table th {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #C4B5FD;
+}
+
+:root[data-x0-theme="black-mage"] table tbody tr:nth-child(odd),
+:root[data-x0-theme="black-mage"] .prose table tbody tr:nth-child(odd) {
+  background-color: #140F22;
+}
+
+:root[data-x0-theme="black-mage"] table tbody tr:nth-child(even),
+:root[data-x0-theme="black-mage"] .prose table tbody tr:nth-child(even) {
+  background-color: #1A142C;
+}
+
+@media not print {
+  :root[data-x0-theme="black-mage"] .astro-code,
+  :root[data-x0-theme="black-mage"] .prose pre {
+    background-color: #0D0917 !important;
+    border: 2px solid #7A63A8 !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 2px #06040D, inset 0 2px 0 0 #1E1730;
+  }
+}
+
+:root[data-x0-theme="black-mage"] .prose blockquote {
+  background-color: #1A142C;
+  border-left: 4px solid #C4B5FD;
+  border-top: 1px solid #4A3970;
+  border-right: 1px solid #4A3970;
+  border-bottom: 1px solid #4A3970;
+  padding: 0.75rem 1rem;
+}
+
+:root[data-x0-theme="black-mage"] .x0-banner-wrap {
+  background-color: #0E0A18;
+  display: block;
+}
+
+:root[data-x0-theme="black-mage"] .x0-banner-img {
+  width: 100%;
+  object-position: 74% 16%;
+}
+
+@media (min-width: 640px) {
+  :root[data-x0-theme="black-mage"] .x0-banner-img {
+    object-position: 56% 16%;
+  }
+}
+
+/* ============================================================================
+   6. White Mage HD-2D CSS Zen Garden Skin (strictly scoped to white-mage ONLY)
+   Zero blurs, zero cyan, sunlit abbey biome, antique gold 9-slice frames, >= 7:1 HUD
+   ============================================================================ */
+
+:root[data-x0-theme="white-mage"] .rpg-wm-only {
+  display: flex;
+}
+:root[data-x0-theme="white-mage"] .rpg-wm-only-block {
+  display: block;
+}
+:root[data-x0-theme="white-mage"] .rpg-wm-only-grid {
+  display: grid;
+}
+
+:root[data-x0-theme="white-mage"] body {
+  background-color: #F4EFE4;
+  background-image: url('/assets/rpg/bg-white-mage-overworld.webp');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+  image-rendering: auto;
+}
+
+:root[data-x0-theme="white-mage"] h1,
+:root[data-x0-theme="white-mage"] h2,
+:root[data-x0-theme="white-mage"] h3,
+:root[data-x0-theme="white-mage"] h4 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 0 #FFFFFF;
+}
+
+:root[data-x0-theme="white-mage"] .rpg-header {
+  background-image: url('/assets/rpg/bg-white-mage-header.png');
+  background-repeat: repeat;
+  background-size: 128px 64px;
+  background-color: #EFE8D8;
+  border-bottom: 3px solid #A87B28;
+  box-shadow: 0 2px 0 0 rgba(52, 36, 18, 0.28), inset 0 -2px 0 0 #D8C7A0;
+}
+
+:root[data-x0-theme="white-mage"] .rpg-header #mobile-nav-drawer {
+  background-color: #FAF7F0;
+  border-top: 2px solid #9E7428;
+}
+
+:root[data-x0-theme="white-mage"] .rpg-header nav[aria-label="Primary navigation"] a {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: -0.02em;
+  padding: 0.35rem 0.52rem;
+  white-space: nowrap;
+  border-radius: 0;
+  background-color: #FAF7F0;
+  color: #1A1420;
+  border: 2px solid #9E7428;
+  box-shadow: inset 1px 1px 0 0 #FFFFFF, inset -1px -1px 0 0 #D8C7A0, 2px 2px 0 0 rgba(52, 36, 18, 0.32);
+}
+
+:root[data-x0-theme="white-mage"] .rpg-header nav[aria-label="Primary navigation"] a:hover {
+  background-color: #ECE5D5;
+  border-color: #7D5A1C;
+  color: #1A1420;
+}
+
+:root[data-x0-theme="white-mage"] .rpg-header nav[aria-label="Primary navigation"] a[aria-current="page"] {
+  background-color: #9D174D;
+  border-color: #6B0E33;
+  color: #FFFFFF;
+  box-shadow: inset 1px 1px 0 0 #C7386E, inset -1px -1px 0 0 #6B0E33, 2px 2px 0 0 rgba(52, 36, 18, 0.36);
+}
+
+:root[data-x0-theme="white-mage"] .rpg-header a[href="/rss.xml"],
+:root[data-x0-theme="white-mage"] .rpg-header #mobile-menu-toggle,
+:root[data-x0-theme="white-mage"] .rpg-header .x0-search-trigger,
+:root[data-x0-theme="white-mage"] x0-theme-select select {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 11px;
+  border-radius: 0;
+  background-color: #FAF7F0;
+  color: #1A1420;
+  border: 2px solid #9E7428;
+  box-shadow: inset 1px 1px 0 0 #FFFFFF, inset -1px -1px 0 0 #D8C7A0, 2px 2px 0 0 rgba(52, 36, 18, 0.32);
+}
+
+:root[data-x0-theme="white-mage"] .rpg-header .x0-search-trigger kbd {
+  background-color: #ECE5D5;
+  border-color: #9E7428;
+  color: #1A1420;
+}
+
+:root[data-x0-theme="white-mage"] .rpg-footer {
+  background-image: url('/assets/rpg/bg-white-mage-header.png');
+  background-repeat: repeat;
+  background-size: 128px 64px;
+  background-color: #EFE8D8;
+  border-top: 3px solid #A87B28;
+  box-shadow: 0 -2px 0 0 rgba(52, 36, 18, 0.28), inset 0 2px 0 0 #FFFFFF;
+}
+
+:root[data-x0-theme="white-mage"] .rpg-panel {
+  background-image: url('/assets/rpg/bg-white-mage-weave.png');
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  background-color: #FAF7F0;
+  background-clip: padding-box;
+  border: 14px solid transparent;
+  border-image-source: url('/assets/rpg/frame-white-mage-9slice.png');
+  border-image-slice: 32;
+  border-image-width: 14px;
+  border-image-repeat: round;
+  border-radius: 0;
+  box-shadow: 0 6px 0 0 rgba(52, 36, 18, 0.28), 0 0 0 1px #8C6420;
+}
+
+:root[data-x0-theme="white-mage"] .rpg-subpanel,
+:root[data-x0-theme="white-mage"] .rpg-plaque {
+  background-image: url('/assets/rpg/bg-white-mage-weave.png');
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  background-color: #FAF7F0;
+  background-clip: padding-box;
+  border: 10px solid transparent;
+  border-image-source: url('/assets/rpg/frame-white-mage-sub-9slice.png');
+  border-image-slice: 32;
+  border-image-width: 10px;
+  border-image-repeat: round;
+  border-radius: 0;
+  box-shadow: 0 6px 0 0 rgba(52, 36, 18, 0.28), 0 0 0 1px #8C6420;
+}
+
+:root[data-x0-theme="white-mage"] .rpg-plaque {
+  padding: 1.25rem 1.5rem;
+}
+
+:root[data-x0-theme="white-mage"] .rpg-plaque-sm {
+  background-image: url('/assets/rpg/bg-white-mage-weave.png');
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  background-color: #FAF7F0;
+  background-clip: padding-box;
+  border: 10px solid transparent;
+  border-image-source: url('/assets/rpg/frame-white-mage-sub-9slice.png');
+  border-image-slice: 32;
+  border-image-width: 10px;
+  border-image-repeat: round;
+  border-radius: 0;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 4px 0 0 rgba(52, 36, 18, 0.24), 0 0 0 1px #8C6420;
+}
+
+:root[data-x0-theme="white-mage"] .rpg-scene-frame {
+  background-color: #FAF7F0;
+  background-clip: padding-box;
+  border: 14px solid transparent;
+  border-image-source: url('/assets/rpg/frame-white-mage-9slice.png');
+  border-image-slice: 32;
+  border-image-width: 14px;
+  border-image-repeat: round;
+  border-radius: 0;
+  box-shadow: 0 6px 0 0 rgba(52, 36, 18, 0.28), 0 0 0 1px #8C6420;
+}
+
+:root[data-x0-theme="white-mage"] .rpg-tile {
+  border: 2px solid #9E7428;
+  background-color: #FAF7F0;
+  box-shadow: inset 1px 1px 0 0 #FFFFFF, inset -1px -1px 0 0 #D8C7A0, 2px 2px 0 0 rgba(52, 36, 18, 0.28);
+}
+
+:root[data-x0-theme="white-mage"] .rpg-divider,
+:root[data-x0-theme="white-mage"] .prose hr {
+  border: 0;
+  height: 24px;
+  opacity: 1;
+  background:
+    url('/assets/rpg/divider-white-mage-filigree.png') center center no-repeat,
+    linear-gradient(to bottom, transparent 10px, #9E7428 10px, #D4AA56 12px, #6B4D18 14px, transparent 14px);
+  background-size: 320px 24px, 100% 24px;
+  image-rendering: pixelated;
+}
+
+:root[data-x0-theme="white-mage"] a.bg-foreground.text-background,
+:root[data-x0-theme="white-mage"] button.bg-foreground.text-background,
+:root[data-x0-theme="white-mage"] a.bg-primary,
+:root[data-x0-theme="white-mage"] button.bg-primary {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 11px;
+  border-radius: 0;
+  border: 2px solid #590B2A;
+  background-color: #9D174D;
+  color: #FFFFFF;
+  box-shadow: inset 2px 2px 0 0 #C7386E, inset -2px -2px 0 0 #590B2A, 3px 3px 0 0 rgba(52, 36, 18, 0.32);
+}
+
+:root[data-x0-theme="white-mage"] a.bg-foreground.text-background:active,
+:root[data-x0-theme="white-mage"] button.bg-foreground.text-background:active,
+:root[data-x0-theme="white-mage"] a.bg-primary:active,
+:root[data-x0-theme="white-mage"] button.bg-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: inset 2px 2px 0 0 #590B2A, 1px 1px 0 0 rgba(52, 36, 18, 0.32);
+}
+
+:root[data-x0-theme="white-mage"] a.rounded-md.border.bg-card:not(.rpg-panel):not(.rpg-subpanel),
+:root[data-x0-theme="white-mage"] a.rounded-md.border.bg-secondary:not(.rpg-panel):not(.rpg-subpanel),
+:root[data-x0-theme="white-mage"] button.rounded-md.border:not(.rpg-panel):not(.rpg-subpanel),
+:root[data-x0-theme="white-mage"] button.cv-domain-btn:not(.bg-foreground),
+:root[data-x0-theme="white-mage"] button.project-filter-btn:not(.bg-foreground),
+:root[data-x0-theme="white-mage"] button.copy-install-btn {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 11px;
+  border-radius: 0;
+  border: 2px solid #9E7428;
+  background-color: #FAF7F0;
+  color: #1A1420;
+  box-shadow: inset 1px 1px 0 0 #FFFFFF, inset -1px -1px 0 0 #D8C7A0, 2px 2px 0 0 rgba(52, 36, 18, 0.28);
+}
+
+:root[data-x0-theme="white-mage"] table thead,
+:root[data-x0-theme="white-mage"] .prose table thead {
+  background-color: #ECE5D5;
+  border-bottom: 2px solid #9E7428;
+}
+
+:root[data-x0-theme="white-mage"] table th,
+:root[data-x0-theme="white-mage"] .prose table th {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #1A1420;
+}
+
+:root[data-x0-theme="white-mage"] table tbody tr:nth-child(odd),
+:root[data-x0-theme="white-mage"] .prose table tbody tr:nth-child(odd) {
+  background-color: #FAF7F0;
+}
+
+:root[data-x0-theme="white-mage"] table tbody tr:nth-child(even),
+:root[data-x0-theme="white-mage"] .prose table tbody tr:nth-child(even) {
+  background-color: #F4EFE4;
+}
+
+@media not print {
+  :root[data-x0-theme="white-mage"] .astro-code,
+  :root[data-x0-theme="white-mage"] .prose pre {
+    background-color: #F2EBDC !important;
+    border: 2px solid #9E7428 !important;
+    border-radius: 0 !important;
+    box-shadow: inset 0 2px 0 0 #E0D5BC;
+  }
+
+  :root[data-x0-theme="white-mage"] .astro-code span[style*='#8250DF' i] {
+    color: #6D28D9 !important;
+  }
+}
+
+:root[data-x0-theme="white-mage"] .prose blockquote {
+  background-color: #ECE5D5;
+  border-left: 4px solid #9D174D;
+  border-top: 1px solid #9E7428;
+  border-right: 1px solid #9E7428;
+  border-bottom: 1px solid #9E7428;
+  padding: 0.75rem 1rem;
+}
+
+:root[data-x0-theme="white-mage"] .x0-banner-wrap {
+  background-color: #FAF4E6;
+  display: block;
+}
+
+:root[data-x0-theme="white-mage"] .x0-banner-img {
+  width: 100%;
+  object-position: 74% 16%;
+}
+
+@media (min-width: 640px) {
+  :root[data-x0-theme="white-mage"] .x0-banner-img {
+    object-position: 56% 16%;
+  }
+}
+
+/* ============================================================================
+   7. Christmas Theme CSS Zen Garden Skin (strictly scoped to christmas ONLY)
+   Zero blur, zero cyan, evergreen night chrome, holly crimson, lights & snow
+   ============================================================================ */
+
+:root[data-x0-theme="christmas"] .xmas-only {
+  display: flex;
+}
+:root[data-x0-theme="christmas"] .xmas-only-block {
+  display: block;
+}
+:root[data-x0-theme="christmas"] .xmas-only-grid {
+  display: grid;
+}
+
+:root[data-x0-theme="christmas"] .rpg-header {
+  background-color: #091510;
+  border-bottom: 2px solid #254034;
+}
+
+:root[data-x0-theme="christmas"] .rpg-header #mobile-nav-drawer {
+  background-color: #0E1B15;
+  border-top: 1px solid #254034;
+}
+
+:root[data-x0-theme="christmas"] .rpg-header nav[aria-label="Primary navigation"] a[aria-current="page"],
+:root[data-x0-theme="christmas"] .rpg-header #mobile-nav-drawer a[aria-current="page"] {
+  background-color: #B91C1C;
+  border: 1px solid #FBBF24;
+  color: #FFFFFF;
+}
+
+:root[data-x0-theme="christmas"] .rpg-footer {
+  background-color: #091510;
+  border-top: 2px solid #254034;
+  margin-top: 0;
+}
+
+:root[data-x0-theme="christmas"] .xmas-scene-frame {
+  border-color: #B88A32;
+  box-shadow: inset 0 2px 0 0 rgba(244, 247, 245, 0.14), 0 4px 0 0 #040A07;
+}
+
+:root[data-x0-theme="christmas"] .x0-banner-wrap {
+  background-color: #07110D;
+  display: block;
+}
+
+:root[data-x0-theme="christmas"] .x0-banner-img {
+  width: 100%;
+  object-position: 74% 16%;
+}
+
+:root[data-x0-theme="christmas"] .x0-sticky-subbar {
+  padding-top: 2.125rem;
+}
+
+@media (min-width: 640px) {
+  :root[data-x0-theme="christmas"] .x0-sticky-subbar {
+    padding-top: 2.375rem;
+  }
+
+  :root[data-x0-theme="christmas"] .x0-banner-img {
+    object-position: 56% 16%;
+  }
+}
+
+@keyframes xmas-bulb-twinkle {
+  0%, 100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.94;
+  }
+  50% {
+    opacity: 0.56;
+  }
+  75% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes xmas-bulb-core-twinkle {
+  0%, 100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.28;
+  }
+}
+
+:root[data-x0-theme="christmas"] .xmas-bulb {
+  animation: xmas-bulb-twinkle 2.4s steps(2, end) infinite;
+}
+
+:root[data-x0-theme="christmas"] .xmas-bulb-core {
+  animation: xmas-bulb-core-twinkle 2.4s steps(2, end) infinite;
+}
+
+:root[data-x0-theme="christmas"] .xmas-bulb-phase-0,
+:root[data-x0-theme="christmas"] .xmas-bulb-phase-0 .xmas-bulb-core {
+  animation-delay: 0s;
+}
+
+:root[data-x0-theme="christmas"] .xmas-bulb-phase-1,
+:root[data-x0-theme="christmas"] .xmas-bulb-phase-1 .xmas-bulb-core {
+  animation-delay: 0.6s;
+}
+
+:root[data-x0-theme="christmas"] .xmas-bulb-phase-2,
+:root[data-x0-theme="christmas"] .xmas-bulb-phase-2 .xmas-bulb-core {
+  animation-delay: 1.2s;
+}
+
+:root[data-x0-theme="christmas"] .xmas-bulb-phase-3,
+:root[data-x0-theme="christmas"] .xmas-bulb-phase-3 .xmas-bulb-core {
+  animation-delay: 1.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-x0-theme="christmas"] .xmas-bulb,
+  :root[data-x0-theme="christmas"] .xmas-bulb-core,
+  :root[data-x0-theme="christmas"] .xmas-bulb-phase-0,
+  :root[data-x0-theme="christmas"] .xmas-bulb-phase-1,
+  :root[data-x0-theme="christmas"] .xmas-bulb-phase-2,
+  :root[data-x0-theme="christmas"] .xmas-bulb-phase-3 {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ============================================================================
+   Print stylesheet: force clean #FFFFFF paper and #111114 ink across ALL 7 themes
+   ============================================================================ */
 @media print {
   :root,
   html,
   html.dark,
-  .dark {
+  html.light,
+  .dark,
+  :root[data-x0-theme="obsidian-dark"],
+  :root[data-x0-theme="silver-light"],
+  :root[data-x0-theme="graphite-ember"],
+  :root[data-x0-theme="amethyst-slate"],
+  :root[data-x0-theme="black-mage"],
+  :root[data-x0-theme="white-mage"],
+  :root[data-x0-theme="christmas"] {
     color-scheme: light !important;
     --background: 0 0% 100%;
     --foreground: 240 8% 7%;
@@ -370,6 +1443,7 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
     --border: 240 6% 84%;
     --input: 240 6% 84%;
     --ring: 263 70% 50%;
+    --radius: 0.5rem;
     --accent-purple: #5b21b6;
     --accent-pink: #9d174d;
     --accent-orange: #9a3412;
@@ -378,10 +1452,52 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
 
   html,
   html.dark,
+  html.light,
   body {
     background: #ffffff !important;
     background-color: #ffffff !important;
+    background-image: none !important;
     color: #111114 !important;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif !important;
+  }
+
+  h1, h2, h3, h4, button, th {
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif !important;
+    color: #111114 !important;
+  }
+
+  .rpg-panel,
+  .rpg-subpanel,
+  .rpg-plaque,
+  .rpg-plaque-sm,
+  .rpg-scene-frame,
+  .rpg-tile,
+  .astro-code,
+  .prose pre,
+  .prose blockquote {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    border-image: none !important;
+    border-width: 1px !important;
+    border-style: solid !important;
+    border-color: #d4d4d8 !important;
+    border-radius: 0.375rem !important;
+  }
+
+  .rpg-only,
+  .rpg-only-block,
+  .rpg-only-grid,
+  .rpg-bm-only,
+  .rpg-bm-only-block,
+  .rpg-bm-only-grid,
+  .rpg-wm-only,
+  .rpg-wm-only-block,
+  .rpg-wm-only-grid,
+  .xmas-only,
+  .xmas-only-block,
+  .xmas-only-grid {
+    display: none !important;
   }
 
   * {

@@ -54,7 +54,7 @@ const hasCrossRefs = referencedDocs.length > 0 || referencedStatuses.length > 0;
 >
   <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
     <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+    <nav aria-label="Breadcrumb" class="rpg-plaque-sm mb-6 flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
       <a href="/" class="hover:text-foreground transition-colors">~</a>
       <span>/</span>
       <a href="/blog" class="hover:text-foreground transition-colors">blog</a>
@@ -72,7 +72,7 @@ const hasCrossRefs = referencedDocs.length > 0 || referencedStatuses.length > 0;
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
       <!-- Main Article Column -->
       <div class="min-w-0 lg:col-span-8">
-        <header class="mb-8 max-w-[68ch] space-y-4">
+        <header class="rpg-plaque mb-8 max-w-[68ch] space-y-4">
           <!-- Category & Tags -->
           <div class="flex flex-wrap items-center gap-2">
             {category && (
@@ -144,7 +144,7 @@ const hasCrossRefs = referencedDocs.length > 0 || referencedStatuses.length > 0;
 
         <!-- Optional Hero Image -->
         {heroImage && (
-          <figure class="mb-8 max-w-[68ch] overflow-hidden rounded-md border border-border bg-card">
+          <figure class="rpg-subpanel mb-8 max-w-[68ch] overflow-hidden rounded-md border border-border bg-card">
             <div class="relative aspect-[16/9] w-full overflow-hidden bg-secondary">
               <img
                 src={heroImage}
@@ -164,7 +164,7 @@ const hasCrossRefs = referencedDocs.length > 0 || referencedStatuses.length > 0;
         <!-- Article Body (indexed by Pagefind) -->
         <article
           data-pagefind-body
-          class="prose dark:prose-invert max-w-[68ch] prose-headings:scroll-mt-24 prose-pre:border-border prose-img:rounded-md prose-img:border prose-img:border-border"
+          class="rpg-panel rpg-prose-panel prose dark:prose-invert max-w-[68ch] prose-headings:scroll-mt-24 prose-pre:border-border prose-img:rounded-md prose-img:border prose-img:border-border"
         >
           <meta data-pagefind-meta="type:blog" />
           <meta data-pagefind-meta={`title:${title}`} />
@@ -174,7 +174,7 @@ const hasCrossRefs = referencedDocs.length > 0 || referencedStatuses.length > 0;
 
         <!-- Cross-Reference Cards -->
         {hasCrossRefs && (
-          <section class="mt-12 max-w-[68ch] rounded-md border border-border bg-card p-6 space-y-5">
+          <section class="rpg-panel mt-12 max-w-[68ch] rounded-md border border-border bg-card p-6 space-y-5">
             <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
               Referenced docs and dispatches
             </h2>
@@ -277,7 +277,7 @@ const hasCrossRefs = referencedDocs.length > 0 || referencedStatuses.length > 0;
           <TableOfContents client:load headings={headings} variant="desktop" />
 
           <!-- Quick Actions -->
-          <div class="flex items-center justify-between gap-2 rounded-md border border-border bg-card p-3">
+          <div class="rpg-subpanel flex items-center justify-between gap-2 rounded-md border border-border bg-card p-3">
             <button
               type="button"
               id="back-to-top-btn"

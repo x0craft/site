@@ -1,0 +1,154 @@
+---
+interface Props {
+  scene?: 'hero' | 'footer';
+  compact?: boolean;
+  class?: string;
+}
+
+const { scene = 'hero', compact = false, class: className = '' } = Astro.props;
+
+const isFooter = scene === 'footer';
+const imgHeightClass = compact
+  ? 'h-[176px] sm:h-[224px]'
+  : 'h-[240px] sm:h-[320px]';
+
+const blackMageSprites = isFooter
+  ? [
+      { src: '/assets/rpg/prop-brazier.png', size: 'prop' as const, flip: false },
+      { src: '/assets/rpg/sprite-black-mage.png', size: 'lg' as const, flip: false },
+      { src: '/assets/rpg/prop-chest.png', size: 'prop' as const, flip: false },
+    ]
+  : [
+      { src: '/assets/rpg/prop-brazier.png', size: 'prop' as const, flip: false },
+      { src: '/assets/rpg/sprite-black-mage.png', size: 'lg' as const, flip: false },
+      { src: '/assets/rpg/prop-grimoire.png', size: 'prop' as const, flip: false },
+      { src: '/assets/rpg/sprite-arcane-familiar.png', size: 'md' as const, flip: true },
+    ];
+
+const whiteMageSprites = isFooter
+  ? [
+      { src: '/assets/rpg/prop-sanctuary-chalice.png', size: 'prop' as const, flip: false },
+      { src: '/assets/rpg/sprite-white-mage.png', size: 'lg' as const, flip: false },
+      { src: '/assets/rpg/prop-chest.png', size: 'prop' as const, flip: false },
+    ]
+  : [
+      { src: '/assets/rpg/prop-sanctuary-chalice.png', size: 'prop' as const, flip: false },
+      { src: '/assets/rpg/sprite-white-mage.png', size: 'lg' as const, flip: false },
+      { src: '/assets/rpg/prop-grimoire.png', size: 'prop' as const, flip: false },
+      { src: '/assets/rpg/sprite-arcane-familiar.png', size: 'md' as const, flip: true },
+    ];
+
+const sizeClassMap: Record<'lg' | 'md' | 'prop', string> = {
+  lg: 'w-20 h-24 sm:w-[112px] sm:h-[134px] object-contain object-bottom',
+  md: 'w-16 h-20 sm:w-24 sm:h-[115px] object-contain object-bottom',
+  prop: 'w-12 h-12 sm:w-16 sm:h-16 object-contain object-bottom',
+};
+
+const sceneDimensions = isFooter ? { width: 1440, height: 420 } : { width: 1440, height: 540 };
+---
+
+{isFooter ? (
+  <div class={`rpg-only-block print:hidden ${className}`} aria-hidden="true">
+    <div class="rpg-bm-only-block border-t-2 border-b-2 border-[#7A63A8] bg-[#0E0A18]">
+      <div class="relative mx-auto max-w-7xl overflow-hidden">
+        <picture>
+          <source srcset="/assets/rpg/scene-black-mage-footer.webp" type="image/webp" />
+          <img
+            src="/assets/rpg/scene-black-mage-footer.png"
+            alt=""
+            width={sceneDimensions.width}
+            height={sceneDimensions.height}
+            class={`rpg-scene-img block w-full object-cover object-bottom ${imgHeightClass}`}
+          />
+        </picture>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-around px-6 pb-1.5 sm:px-16 sm:pb-2.5">
+          {blackMageSprites.map((item) => (
+            <img
+              src={item.src}
+              alt=""
+              width={item.size === 'prop' ? 128 : 240}
+              height={item.size === 'prop' ? 128 : 288}
+              class={`rpg-sprite shrink-0 ${sizeClassMap[item.size]} ${item.flip ? '-scale-x-100' : ''}`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="rpg-wm-only-block border-t-2 border-b-2 border-[#9E7428] bg-[#F4EFE4]">
+      <div class="relative mx-auto max-w-7xl overflow-hidden">
+        <picture>
+          <source srcset="/assets/rpg/scene-white-mage-footer.webp" type="image/webp" />
+          <img
+            src="/assets/rpg/scene-white-mage-footer.png"
+            alt=""
+            width={sceneDimensions.width}
+            height={sceneDimensions.height}
+            class={`rpg-scene-img block w-full object-cover object-bottom ${imgHeightClass}`}
+          />
+        </picture>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-around px-6 pb-1.5 sm:px-16 sm:pb-2.5">
+          {whiteMageSprites.map((item) => (
+            <img
+              src={item.src}
+              alt=""
+              width={item.size === 'prop' ? 128 : 240}
+              height={item.size === 'prop' ? 128 : 288}
+              class={`rpg-sprite shrink-0 ${sizeClassMap[item.size]} ${item.flip ? '-scale-x-100' : ''}`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+) : (
+  <div class={`rpg-only-block print:hidden ${className}`} aria-hidden="true">
+    <div class="rpg-bm-only-block rpg-scene-frame relative overflow-hidden">
+      <picture>
+        <source srcset="/assets/rpg/scene-black-mage-hero.webp" type="image/webp" />
+        <img
+          src="/assets/rpg/scene-black-mage-hero.png"
+          alt=""
+          width={sceneDimensions.width}
+          height={sceneDimensions.height}
+          class={`rpg-scene-img block w-full object-cover object-bottom ${imgHeightClass}`}
+        />
+      </picture>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-evenly gap-2 px-3 pb-1.5 sm:px-10 sm:pb-2.5">
+        {blackMageSprites.map((item) => (
+          <img
+            src={item.src}
+            alt=""
+            width={item.size === 'prop' ? 128 : 240}
+            height={item.size === 'prop' ? 128 : 288}
+            class={`rpg-sprite shrink-0 ${sizeClassMap[item.size]} ${item.flip ? '-scale-x-100' : ''}`}
+          />
+        ))}
+      </div>
+    </div>
+
+    <div class="rpg-wm-only-block rpg-scene-frame relative overflow-hidden">
+      <picture>
+        <source srcset="/assets/rpg/scene-white-mage-hero.webp" type="image/webp" />
+        <img
+          src="/assets/rpg/scene-white-mage-hero.png"
+          alt=""
+          width={sceneDimensions.width}
+          height={sceneDimensions.height}
+          class={`rpg-scene-img block w-full object-cover object-bottom ${imgHeightClass}`}
+        />
+      </picture>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-evenly gap-2 px-3 pb-1.5 sm:px-10 sm:pb-2.5">
+        {whiteMageSprites.map((item) => (
+          <img
+            src={item.src}
+            alt=""
+            width={item.size === 'prop' ? 128 : 240}
+            height={item.size === 'prop' ? 128 : 288}
+            class={`rpg-sprite shrink-0 ${sizeClassMap[item.size]} ${item.flip ? '-scale-x-100' : ''}`}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+)}

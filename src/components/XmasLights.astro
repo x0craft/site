@@ -1,0 +1,101 @@
+---
+interface Props {
+  compact?: boolean;
+  class?: string;
+}
+
+const { compact = false, class: className = '' } = Astro.props;
+
+const BULB_COLORS = [
+  '#E53E49', // Ruby red
+  '#F5C84C', // Candle gold
+  '#3CD470', // Pine emerald
+  '#F28D42', // Warm amber
+  '#4E82F5', // Royal sapphire (hue ~221deg, zero cyan)
+  '#FFF3CF', // Warm ivory
+] as const;
+
+const BAY_WIDTH = 72;
+const BAY_COUNT = 40;
+const TOTAL_WIDTH = BAY_WIDTH * BAY_COUNT; // 2880
+
+const bays = Array.from({ length: BAY_COUNT }, (_, i) => {
+  const x0 = i * BAY_WIDTH;
+  const cx = x0 + BAY_WIDTH / 2;
+  const x1 = x0 + BAY_WIDTH;
+  return {
+    i,
+    x0,
+    cx,
+    x1,
+    color: BULB_COLORS[i % BULB_COLORS.length],
+    phase: i % 4,
+  };
+});
+
+const wirePath = bays.map((b) => `M ${b.x0} 2 Q ${b.cx} 12 ${b.x1} 2`).join(' ');
+const wireHighlightPath = bays.map((b) => `M ${b.x0} 1.5 Q ${b.cx} 11.2 ${b.x1} 1.5`).join(' ');
+---
+
+<div
+  class={`xmas-only-block pointer-events-none select-none overflow-hidden ${className}`}
+  aria-hidden="true"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox={`0 0 ${TOTAL_WIDTH} 34`}
+    preserveAspectRatio="xMidYMin slice"
+    class={`block w-full ${compact ? 'h-6 sm:h-7' : 'h-8 sm:h-9'}`}
+    focusable="false"
+  >
+    <path
+      d={wirePath}
+      fill="none"
+      stroke="#163D25"
+      stroke-width="2.75"
+      stroke-linecap="round"
+    />
+    <path
+      d={wireHighlightPath}
+      fill="none"
+      stroke="#2D7549"
+      stroke-width="1"
+      stroke-linecap="round"
+    />
+
+    {bays.map((b) => (
+      <g>
+        <rect
+          x={b.cx - 3}
+          y="6.5"
+          width="6"
+          height="4"
+          rx="0.75"
+          fill="#D6A844"
+          stroke="#07110D"
+          stroke-width="0.75"
+        />
+        <rect x={b.cx - 2} y="7.25" width="4" height="1" fill="#F2CE74" />
+        <rect x={b.cx - 2.5} y="10.25" width="5" height="2" fill="#233A2E" />
+        <g class={`xmas-bulb xmas-bulb-phase-${b.phase}`}>
+          <path
+            d={`M ${b.cx} 12 C ${b.cx + 5.5} 14.2, ${b.cx + 5.5} 21.5, ${b.cx} 27.5 C ${b.cx - 5.5} 21.5, ${b.cx - 5.5} 14.2, ${b.cx} 12 Z`}
+            fill={b.color}
+            stroke="#07110D"
+            stroke-width="0.8"
+          />
+          <ellipse
+            class="xmas-bulb-core"
+            cx={b.cx}
+            cy="19.2"
+            rx="1.85"
+            ry="3.6"
+            fill="#FFFDF9"
+            opacity="0.6"
+          />
+          <circle cx={b.cx - 1.5} cy="16.2" r="1.05" fill="#FFFDF9" />
+        </g>
+      </g>
+    ))}
+  </svg>
+</div>

@@ -69,7 +69,7 @@ const pageUrlFor = (num: number) => (num === 1 ? '/blog' : `/blog/${num}`);
 >
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
     <!-- Header -->
-    <div class="mb-10 space-y-4 border-b border-border pb-6">
+    <div class="rpg-plaque mb-10 space-y-4 border-b border-border pb-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p class="font-mono text-xs text-muted-foreground">
@@ -109,7 +109,7 @@ const pageUrlFor = (num: number) => (num === 1 ? '/blog' : `/blog/${num}`);
 
     <!-- Article List -->
     {page.data.length === 0 ? (
-      <div class="rounded-md border border-border bg-card p-10 text-center">
+      <div class="rpg-panel rounded-md border border-border bg-card p-10 text-center">
         <p class="font-mono text-xs text-muted-foreground">
           Technical writing
         </p>
@@ -128,7 +128,7 @@ const pageUrlFor = (num: number) => (num === 1 ? '/blog' : `/blog/${num}`);
           const statusRefs = post.data.referencedStatuses?.length ?? 0;
 
           return (
-            <article class="group overflow-hidden rounded-md border border-border bg-card transition-colors">
+            <article class="rpg-panel group overflow-hidden rounded-md border border-border bg-card transition-colors">
               <div class={`grid grid-cols-1 ${post.data.heroImage ? 'md:grid-cols-12' : ''}`}>
                 {post.data.heroImage && (
                   <a
@@ -227,7 +227,7 @@ const pageUrlFor = (num: number) => (num === 1 ? '/blog' : `/blog/${num}`);
 
     <!-- Pagination Controls -->
     {page.lastPage > 1 && (
-      <nav aria-label="Blog pagination" class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">
+      <nav aria-label="Blog pagination" class="rpg-subpanel mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8 px-4 pb-4">
         <div>
           {page.url.prev ? (
             <a

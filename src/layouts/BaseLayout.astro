@@ -2,6 +2,9 @@
 import '../styles/global.css';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
+import RpgSceneBanner from '@components/RpgSceneBanner.astro';
+import XmasSceneBanner from '@components/XmasSceneBanner.astro';
+import XmasSnow from '@components/XmasSnow.astro';
 
 interface Props {
   title: string;
@@ -32,25 +35,165 @@ const ogImageURL = new URL(resolvedOgImage, Astro.site ?? 'https://x0craft.com')
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-x0-theme="obsidian-dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Blocking inline theme initializer (defaults to dark, prevents FOUC) -->
+    <!-- Blocking pre-paint multi-theme initializer & asset syncer (defaults to obsidian-dark) -->
     <script is:inline>
       (() => {
-        try {
-          const saved = localStorage.getItem('x0craft-theme');
-          if (saved === 'light') {
-            document.documentElement.classList.remove('dark');
-          } else {
-            document.documentElement.classList.add('dark');
+        const STORAGE_KEY = 'x0craft-theme-v2';
+        const LEGACY_KEY = 'x0craft-theme';
+        const DEFAULT_THEME = 'obsidian-dark';
+        const LIGHT_THEMES = { 'silver-light': true, 'white-mage': true };
+
+        const DEFAULT_DARK_ASSETS = {
+          portrait: '/assets/x0craft-standing-dark.png',
+          portraitAlt: 'x0craft standing portrait in dark mode',
+          avatar: '/assets/avatar.png',
+          avatarAlt: 'x0craft avatar',
+          banner: '/assets/x0craft-logo-dark.png',
+        };
+
+        const DEFAULT_LIGHT_ASSETS = {
+          portrait: '/assets/x0craft-standing-light.png',
+          portraitAlt: 'x0craft standing portrait in light mode',
+          avatar: '/assets/avatar.png',
+          avatarAlt: 'x0craft avatar',
+          banner: '/assets/x0craft-logo-light.png',
+        };
+
+        const THEME_CONFIG = {
+          'obsidian-dark': { swatch: '#C084FC', ...DEFAULT_DARK_ASSETS },
+          'silver-light': { swatch: '#5B21B6', ...DEFAULT_LIGHT_ASSETS },
+          'graphite-ember': { swatch: '#FB923C', ...DEFAULT_DARK_ASSETS },
+          'amethyst-slate': { swatch: '#F472B6', ...DEFAULT_DARK_ASSETS },
+          'black-mage': {
+            swatch: '#A78BFA',
+            portrait: '/assets/mage/x0craft-black-mage-standing.webp',
+            portraitAlt: 'x0craft Black Mage standing portrait',
+            avatar: '/assets/mage/avatar-black-mage.webp',
+            avatarAlt: 'x0craft Black Mage avatar',
+            banner: '/assets/mage/x0craft-banner-black-mage.webp',
+          },
+          'white-mage': {
+            swatch: '#BE123C',
+            portrait: '/assets/mage/x0craft-white-mage-standing.webp',
+            portraitAlt: 'x0craft White Mage standing portrait',
+            avatar: '/assets/mage/avatar-white-mage.webp',
+            avatarAlt: 'x0craft White Mage avatar',
+            banner: '/assets/mage/x0craft-banner-white-mage.webp',
+          },
+          christmas: {
+            swatch: '#DC2626',
+            portrait: '/assets/christmas/x0craft-christmas-standing.webp',
+            portraitAlt: 'x0craft winter holiday standing portrait',
+            avatar: '/assets/christmas/avatar-christmas.webp',
+            avatarAlt: 'x0craft winter holiday avatar',
+            banner: '/assets/christmas/x0craft-banner-christmas.webp',
+          },
+        };
+
+        function resolveInitialTheme() {
+          try {
+            const v2 = localStorage.getItem(STORAGE_KEY);
+            if (v2 && Object.prototype.hasOwnProperty.call(THEME_CONFIG, v2)) {
+              return v2;
+            }
+            const legacy = localStorage.getItem(LEGACY_KEY);
+            if (legacy === 'light') {
+              localStorage.setItem(STORAGE_KEY, 'silver-light');
+              return 'silver-light';
+            }
+            if (legacy === 'dark') {
+              localStorage.setItem(STORAGE_KEY, 'obsidian-dark');
+              return 'obsidian-dark';
+            }
+          } catch {
+            // Storage unavailable; keep default
           }
-        } catch {
-          document.documentElement.classList.add('dark');
+          return DEFAULT_THEME;
         }
+
+        function syncAssets(themeId) {
+          const entry = THEME_CONFIG[themeId] || THEME_CONFIG[DEFAULT_THEME];
+          for (const img of document.querySelectorAll('img[data-theme-portrait]')) {
+            if (img.getAttribute('src') !== entry.portrait) {
+              img.setAttribute('src', entry.portrait);
+              img.style.display = '';
+            }
+            if (img.getAttribute('alt') !== entry.portraitAlt) {
+              img.setAttribute('alt', entry.portraitAlt);
+            }
+          }
+          for (const img of document.querySelectorAll('img[data-theme-avatar]')) {
+            if (img.getAttribute('src') !== entry.avatar) {
+              img.setAttribute('src', entry.avatar);
+              img.style.display = '';
+            }
+            if (img.getAttribute('alt') !== entry.avatarAlt) {
+              img.setAttribute('alt', entry.avatarAlt);
+            }
+          }
+          for (const img of document.querySelectorAll('img[data-theme-banner]')) {
+            if (img.getAttribute('src') !== entry.banner) {
+              img.setAttribute('src', entry.banner);
+              img.style.display = '';
+            }
+          }
+        }
+
+        function syncThemeControls(themeId) {
+          const entry = THEME_CONFIG[themeId] || THEME_CONFIG[DEFAULT_THEME];
+          for (const select of document.querySelectorAll('select[data-theme-select]')) {
+            if (select.value !== themeId) {
+              select.value = themeId;
+            }
+          }
+          for (const dot of document.querySelectorAll('[data-theme-dot]')) {
+            dot.style.backgroundColor = entry.swatch;
+          }
+        }
+
+        function applyTheme(themeId, persist) {
+          const resolved = Object.prototype.hasOwnProperty.call(THEME_CONFIG, themeId)
+            ? themeId
+            : DEFAULT_THEME;
+          const root = document.documentElement;
+          root.dataset.x0Theme = resolved;
+          if (Object.prototype.hasOwnProperty.call(LIGHT_THEMES, resolved)) {
+            root.classList.remove('dark');
+            root.classList.add('light');
+          } else {
+            root.classList.remove('light');
+            root.classList.add('dark');
+          }
+          if (persist) {
+            try {
+              localStorage.setItem(STORAGE_KEY, resolved);
+            } catch {
+              // Storage unavailable
+            }
+          }
+          syncAssets(resolved);
+          syncThemeControls(resolved);
+          try {
+            window.dispatchEvent(new CustomEvent('x0-theme-change', { detail: { theme: resolved } }));
+          } catch {
+            // Ignore in restricted environments
+          }
+          return resolved;
+        }
+
+        window.__x0ApplyTheme = applyTheme;
+        window.__x0SyncAssets = () => {
+          const active = document.documentElement.dataset.x0Theme || DEFAULT_THEME;
+          syncAssets(active);
+          syncThemeControls(active);
+        };
+        applyTheme(resolveInitialTheme(), false);
       })();
     </script>
 
@@ -88,13 +231,31 @@ const ogImageURL = new URL(resolvedOgImage, Astro.site ?? 'https://x0craft.com')
       ></script>
     )}
   </head>
-  <body class="min-h-screen flex flex-col bg-background text-foreground selection:bg-primary/25">
+  <body class="min-h-screen flex flex-col bg-background text-foreground selection:bg-primary/25 selection:text-foreground">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
+    >
+      Skip to content
+    </a>
+
     <Header />
 
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
       <slot />
     </main>
 
+    <RpgSceneBanner scene="footer" compact class="mt-20" />
+    <XmasSceneBanner scene="footer" compact class="mt-20" />
     <Footer />
+    <XmasSnow />
+
+    <script is:inline>
+      (() => {
+        if (typeof window.__x0SyncAssets === 'function') {
+          window.__x0SyncAssets();
+        }
+      })();
+    </script>
   </body>
 </html>

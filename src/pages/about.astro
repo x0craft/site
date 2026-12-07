@@ -8,7 +8,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 >
   <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
     <!-- Header -->
-    <header class="mb-10 space-y-3 border-b border-border pb-6">
+    <header class="rpg-plaque mb-10 space-y-3 border-b border-border pb-6">
       <p class="font-mono text-xs text-muted-foreground">
         \x0 / Null Craft
       </p>
@@ -24,18 +24,15 @@ import BaseLayout from '@layouts/BaseLayout.astro';
     <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
       <!-- Character Portrait -->
       <div class="md:col-span-4 md:order-2">
-        <figure class="mx-auto max-w-[260px] md:max-w-none rounded-md border border-border bg-card p-2">
+        <figure class="rpg-panel mx-auto max-w-[260px] md:max-w-none rounded-md border border-border bg-card p-2">
           <div class="aspect-square w-full overflow-hidden rounded border border-border bg-secondary">
             <img
-              src="/assets/x0craft-standing-light.png"
-              alt="x0craft character portrait in light mode"
-              class="block dark:hidden h-full w-full object-cover object-top"
-              loading="eager"
-            />
-            <img
               src="/assets/x0craft-standing-dark.png"
-              alt="x0craft character portrait in dark mode"
-              class="hidden dark:block h-full w-full object-cover object-top"
+              data-theme-portrait
+              alt="x0craft standing portrait in dark mode"
+              width="1024"
+              height="1024"
+              class="h-full w-full object-cover object-top"
               loading="eager"
             />
           </div>
@@ -47,7 +44,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
       </div>
 
       <!-- Readable Story Prose -->
-      <div class="md:col-span-8 md:order-1 max-w-[68ch] space-y-5 text-base leading-relaxed text-muted-foreground">
+      <div class="rpg-panel rpg-prose-panel md:col-span-8 md:order-1 max-w-[68ch] space-y-5 rounded-md text-base leading-relaxed text-muted-foreground">
         <h2 class="text-lg font-semibold tracking-tight text-foreground">
           Background and career
         </h2>

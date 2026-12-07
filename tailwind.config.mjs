@@ -4,6 +4,11 @@ import typography from '@tailwindcss/typography';
 export default {
   darkMode: 'class',
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
+  corePlugins: {
+    blur: false,
+    backdropBlur: false,
+    dropShadow: false,
+  },
   theme: {
     extend: {
       colors: {
@@ -54,7 +59,9 @@ export default {
       },
       fontFamily: {
         sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Newsreader"', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        pixel: ['"Silkscreen"', '"JetBrains Mono"', 'monospace'],
       },
       borderRadius: {
         lg: 'var(--radius)',

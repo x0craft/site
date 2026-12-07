@@ -102,7 +102,7 @@
 
 {#if filteredHeadings.length > 0}
   {#if variant === 'mobile'}
-    <div class="lg:hidden mb-6 rounded-md border border-border bg-card">
+    <div class="rpg-subpanel lg:hidden mb-6 rounded-md border border-border bg-card">
       <button
         type="button"
         onclick={() => (mobileOpen = !mobileOpen)}
@@ -174,7 +174,7 @@
   {:else}
     <nav
       aria-label="Table of contents"
-      class="rounded-md border border-border bg-card p-4"
+      class="rpg-panel rounded-md border border-border bg-card p-4"
     >
       <div class="mb-3 flex items-center justify-between">
         <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">

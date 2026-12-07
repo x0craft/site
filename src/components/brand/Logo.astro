@@ -86,30 +86,92 @@ const wordCraftPath =
       <path d={badgeBackslashPath} fill="#c4b5fd" fill-opacity="0.32" />
       <use href={`#${uid}-badge-x0`} fill={`url(#${uid}-badge-grad)`} />
     </svg>
+
+    <!-- Christmas SVG snow cap & icicles draped cleanly over badge top (christmas theme ONLY) -->
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      class="xmas-only-block pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M3 10.5 C3.5 3.8, 9 0.5, 16 1.2 C22.5 1.8, 26.5 -1.4, 34 -1.2 C41 -1, 45 1.6, 51 1 C56.8 0.4, 60.8 4.2, 61 10.2 C58.2 9.4, 56 12, 53.5 9.2 L51.4 15.8 L49.4 9.5 C46.2 10.4, 42.5 7.4, 37.8 9.2 C33.4 10.8, 28.4 7.8, 23 9.4 C20 10.2, 18.6 9.8, 16.8 9.5 L14.6 17.5 L12.4 9.6 C9.4 10.8, 6.2 8.8, 3 10.5 Z"
+        fill="#CBD5E1"
+      />
+      <path
+        d="M3.6 9.2 C4.2 3.4, 9.2 0.8, 16 1.2 C22.5 1.6, 26.5 -1.4, 34 -1.2 C41 -1, 45 1.5, 51 1 C56.4 0.5, 60.2 3.8, 60.5 8.8 C57.2 7.8, 54.4 9.2, 51.6 7.4 C47 8.4, 42.6 5.8, 37.4 7.4 C32.8 8.8, 27.8 6.2, 22.6 7.8 C18.2 9, 14.4 6.6, 9.8 8 C7.2 8.8, 5.2 7.8, 3.6 9.2 Z"
+        fill="#F8FAFC"
+      />
+      <polygon points="12.8,9.8 16.4,9.8 14.6,17.2" fill="#F8FAFC" />
+      <polygon points="49.7,9.4 53.1,9.4 51.4,15.6" fill="#F8FAFC" />
+    </svg>
   </span>
 
   <span class="flex flex-col leading-none">
     <span class="sr-only">\x0craft</span>
-    <svg
-      viewBox="24 22 472 92"
-      fill="none"
-      class={cn('overflow-visible', sizeConfig.wordmark)}
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id={`${uid}-wm-grad`} x1="82.5" y1="68" x2="193.2" y2="68" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#8b5cf6" />
-          <stop offset="42%" stop-color="#ec4899" />
-          <stop offset="82%" stop-color="#f97316" />
-          <stop offset="100%" stop-color="#fb923c" />
-        </linearGradient>
-        <path id={`${uid}-wm-x0`} d={wordX0Path} />
-      </defs>
-      <path d={wordBackslashPath} class="fill-[#6d5e8d] dark:fill-[#c4b5fd] opacity-[0.42] dark:opacity-[0.28]" />
-      <use href={`#${uid}-wm-x0`} fill={`url(#${uid}-wm-grad)`} />
-      <path d={wordCraftPath} class="fill-[#212326] dark:fill-[#e8e6f0]" />
-    </svg>
+    <span class="relative inline-block">
+      <svg
+        viewBox="24 22 472 92"
+        fill="none"
+        class={cn('overflow-visible', sizeConfig.wordmark)}
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={`${uid}-wm-grad`} x1="82.5" y1="68" x2="193.2" y2="68" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8b5cf6" />
+            <stop offset="42%" stop-color="#ec4899" />
+            <stop offset="82%" stop-color="#f97316" />
+            <stop offset="100%" stop-color="#fb923c" />
+          </linearGradient>
+          <path id={`${uid}-wm-x0`} d={wordX0Path} />
+        </defs>
+        <path d={wordBackslashPath} class="fill-[#6d5e8d] dark:fill-[#c4b5fd] opacity-[0.42] dark:opacity-[0.28]" />
+        <use href={`#${uid}-wm-x0`} fill={`url(#${uid}-wm-grad)`} />
+        <path d={wordCraftPath} class="fill-[#212326] dark:fill-[#e8e6f0]" />
+      </svg>
+
+      <!-- Christmas SVG snow caps perched cleanly atop \x0craft wordmark (christmas theme ONLY) -->
+      <svg
+        viewBox="24 22 472 92"
+        fill="none"
+        class={cn('xmas-only-block pointer-events-none absolute left-0 top-0 overflow-visible', sizeConfig.wordmark)}
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <!-- Snow cap on backslash -->
+        <path d="M24 27 C27 19, 36 18, 41 26 C37 28, 29 28, 24 27 Z" fill="#CBD5E1" />
+        <path d="M25 25 C28 19, 36 19, 40 24.5 C36 26, 29 25.5, 25 25 Z" fill="#F8FAFC" />
+
+        <!-- Snow cap + crisp icicle on 0 -->
+        <path d="M150 37 C156 24, 181 24, 188 37 C183 39, 179 35, 174 37 L171 49 L168 37 C163 39, 156 38, 150 37 Z" fill="#CBD5E1" />
+        <path d="M152 34 C158 24, 179 24, 186 34 C181 36, 175 33, 169 34.5 C163 36, 157 34.5, 152 34 Z" fill="#F8FAFC" />
+        <polygon points="168.5,35.5 173.5,35.5 171,48.5" fill="#F8FAFC" />
+
+        <!-- Snow cap on c -->
+        <path d="M214 52 C222 41, 244 41, 253 50 C247 54, 236 50, 227 52 C221 53.5, 217 53, 214 52 Z" fill="#CBD5E1" />
+        <path d="M216 49.5 C223 41, 243 41, 251 48.5 C245 51, 236 48, 227 49.5 C222 50.5, 219 50, 216 49.5 Z" fill="#F8FAFC" />
+
+        <!-- Snow cap on r -->
+        <path d="M289 51 C296 42, 309 42, 315 48.5 C309 52, 298 51.5, 289 51 Z" fill="#CBD5E1" />
+        <path d="M290 48.5 C297 42, 308 42, 314 47 C308 49.5, 298 49, 290 48.5 Z" fill="#F8FAFC" />
+
+        <!-- Snow cap on a -->
+        <path d="M329 51 C339 41, 358 41, 368 50 C361 53, 349 50, 340 52 C335 53, 331 52, 329 51 Z" fill="#CBD5E1" />
+        <path d="M331 49 C340 41, 357 41, 366 48.5 C359 50.5, 349 48, 340 49.5 C336 50, 333 49.5, 331 49 Z" fill="#F8FAFC" />
+
+        <!-- Snow cap + crisp icicle on f and t -->
+        <path d="M404 31 C412 18, 429 18, 439 27 C434 32, 425 29, 419 31 L416 44 L413 31 C409 32.5, 406 32, 404 31 Z" fill="#CBD5E1" />
+        <path d="M405 28.5 C413 18, 428 18, 437 25.5 C432 29, 424 27, 418 28.5 C413 29.5, 408 29, 405 28.5 Z" fill="#F8FAFC" />
+        <polygon points="413.5,29.5 418.5,29.5 416,43.5" fill="#F8FAFC" />
+
+        <path d="M454 34 C460 25, 470 25, 475 33 C470 36, 460 36, 454 34 Z" fill="#CBD5E1" />
+        <path d="M455.5 31.8 C460.5 25, 469.5 25, 473.5 31.2 C469 33.5, 461 33, 455.5 31.8 Z" fill="#F8FAFC" />
+        <path d="M472 48 C479 42, 488 42, 494 48 C488 51, 478 50, 472 48 Z" fill="#CBD5E1" />
+        <path d="M473 46.2 C479 42, 487.5 42, 492.5 46.2 C487 48.2, 478.5 47.8, 473 46.2 Z" fill="#F8FAFC" />
+      </svg>
+    </span>
     {showSubtitle && (
       <span
         class={cn(

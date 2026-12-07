@@ -40,7 +40,7 @@ const totalMatches = posts.length + docs.length + statuses.length;
   description={`All blog articles, reference docs, and statuses tagged with #${tag} on x0craft.`}
 >
   <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="mb-10 space-y-3 border-b border-border pb-6">
+    <div class="rpg-plaque mb-10 space-y-3 border-b border-border pb-6">
       <a href="/blog" class="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors">
         ← Back to all articles
       </a>
@@ -55,10 +55,10 @@ const totalMatches = posts.length + docs.length + statuses.length;
     <div class="space-y-10">
       {posts.length > 0 && (
         <div class="space-y-3">
-          <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-purple tabular-nums">
+          <h2 class="rpg-plaque-sm font-mono text-xs font-semibold uppercase tracking-wider text-accent-purple tabular-nums">
             Blog articles ({posts.length})
           </h2>
-          <div class="divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
+          <div class="rpg-panel divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
             {posts.map((post) => {
               const stats = getReadingStats(post.body);
               return (
@@ -86,14 +86,14 @@ const totalMatches = posts.length + docs.length + statuses.length;
 
       {docs.length > 0 && (
         <div class="space-y-3">
-          <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-pink tabular-nums">
+          <h2 class="rpg-plaque-sm font-mono text-xs font-semibold uppercase tracking-wider text-accent-pink tabular-nums">
             Reference docs ({docs.length})
           </h2>
           <div class="grid gap-4 sm:grid-cols-2">
             {docs.map((doc) => (
               <a
                 href={`/docs/${doc.slug}`}
-                class="group block rounded-md border border-border bg-card p-5 transition-colors hover:bg-secondary"
+                class="rpg-panel group block rounded-md border border-border bg-card p-5 transition-colors hover:bg-secondary"
               >
                 <span class="rounded border border-border bg-secondary px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-accent-pink">
                   {doc.data.category}
@@ -110,10 +110,10 @@ const totalMatches = posts.length + docs.length + statuses.length;
 
       {statuses.length > 0 && (
         <div class="space-y-3">
-          <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-orange tabular-nums">
+          <h2 class="rpg-plaque-sm font-mono text-xs font-semibold uppercase tracking-wider text-accent-orange tabular-nums">
             Dispatches ({statuses.length})
           </h2>
-          <div class="divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
+          <div class="rpg-panel divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
             {statuses.map((status) => (
               <a
                 href={`/s/${status.data.shortId}`}

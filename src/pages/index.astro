@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import AnimeAvatar from '@components/brand/AnimeAvatar.astro';
 import StatusMedia from '@components/StatusMedia.astro';
+import RpgSceneBanner from '@components/RpgSceneBanner.astro';
+import XmasSceneBanner from '@components/XmasSceneBanner.astro';
 import { projects } from '@data/projects';
 import { formatDate, getReadingStats, getStatusMedia } from '@lib/utils';
 
@@ -59,11 +61,14 @@ const credentials = [
   title="x0craft: Null Craft"
   description="Principal / Staff Engineer focused on cloud infrastructure, platform systems, and security. Open-source work at neotales.dev and vaeljs.com, plus technical articles and reference docs."
 >
+  <RpgSceneBanner scene="hero" class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8" />
+  <XmasSceneBanner scene="hero" class="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8" />
+
   <!-- Asymmetric Editorial Hero -->
-  <section class="border-b border-border bg-background">
+  <section class="rpg-hero-section border-b border-border bg-background">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-        <div class="lg:col-span-8 space-y-5">
+        <div class="rpg-plaque lg:col-span-8 space-y-5">
           <p class="font-mono text-xs text-muted-foreground">
             \x0 / Null Craft
           </p>
@@ -129,7 +134,7 @@ const credentials = [
           </div>
 
           <!-- Hairline Credential Strip -->
-          <dl class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border rounded-md border border-border bg-card">
+          <dl class="rpg-subpanel grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border rounded-md border border-border bg-card">
             {credentials.map((item) => (
               <div class="px-4 py-3">
                 <dt class="text-xs text-muted-foreground">{item.label}</dt>
@@ -143,18 +148,15 @@ const credentials = [
 
         <!-- Framed Standing Portrait -->
         <div class="lg:col-span-4">
-          <figure class="mx-auto max-w-[260px] lg:ml-auto lg:max-w-[290px] rounded-md border border-border bg-card p-2">
+          <figure class="rpg-panel mx-auto max-w-[260px] lg:ml-auto lg:max-w-[290px] rounded-md border border-border bg-card p-2">
             <div class="aspect-square w-full overflow-hidden rounded border border-border bg-secondary">
               <img
-                src="/assets/x0craft-standing-light.png"
-                alt="x0craft standing portrait in light mode"
-                class="block dark:hidden h-full w-full object-cover object-top"
-                loading="eager"
-              />
-              <img
                 src="/assets/x0craft-standing-dark.png"
+                data-theme-portrait
                 alt="x0craft standing portrait in dark mode"
-                class="hidden dark:block h-full w-full object-cover object-top"
+                width="1024"
+                height="1024"
+                class="h-full w-full object-cover object-top"
                 loading="eager"
               />
             </div>
@@ -169,10 +171,10 @@ const credentials = [
   </section>
 
   <!-- Hairline-Divided Editorial Sections -->
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 divide-y divide-border">
+  <div class="rpg-sections-wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 divide-y divide-border">
     <!-- Featured Open Source -->
     <section class="py-10">
-      <div class="mb-5 flex flex-wrap items-baseline justify-between gap-4">
+      <div class="rpg-plaque mb-5 flex flex-wrap items-baseline justify-between gap-4">
         <div>
           <h2 class="text-xl font-semibold tracking-tight text-foreground">
             Featured open source
@@ -204,7 +206,7 @@ const credentials = [
         </a>
       </div>
 
-      <div class="divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
+      <div class="rpg-panel divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
         {featuredProjects.map((project) => (
           <article class="flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:p-5">
             <div class="min-w-0 flex-1 space-y-1.5">
@@ -267,7 +269,8 @@ const credentials = [
 
     <!-- Recent Articles -->
     <section class="py-10">
-      <div class="mb-5 flex items-baseline justify-between gap-4">
+      <div class="rpg-only-block rpg-divider mb-8" aria-hidden="true"></div>
+      <div class="rpg-plaque mb-5 flex items-baseline justify-between gap-4">
         <h2 class="text-xl font-semibold tracking-tight text-foreground">
           Recent articles
         </h2>
@@ -277,11 +280,11 @@ const credentials = [
       </div>
 
       {featuredOrRecentPosts.length === 0 ? (
-        <div class="rounded-md border border-border bg-card px-5 py-8 text-center font-mono text-xs text-muted-foreground">
+        <div class="rpg-panel rounded-md border border-border bg-card px-5 py-8 text-center font-mono text-xs text-muted-foreground">
           No articles published yet.
         </div>
       ) : (
-        <div class="divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
+        <div class="rpg-panel divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
           {featuredOrRecentPosts.map((post) => {
             const stats = getReadingStats(post.body);
             return (
@@ -334,7 +337,8 @@ const credentials = [
 
     <!-- Reference Docs -->
     <section class="py-10">
-      <div class="mb-5 flex items-baseline justify-between gap-4">
+      <div class="rpg-only-block rpg-divider mb-8" aria-hidden="true"></div>
+      <div class="rpg-plaque mb-5 flex items-baseline justify-between gap-4">
         <h2 class="text-xl font-semibold tracking-tight text-foreground">
           Reference docs
         </h2>
@@ -344,11 +348,11 @@ const credentials = [
       </div>
 
       {recentDocs.length === 0 ? (
-        <div class="rounded-md border border-border bg-card px-5 py-8 text-center font-mono text-xs text-muted-foreground">
+        <div class="rpg-panel rounded-md border border-border bg-card px-5 py-8 text-center font-mono text-xs text-muted-foreground">
           No reference docs published yet.
         </div>
       ) : (
-        <div class="divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
+        <div class="rpg-panel divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
           {recentDocs.map((doc) => {
             const stats = getReadingStats(doc.body);
             return (
@@ -381,7 +385,8 @@ const credentials = [
 
     <!-- Latest Dispatches -->
     <section class="py-10">
-      <div class="mb-5 flex items-baseline justify-between gap-4">
+      <div class="rpg-only-block rpg-divider mb-8" aria-hidden="true"></div>
+      <div class="rpg-plaque mb-5 flex items-baseline justify-between gap-4">
         <h2 class="text-xl font-semibold tracking-tight text-foreground">
           Latest dispatches
         </h2>
@@ -391,11 +396,11 @@ const credentials = [
       </div>
 
       {latestStatuses.length === 0 ? (
-        <div class="rounded-md border border-border bg-card px-5 py-8 text-center font-mono text-xs text-muted-foreground">
+        <div class="rpg-panel rounded-md border border-border bg-card px-5 py-8 text-center font-mono text-xs text-muted-foreground">
           No dispatches published yet.
         </div>
       ) : (
-        <div class="divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
+        <div class="rpg-panel divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
           {latestStatuses.map(({ status, Content, media, hasMedia }) => (
             <article class="flex gap-3 p-4 sm:p-5 transition-colors hover:bg-secondary">
               <div class="shrink-0">

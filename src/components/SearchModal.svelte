@@ -423,7 +423,7 @@
     bind:this={triggerEl}
     type="button"
     onclick={openModal}
-    class="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-card px-2.5 sm:px-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    class="x0-search-trigger inline-flex h-9 items-center gap-2 rounded-md border border-border bg-card px-2.5 sm:px-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     aria-label="Search site (Ctrl+K or Cmd+K)"
   >
     <svg
@@ -440,7 +440,7 @@
       <circle cx="11" cy="11" r="8" />
       <path d="m21 21-4.3-4.3" />
     </svg>
-    <span class="hidden lg:inline">Search</span>
+    <span class="hidden xl:inline">Search</span>
     <kbd class="hidden sm:inline-flex items-center gap-0.5 rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
       ⌘K
     </kbd>
@@ -463,7 +463,7 @@
 
       <div
         bind:this={modalDialogEl}
-        class="relative z-10 w-full max-w-2xl overflow-hidden rounded-md border border-border bg-card"
+        class="rpg-panel relative z-10 w-full max-w-2xl overflow-hidden rounded-md border border-border bg-card"
       >
         <!-- Search Input Bar -->
         <div class="flex items-center gap-3 border-b border-border px-4 py-3.5">
@@ -597,7 +597,7 @@
   {/if}
 {:else}
   <!-- Embedded Search Mode -->
-  <div class="space-y-4">
+  <div class="rpg-panel space-y-4 rounded-md">
     <div class="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3 focus-within:border-primary focus-within:ring-2 focus-within:ring-ring/25">
       <svg
         xmlns="http://www.w3.org/2000/svg"
