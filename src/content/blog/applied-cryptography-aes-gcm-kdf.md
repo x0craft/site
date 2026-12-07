@@ -14,7 +14,7 @@ referencedStatuses: ["q4p8n1z"]
 
 Most production cryptography bugs aren't caused by broken ciphers. AES-256 is fine. SHA-256 is fine. Failures happen in the **glue code**: unauthenticated CBC mode exposed to a padding oracle, static IVs hardcoded in config, reused GCM nonces, or master keys shared across unrelated environments.
 
-When designing data-at-rest and envelope encryption libraries across .NET and Go services, the goal isn't cleverness—it is **making misuse structurally difficult**.
+When designing data-at-rest and envelope encryption libraries across .NET and Go services, the goal isn't cleverness; it is **making misuse structurally difficult**.
 
 ## Why Raw AES-CBC Is Never Enough
 
@@ -22,7 +22,7 @@ If an application encrypts payloads with AES-CBC and fails to verify an authenti
 
 ### Authenticated Encryption (AEAD) First
 
-Modern platforms should standardize on **AES-256-GCM** (or ChaCha20-Poly1305 where hardware AES acceleration is absent). AEAD primitives produce both ciphertext and an authentication tag in one pass, and allow binding **Associated Authenticated Data (AAD)**—metadata that is integrity-checked without being encrypted.
+Modern platforms should standardize on **AES-256-GCM** (or ChaCha20-Poly1305 where hardware AES acceleration is absent). AEAD primitives produce both ciphertext and an authentication tag in one pass, and allow binding **Associated Authenticated Data (AAD)** (metadata that is integrity-checked without being encrypted).
 
 ```text
 AAD = "{tenant_id}:{entity_type}:{record_id}:v1:kv{key_version}"

@@ -1,6 +1,6 @@
 ---
 title: "AI-Agent-Ready Infrastructure Repositories: Designing Guardrails That Scale"
-description: "Why autonomous coding agents struggle in legacy Terraform and platform repos—and the concrete structure, verification gates, and dry-run contracts that fix it."
+description: "Why autonomous coding agents struggle in legacy Terraform and platform repos, and the concrete structure, verification gates, and dry-run contracts that fix it."
 pubDate: 2026-11-04
 updatedDate: 2026-11-10
 heroImage: "/assets/heroes/agent-repo.svg"
@@ -16,7 +16,7 @@ Coding agents have become remarkably effective in application repositories with 
 
 Infrastructure repos often rely on tribal knowledge ("run this bash script from the `scripts/` folder, except on Tuesdays, and make sure you export three undocumented Azure env vars first"). When an agent encounters ambiguity with no fast local feedback loop, it either stalls or improvises a dangerous mutation.
 
-Designing **AI-agent-ready infrastructure repositories** solves both problems at once—and makes onboarding human platform engineers dramatically faster.
+Designing **AI-agent-ready infrastructure repositories** solves both problems at once and makes onboarding human platform engineers dramatically faster.
 
 ## What Makes an Infrastructure Repo Hostile to Agents
 
@@ -64,7 +64,7 @@ Every custom Go, Python, or PowerShell operational tool in the repo should adher
 
 ## Pattern 4: Layered Stacks Over Monoliths
 
-Breaking a giant root module into small, single-concern stacks ordered by a dependency graph means an agent tasked with updating a WAF rule only touches a 60-line module with a 4-second `validate` pass—never a 1,400-resource blast zone.
+Breaking a giant root module into small, single-concern stacks ordered by a dependency graph means an agent tasked with updating a WAF rule only touches a 60-line module with a 4-second `validate` pass, never a 1,400-resource blast zone.
 
 ## The Payoff
 

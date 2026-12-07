@@ -64,43 +64,43 @@ const pageUrlFor = (num: number) => (num === 1 ? '/blog' : `/blog/${num}`);
 ---
 
 <BaseLayout
-  title={page.currentPage === 1 ? 'Blog' : `Blog — Page ${page.currentPage}`}
-  description="Engineering deep dives on cloud infrastructure, security architecture, FinOps, Terraform, and agent ergonomics."
+  title={page.currentPage === 1 ? 'Blog' : `Blog: Page ${page.currentPage}`}
+  description="Engineering articles on cloud infrastructure, security architecture, FinOps, Terraform, and agent ergonomics."
 >
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
     <!-- Header -->
-    <div class="mb-10 space-y-4">
+    <div class="mb-10 space-y-4 border-b border-border pb-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-pink">
-            0x00 // Technical Writing
+          <p class="font-mono text-xs text-muted-foreground">
+            Technical writing
           </p>
-          <h1 class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Engineering <span class="text-x0-gradient">Blog</span>
+          <h1 class="mt-1 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            Engineering blog
           </h1>
         </div>
-        <div class="rounded-xl border border-border bg-card/70 px-4 py-2 font-mono text-xs text-muted-foreground">
-          {totalCount} {totalCount === 1 ? 'article' : 'articles'} • Page {page.currentPage} of {page.lastPage}
+        <div class="rounded-md border border-border bg-card px-3.5 py-2 font-mono text-xs text-muted-foreground tabular-nums">
+          {totalCount} {totalCount === 1 ? 'article' : 'articles'} · Page {page.currentPage} of {page.lastPage}
         </div>
       </div>
 
-      <p class="max-w-2xl text-sm sm:text-base text-muted-foreground">
+      <p class="max-w-[68ch] text-sm sm:text-base text-muted-foreground">
         Architecture postmortems, infrastructure hardening patterns, cloud cost teardowns, and production security notes.
       </p>
 
-      <!-- Tag Filter Cloud (horizontally scrollable on < sm, wrapped on >= sm) -->
+      <!-- Tag Filter Cloud -->
       {allTags.length > 0 && (
-        <div class="flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 pt-2 sm:flex-wrap sm:overflow-visible sm:pb-0">
+        <div class="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-2 pt-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           <span class="shrink-0 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground mr-1">
             Tags:
           </span>
           {allTags.map(([tag, count]) => (
             <a
               href={`/tags/${encodeURIComponent(tag)}`}
-              class="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-card/80 px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-x0-purple/50 hover:text-foreground"
+              class="inline-flex shrink-0 items-center gap-1 rounded border border-border bg-card px-2 py-0.5 font-mono text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             >
               <span class="text-accent-purple">#</span>{tag}
-              <span class="text-[10px] opacity-70">({count})</span>
+              <span class="text-[10px] opacity-75 tabular-nums">({count})</span>
             </a>
           ))}
         </div>
@@ -109,62 +109,62 @@ const pageUrlFor = (num: number) => (num === 1 ? '/blog' : `/blog/${num}`);
 
     <!-- Article List -->
     {page.data.length === 0 ? (
-      <div class="rounded-2xl border border-border bg-card/80 p-10 text-center">
-        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-pink">
-          0x00 // Technical Writing
+      <div class="rounded-md border border-border bg-card p-10 text-center">
+        <p class="font-mono text-xs text-muted-foreground">
+          Technical writing
         </p>
         <h2 class="mt-2 text-lg font-bold text-foreground">
-          No articles published yet — check back soon.
+          No articles published yet.
         </h2>
         <p class="mt-1 text-sm text-muted-foreground">
-          In the meantime, browse the reference docs, micro-statuses, or open-source projects.
+          Browse the reference docs, micro-statuses, or open-source projects in the meantime.
         </p>
       </div>
     ) : (
-      <div class="space-y-6">
+      <div class="space-y-5">
         {page.data.map((post) => {
           const stats = getReadingStats(post.body);
           const docRefs = post.data.referencedDocs?.length ?? 0;
           const statusRefs = post.data.referencedStatuses?.length ?? 0;
 
           return (
-            <article class="group overflow-hidden rounded-2xl border border-border bg-card/80 transition-all duration-200 hover:-translate-y-0.5 hover:border-x0-purple/50 hover:shadow-lg hover:shadow-x0-purple/10">
+            <article class="group overflow-hidden rounded-md border border-border bg-card transition-colors">
               <div class={`grid grid-cols-1 ${post.data.heroImage ? 'md:grid-cols-12' : ''}`}>
                 {post.data.heroImage && (
                   <a
                     href={`/blog/${post.slug}`}
-                    class="relative block aspect-[16/9] self-center md:col-span-5 md:my-5 md:ml-5 md:rounded-xl overflow-hidden bg-[#0d0717]"
+                    class="relative block aspect-[16/9] self-center md:col-span-5 md:my-5 md:ml-5 md:rounded-md overflow-hidden border border-border bg-[#0d0717]"
                   >
                     <img
                       src={post.data.heroImage}
                       alt={post.data.HeroCaption ?? post.data.title}
-                      class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                      class="h-full w-full object-contain"
                       loading="lazy"
                     />
                   </a>
                 )}
 
-                <div class={`p-6 sm:p-7 flex flex-col justify-between ${post.data.heroImage ? 'md:col-span-7' : ''}`}>
+                <div class={`p-6 flex flex-col justify-between ${post.data.heroImage ? 'md:col-span-7' : ''}`}>
                   <div>
                     <!-- Meta Top -->
-                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs text-muted-foreground">
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-xs text-muted-foreground tabular-nums">
                       <time datetime={post.data.pubDate.toISOString()}>
                         {formatDate(post.data.pubDate, 'short')}
                       </time>
-                      <span>•</span>
+                      <span>·</span>
                       <span>{stats.wordCount.toLocaleString('en-US')} words</span>
-                      <span>•</span>
+                      <span>·</span>
                       <span class="text-accent-orange font-medium">{stats.text}</span>
                       {post.data.category && (
                         <>
-                          <span>•</span>
-                          <span class="rounded-full border border-x0-pink/35 bg-x0-pink/10 px-2 py-0.5 text-[11px] font-semibold text-accent-pink">
+                          <span>·</span>
+                          <span class="rounded border border-border bg-secondary px-2 py-0.5 text-[11px] font-medium text-accent-pink">
                             {post.data.category}
                           </span>
                         </>
                       )}
                       {post.data.featured && (
-                        <span class="rounded-full border border-x0-orange/40 bg-x0-orange/15 px-2 py-0.5 text-[11px] font-semibold text-accent-orange">
+                        <span class="rounded border border-border bg-secondary px-2 py-0.5 text-[11px] font-medium text-accent-orange">
                           Featured
                         </span>
                       )}
@@ -180,18 +180,18 @@ const pageUrlFor = (num: number) => (num === 1 ? '/blog' : `/blog/${num}`);
                       </a>
                     </h2>
 
-                    <p class="mt-2 text-sm sm:text-base leading-relaxed text-muted-foreground line-clamp-3">
+                    <p class="mt-2 max-w-[68ch] text-sm sm:text-base leading-relaxed text-muted-foreground line-clamp-3">
                       {post.data.description}
                     </p>
                   </div>
 
                   <!-- Tags & Cross-Reference Indicators -->
-                  <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4">
+                  <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
                     <div class="flex flex-wrap items-center gap-1.5">
                       {post.data.tags.map((tag) => (
                         <a
                           href={`/tags/${encodeURIComponent(tag)}`}
-                          class="rounded-md bg-secondary/80 px-2 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-x0-purple/15 hover:text-foreground"
+                          class="rounded border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                         >
                           #{tag}
                         </a>
@@ -200,12 +200,12 @@ const pageUrlFor = (num: number) => (num === 1 ? '/blog' : `/blog/${num}`);
 
                     <div class="flex flex-wrap items-center gap-2">
                       {docRefs > 0 && (
-                        <span class="inline-flex items-center rounded-full border border-x0-pink/35 bg-x0-pink/10 px-2.5 py-0.5 font-mono text-[11px] text-accent-pink">
+                        <span class="inline-flex items-center rounded border border-border bg-secondary px-2 py-0.5 font-mono text-[11px] text-accent-pink tabular-nums">
                           {docRefs} {docRefs === 1 ? 'Doc' : 'Docs'}
                         </span>
                       )}
                       {statusRefs > 0 && (
-                        <span class="inline-flex items-center rounded-full border border-x0-orange/35 bg-x0-orange/10 px-2.5 py-0.5 font-mono text-[11px] text-accent-orange">
+                        <span class="inline-flex items-center rounded border border-border bg-secondary px-2 py-0.5 font-mono text-[11px] text-accent-orange tabular-nums">
                           {statusRefs} {statusRefs === 1 ? 'Status' : 'Statuses'}
                         </span>
                       )}
@@ -232,12 +232,12 @@ const pageUrlFor = (num: number) => (num === 1 ? '/blog' : `/blog/${num}`);
           {page.url.prev ? (
             <a
               href={page.url.prev}
-              class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 font-mono text-xs font-semibold text-foreground transition-colors hover:border-x0-purple/50 hover:bg-accent"
+              class="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 font-mono text-xs font-semibold text-foreground transition-colors hover:bg-secondary"
             >
               ← Previous
             </a>
           ) : (
-            <span class="inline-flex items-center gap-2 rounded-xl border border-border/50 bg-card/40 px-4 py-2 font-mono text-xs text-muted-foreground/50 cursor-not-allowed">
+            <span class="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 font-mono text-xs text-muted-foreground opacity-50 cursor-not-allowed">
               ← Previous
             </span>
           )}
@@ -250,10 +250,10 @@ const pageUrlFor = (num: number) => (num === 1 ? '/blog' : `/blog/${num}`);
               <a
                 href={pageUrlFor(num)}
                 aria-current={active ? 'page' : undefined}
-                class={`inline-flex h-9 min-w-[2.25rem] items-center justify-center rounded-lg px-2.5 font-mono text-xs font-semibold transition-colors ${
+                class={`inline-flex h-9 min-w-[2.25rem] items-center justify-center rounded-md px-2.5 font-mono text-xs font-semibold tabular-nums transition-colors ${
                   active
-                    ? 'bg-x0-gradient text-white shadow-sm'
-                    : 'border border-border bg-card text-muted-foreground hover:border-x0-purple/50 hover:text-foreground'
+                    ? 'bg-foreground text-background'
+                    : 'border border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground'
                 }`}
               >
                 {num}
@@ -266,12 +266,12 @@ const pageUrlFor = (num: number) => (num === 1 ? '/blog' : `/blog/${num}`);
           {page.url.next ? (
             <a
               href={page.url.next}
-              class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 font-mono text-xs font-semibold text-foreground transition-colors hover:border-x0-purple/50 hover:bg-accent"
+              class="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 font-mono text-xs font-semibold text-foreground transition-colors hover:bg-secondary"
             >
               Next →
             </a>
           ) : (
-            <span class="inline-flex items-center gap-2 rounded-xl border border-border/50 bg-card/40 px-4 py-2 font-mono text-xs text-muted-foreground/50 cursor-not-allowed">
+            <span class="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 font-mono text-xs text-muted-foreground opacity-50 cursor-not-allowed">
               Next →
             </span>
           )}

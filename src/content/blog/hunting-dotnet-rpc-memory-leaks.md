@@ -28,7 +28,7 @@ When `PrivateBytes` diverges sharply from `Gen 2 Heap Size`, look for one of thr
 
 Tracing `dotnet-counters` and inspecting `HttpMessageHandler` allocations in a production dump revealed thousands of orphaned `HttpClient` and `HttpClientHandler` instances per hour.
 
-Each RPC invocation instantiated a fresh `HttpClient` wrapped in a `using` block—a classic .NET anti-pattern:
+Each RPC invocation instantiated a fresh `HttpClient` wrapped in a `using` block, a classic .NET anti-pattern:
 
 ```csharp
 // Anti-pattern: allocates a new handler + socket pool + TLS session per call

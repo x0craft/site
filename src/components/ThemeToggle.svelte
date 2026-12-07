@@ -39,7 +39,7 @@
 <button
   type="button"
   onclick={toggleTheme}
-  class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card/70 text-foreground transition-colors hover:border-x0-purple/50 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+  class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
   aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
   title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
 >
@@ -53,7 +53,7 @@
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
-      class="h-4 w-4 text-x0-amber"
+      class="h-4 w-4 text-accent-orange"
       aria-hidden="true"
     >
       <circle cx="12" cy="12" r="4" />
@@ -76,7 +76,7 @@
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
-      class="h-4 w-4 text-x0-purple"
+      class="h-4 w-4 text-accent-purple"
       aria-hidden="true"
     >
       <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />

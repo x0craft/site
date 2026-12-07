@@ -16,7 +16,7 @@ interface Props {
 
 const {
   title,
-  description = 'x0craft (0x00 // Null Craft) — Principal / Staff Engineering notes on Cloud Infrastructure, Security Architecture, Platform Engineering, and FinOps.',
+  description = 'x0craft (Null Craft): Principal / Staff Engineering notes on cloud infrastructure, security architecture, platform engineering, and FinOps.',
   image = '/assets/x0craft-logo-dark.png',
   canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://x0craft.com'),
   type = 'website',
@@ -65,7 +65,7 @@ const ogImageURL = new URL(resolvedOgImage, Astro.site ?? 'https://x0craft.com')
 
     <!-- OpenGraph -->
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content="x0craft // 0x00 Null Craft" />
+    <meta property="og:site_name" content="x0craft (Null Craft)" />
     <meta property="og:url" content={canonicalURL.toString()} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -88,13 +88,7 @@ const ogImageURL = new URL(resolvedOgImage, Astro.site ?? 'https://x0craft.com')
       ></script>
     )}
   </head>
-  <body class="min-h-screen flex flex-col bg-background text-foreground selection:bg-x0-purple/30">
-    <!-- Subtle ambient top gradient wash -->
-    <div
-      class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-96 opacity-40 dark:opacity-70 bg-x0-deep [mask-image:linear-gradient(to_bottom,black_0%,black_40%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_40%,transparent_100%)] print:hidden"
-      aria-hidden="true"
-    ></div>
-
+  <body class="min-h-screen flex flex-col bg-background text-foreground selection:bg-primary/25">
     <Header />
 
     <main class="flex-1">

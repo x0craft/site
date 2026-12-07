@@ -6,7 +6,7 @@ pinned: true
 image: "/assets/statuses/vaelspire-forward-auth.svg"
 imageAlt: "Vaelspire /forward-auth reverse-proxy sentinel architecture diagram"
 linkUrl: "https://github.com/neotales/vaelspire"
-linkTitle: "neotales/vaelspire — Open-core Rust identity platform & /forward-auth sentinel"
+linkTitle: "neotales/vaelspire: Open-core Rust identity platform & /forward-auth sentinel"
 linkDomain: "github.com"
 ---
 

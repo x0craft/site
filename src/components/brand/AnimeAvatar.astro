@@ -10,119 +10,80 @@ interface Props {
 
 const {
   size = 'md',
-  alt = 'x0craft anime avatar',
+  alt = 'x0craft avatar',
   class: className = '',
   showStatusDot = false,
 } = Astro.props;
 
 const sizeClasses = {
-  sm: 'h-9 w-9 p-[2px]',
-  md: 'h-12 w-12 p-[2.5px]',
-  lg: 'h-20 w-20 p-[3px]',
-  xl: 'h-32 w-32 sm:h-36 sm:w-36 p-[3.5px]',
+  sm: 'h-9 w-9',
+  md: 'h-12 w-12',
+  lg: 'h-20 w-20',
+  xl: 'h-32 w-32 sm:h-36 sm:w-36',
 }[size];
 
 const dotClasses = {
   sm: 'h-2.5 w-2.5 right-0 bottom-0',
   md: 'h-3 w-3 right-0 bottom-0',
-  lg: 'h-4 w-4 right-1 bottom-1',
-  xl: 'h-5 w-5 right-2 bottom-2',
+  lg: 'h-4 w-4 right-0.5 bottom-0.5',
+  xl: 'h-4 w-4 right-2 bottom-2',
 }[size];
 
 const uid = `x0-ava-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <div class={cn('relative inline-flex shrink-0 select-none', className)}>
-  <!-- Subtle ambient glow -->
-  <div
-    class="absolute -inset-1 rounded-full opacity-50 blur-md dark:opacity-70"
-    style="background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 52%, #f97316 100%);"
-    aria-hidden="true"
-  ></div>
+  <div class={cn('relative overflow-hidden rounded-full border border-border bg-card', sizeClasses)}>
+    <!-- Inline SVG fallback matching canonical white-hoodie close-shave character -->
+    <svg
+      viewBox="0 0 120 120"
+      class="h-full w-full"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label={alt}
+    >
+      <rect width="120" height="120" fill="#18181c" />
+      <path d="M16 120C20 94 38 85 60 85C82 85 100 94 104 120H16Z" fill="#eceef2" />
+      <path d="M42 87L60 104L78 87" fill="#18181b" />
+      <path d="M47 96L45 119M73 96L75 119" stroke="#f97316" stroke-width="2.4" stroke-linecap="round" />
+      <rect x="50" y="71" width="20" height="18" rx="6" fill="#d99f7c" />
+      <ellipse cx="86" cy="57" rx="5" ry="8.5" fill="#d99f7c" stroke="#9b694f" stroke-width="1.2" />
+      <path d="M34 46C34 30 45 22 60 22C75 22 84 32 84 48C84 64 73 78 58 79C44 78 34 65 34 46Z" fill="#e2aa86" />
+      <path d="M72 24C80 28 84 37 84 49L71 42L72 24Z" fill="#7c5b49" opacity="0.55" />
+      <path d="M34 50C32 34 40 19 58 18C65 18 71 20 74 23L65 36C54 38 42 40 34 50Z" fill="#3b2316" />
+      <path d="M73 23L65 36" stroke="#f0c7ad" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M42 46L52 44M62 44L74 45" stroke="#29170f" stroke-width="2.2" stroke-linecap="round" />
+      <ellipse cx="47" cy="53" rx="4.2" ry="3.5" fill="#166534" />
+      <circle cx="48" cy="52.5" r="1.4" fill="#4ade80" />
+      <ellipse cx="68" cy="52" rx="4.2" ry="3.5" fill="#166534" />
+      <circle cx="69" cy="51.5" r="1.4" fill="#4ade80" />
+      <path d="M40 60C44 74 52 79 58 79C66 79 75 72 78 58" stroke="#3b2316" stroke-width="3.2" stroke-linecap="round" fill="none" />
+    </svg>
 
-  <!-- Gradient ring -->
-  <div
-    class={cn('relative rounded-full shadow-lg', sizeClasses)}
-    style="background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 52%, #f97316 100%);"
-  >
-    <div class="relative h-full w-full overflow-hidden rounded-full bg-[#e6e6e9] dark:bg-[#000000]">
-      <!-- Inline SVG fallback matching canonical white-hoodie close-shave character -->
-      <svg
-        viewBox="0 0 120 120"
-        class="h-full w-full"
-        xmlns="http://www.w3.org/2000/svg"
-        role="img"
-        aria-label={alt}
-      >
-        <defs>
-          <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#000000" />
-            <stop offset="100%" stop-color="#130a24" />
-          </linearGradient>
-          <linearGradient id={`${uid}-rim`} x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#8b5cf6" />
-            <stop offset="52%" stop-color="#ec4899" />
-            <stop offset="100%" stop-color="#f97316" />
-          </linearGradient>
-        </defs>
-
-        <rect width="120" height="120" fill={`url(#${uid}-bg)`} />
-
-        <!-- White Tech Hoodie & Orange Drawcords -->
-        <path
-          d="M16 120C20 94 38 85 60 85C82 85 100 94 104 120H16Z"
-          fill="#eceef2"
-          stroke={`url(#${uid}-rim)`}
-          stroke-width="1.8"
-        />
-        <path d="M42 87L60 104L78 87" fill="#18181b" />
-        <path d="M47 96L45 119M73 96L75 119" stroke="#f97316" stroke-width="2.4" stroke-linecap="round" />
-
-        <!-- Neck & Ear -->
-        <rect x="50" y="71" width="20" height="18" rx="6" fill="#d99f7c" />
-        <ellipse cx="86" cy="57" rx="5" ry="8.5" fill="#d99f7c" stroke="#9b694f" stroke-width="1.2" />
-
-        <!-- Face contour -->
-        <path
-          d="M34 46C34 30 45 22 60 22C75 22 84 32 84 48C84 64 73 78 58 79C44 78 34 65 34 46Z"
-          fill="#e2aa86"
-        />
-
-        <!-- Close-shave side & crisp hard-part on viewer's right -->
-        <path d="M72 24C80 28 84 37 84 49L71 42L72 24Z" fill="#7c5b49" opacity="0.55" />
-        <path
-          d="M34 50C32 34 40 19 58 18C65 18 71 20 74 23L65 36C54 38 42 40 34 50Z"
-          fill="#3b2316"
-        />
-        <path d="M73 23L65 36" stroke="#f0c7ad" stroke-width="1.5" stroke-linecap="round" />
-
-        <!-- Eyebrows, Green Eyes, Trimmed Beard -->
-        <path d="M42 46L52 44M62 44L74 45" stroke="#29170f" stroke-width="2.2" stroke-linecap="round" />
-        <ellipse cx="47" cy="53" rx="4.2" ry="3.5" fill="#166534" />
-        <circle cx="48" cy="52.5" r="1.4" fill="#4ade80" />
-        <ellipse cx="68" cy="52" rx="4.2" ry="3.5" fill="#166534" />
-        <circle cx="69" cy="51.5" r="1.4" fill="#4ade80" />
-        <path d="M40 60C44 74 52 79 58 79C66 79 75 72 78 58" stroke="#3b2316" stroke-width="3.2" stroke-linecap="round" fill="none" />
-      </svg>
-
-      <!-- Canonical avatar layered on top (adapts seamlessly to dark/light themes) -->
-      <img
-        src="/assets/avatar.png"
-        alt={alt}
-        loading="eager"
-        decoding="async"
-        class="x0-avatar-img absolute inset-0 h-full w-full object-cover object-center"
-      />
-    </div>
+    <!-- Light/dark themed portrait backdrop + canonical avatar -->
+    <img
+      src="/assets/avatar.png"
+      alt={alt}
+      loading="eager"
+      decoding="async"
+      class="x0-avatar-img block dark:hidden absolute inset-0 h-full w-full bg-secondary object-cover object-center"
+    />
+    <img
+      src="/assets/avatar.png"
+      alt={alt}
+      loading="eager"
+      decoding="async"
+      class="x0-avatar-img hidden dark:block absolute inset-0 h-full w-full bg-card object-cover object-center"
+    />
   </div>
 
   {showStatusDot && (
     <span
       class={cn(
-        'absolute rounded-full border-2 border-background bg-emerald-500 shadow-sm',
+        'absolute rounded-full border-2 border-background bg-emerald-600 dark:bg-emerald-400',
         dotClasses
       )}
-      title="Online // Null Craft"
+      title="Active"
     />
   )}
 </div>

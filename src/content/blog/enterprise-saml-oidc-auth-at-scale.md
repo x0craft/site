@@ -9,7 +9,7 @@ referencedDocs: ["saml-oidc-hardening-guide", "cis-hardened-azure-enclave"]
 referencedStatuses: ["z8w4j6n"]
 ---
 
-Enterprise SaaS buyers do not evaluate authentication by how sleek your login modal looks. They evaluate whether your platform integrates cleanly with their corporate Okta, Entra ID, PingFederate, or ADFS tenant—complete with strict certificate rotation, group-to-role claims mapping, and zero-trust session boundaries.
+Enterprise SaaS buyers do not evaluate authentication by how sleek your login modal looks. They evaluate whether your platform integrates cleanly with their corporate Okta, Entra ID, PingFederate, or ADFS tenant, complete with strict certificate rotation, group-to-role claims mapping, and zero-trust session boundaries.
 
 Over a year-long strategic identity partnership and dozens of institutional client onboardings, we built and operated unified **SAML 2.0**, **OIDC**, and **JWT** authentication flows serving over 100 enterprise organizations.
 
@@ -36,9 +36,9 @@ Many institutional portals launch SaaS apps from an internal corporate dashboard
 Once the federation broker exchanges the upstream SAML assertion for an internal session, downstream microservices should enforce strict token hygiene:
 
 - **Explicit Algorithm Allowlist**: Reject `alg: none` and reject symmetric `HS256` tokens on asymmetric `RS256`/`ES256` endpoints.
-- **Tenant Isolation in Claims**: Embed an immutable `org_id` / `tenant_id` claim inside the signed token—never trust a client-supplied tenant header alone.
+- **Tenant Isolation in Claims**: Embed an immutable `org_id` / `tenant_id` claim inside the signed token; never trust a client-supplied tenant header alone.
 - **Short Access Token TTL + Refresh Rotation**: Keep API access tokens to 10–15 minutes and enforce refresh token rotation with automatic reuse detection.
 
 ## Operationalizing Certificate Rotation Without Downtime
 
-Enterprise IdP signing certificates expire—usually on a Friday afternoon when nobody expects it. Support **dual-certificate metadata windows** (primary + secondary X.509 certificate in SAML verification config) and monitor `NotAfter` timestamps 60, 30, and 7 days out so client security teams can rotate cleanly with zero login interruption.
+Enterprise IdP signing certificates expire, usually on a Friday afternoon when nobody expects it. Support **dual-certificate metadata windows** (primary + secondary X.509 certificate in SAML verification config) and monitor `NotAfter` timestamps 60, 30, and 7 days out so client security teams can rotate cleanly with zero login interruption.

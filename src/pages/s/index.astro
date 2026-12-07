@@ -34,7 +34,7 @@ const renderedStatuses = await Promise.all(
     const hasLink = Boolean(relatedDoc || relatedPost || status.data.linkUrl);
     const hasMediaOrLink = hasMedia || hasLink;
     const plainBody = status.body.trim().replace(/\s+/g, ' ');
-    const quoteMarkdown = `> ${plainBody}\n> — @x0craft (/s/${status.data.shortId})`;
+    const quoteMarkdown = `> ${plainBody}\n> - @x0craft (/s/${status.data.shortId})`;
     return { status, Content, relatedDoc, relatedPost, media, hasMedia, hasLink, hasMediaOrLink, quoteMarkdown };
   })
 );
@@ -44,49 +44,49 @@ const renderedStatuses = await Promise.all(
   title="Statuses"
   description="Developer micro-posts, open-source releases, security notes, and engineering dispatches from x0craft."
 >
-  <section class="mx-auto min-h-screen max-w-2xl border-x border-border bg-background/60">
-    <!-- Sticky Twitter-style Top Header Bar -->
-    <div class="sticky top-16 z-20 flex items-center justify-between border-b border-border bg-background/85 px-4 py-2.5 backdrop-blur-md">
+  <section class="mx-auto min-h-screen max-w-2xl border-x border-border bg-background">
+    <!-- Sticky Top Header Bar -->
+    <div class="sticky top-16 z-20 flex items-center justify-between border-b border-border bg-background px-4 py-2.5">
       <div class="flex items-center gap-2">
-        <h1 class="text-base font-extrabold tracking-tight text-foreground">x0craft</h1>
+        <h1 class="text-base font-bold tracking-tight text-foreground">x0craft</h1>
         <span
-          class="inline-flex items-center rounded-full bg-x0-gradient px-1.5 py-[1px] font-mono text-[10px] font-bold text-white"
-          title="Verified // Null Craft"
+          class="inline-flex items-center rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[10px] font-semibold text-accent-purple"
+          title="Null Craft"
         >
           \x0
         </span>
       </div>
-      <span class="font-mono text-xs text-muted-foreground">
-        {renderedStatuses.length} Posts
+      <span class="font-mono text-xs text-muted-foreground tabular-nums">
+        {renderedStatuses.length} posts
       </span>
     </div>
 
     <!-- Profile Header Banner -->
     <header>
-      <div class="h-44 sm:h-52 w-full overflow-hidden border-b border-border bg-[#e5e5e5] dark:bg-[#000000]">
+      <div class="flex justify-end sm:block h-44 sm:h-52 w-full overflow-hidden border-b border-border bg-[#e5e5e5] dark:bg-[#000000]">
         <img
           src="/assets/x0craft-logo-light.png"
           alt="x0craft profile cover banner"
-          class="block dark:hidden h-full w-full object-cover object-[50%_18%]"
+          class="block dark:hidden h-full w-[168%] max-w-none shrink-0 sm:w-full object-cover object-center sm:object-[50%_18%]"
         />
         <img
           src="/assets/x0craft-logo-dark.png"
           alt="x0craft profile cover banner"
-          class="hidden dark:block h-full w-full object-cover object-[50%_18%]"
+          class="hidden dark:block h-full w-[168%] max-w-none shrink-0 sm:w-full object-cover object-center sm:object-[50%_18%]"
         />
       </div>
 
       <!-- Overlapping Avatar + Action Buttons -->
       <div class="px-4 pb-4">
         <div class="-mt-11 sm:-mt-12 mb-3 flex items-end justify-between gap-3">
-          <div class="rounded-full bg-background p-1 ring-2 ring-border/70">
+          <div class="rounded-full bg-background p-1 border border-border">
             <AnimeAvatar size="lg" showStatusDot={true} />
           </div>
 
           <div class="flex items-center gap-2 pb-1">
             <a
               href="/rss.xml"
-              class="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 font-mono text-xs font-semibold text-foreground transition-colors hover:border-x0-orange/50 hover:text-accent-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              class="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 font-mono text-xs font-semibold text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               title="Subscribe via RSS"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5" aria-hidden="true">
@@ -100,7 +100,7 @@ const renderedStatuses = await Promise.all(
               href="https://github.com/neotales"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 rounded-full bg-x0-gradient px-4 py-1.5 font-mono text-xs font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              class="inline-flex items-center gap-1.5 rounded-md bg-foreground px-3.5 py-1.5 font-mono text-xs font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               GitHub ↗
             </a>
@@ -110,27 +110,25 @@ const renderedStatuses = await Promise.all(
         <!-- Bio & Identity -->
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-xl font-extrabold tracking-tight text-foreground">x0craft</span>
-            <span
-              class="inline-flex items-center rounded-full bg-x0-gradient px-2 py-0.5 font-mono text-[10px] font-bold text-white"
-            >
+            <span class="text-xl font-bold tracking-tight text-foreground">x0craft</span>
+            <span class="inline-flex items-center rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[10px] font-semibold text-accent-purple">
               \x0
             </span>
           </div>
           <p class="font-mono text-xs text-muted-foreground">
-            @x0craft <span class="mx-1">·</span> \x0 // 0x00 Null Craft
+            @x0craft · Null Craft
           </p>
         </div>
 
         <p class="mt-3 text-sm leading-relaxed text-foreground">
-          Principal / Staff Engineer — Cloud Infrastructure, Security &amp; Systems. Shipping open-source Rust, TypeScript, .NET &amp; Odin libraries under{' '}
-          <a href="https://github.com/neotales" target="_blank" rel="noopener noreferrer" class="font-mono text-accent-purple hover:underline">
-            github.com/neotales
-          </a>.
+          Principal / Staff Engineer for cloud infrastructure, security, and systems. Shipping open-source Rust, TypeScript, .NET, and Odin tooling at{' '}
+          <a href="https://neotales.dev" target="_blank" rel="noopener noreferrer" class="font-mono text-accent-purple hover:underline">neotales.dev</a>,{' '}
+          <a href="https://vaeljs.com" target="_blank" rel="noopener noreferrer" class="font-mono text-accent-purple hover:underline">vaeljs.com</a>, and{' '}
+          <a href="https://github.com/neotales" target="_blank" rel="noopener noreferrer" class="font-mono text-accent-purple hover:underline">github.com/neotales</a>.
         </p>
 
         <!-- Meta Details Row -->
-        <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-muted-foreground">
+        <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-muted-foreground tabular-nums">
           <span class="inline-flex items-center gap-1.5">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5 text-accent-purple" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
@@ -154,12 +152,12 @@ const renderedStatuses = await Promise.all(
               <line x1="8" x2="8" y1="2" y2="6" />
               <line x1="3" x2="21" y1="10" y2="10" />
             </svg>
-            {renderedStatuses.length} {renderedStatuses.length === 1 ? 'Post' : 'Posts'}
+            {renderedStatuses.length} {renderedStatuses.length === 1 ? 'post' : 'posts'}
           </span>
         </div>
       </div>
 
-      <!-- Twitter-style Filter Tabs Bar -->
+      <!-- Filter Tabs Bar -->
       <div class="grid grid-cols-3 border-y border-border text-center text-sm" role="tablist" aria-label="Filter status feed">
         <button
           type="button"
@@ -167,10 +165,10 @@ const renderedStatuses = await Promise.all(
           aria-selected="true"
           tabindex="0"
           data-status-filter="all"
-          class="status-tab relative flex items-center justify-center px-2 py-3 text-center font-semibold text-foreground transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          class="status-tab relative flex items-center justify-center px-2 py-3 text-center font-semibold text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           <span>Posts</span>
-          <span class="status-tab-indicator absolute bottom-0 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-x0-gradient"></span>
+          <span class="status-tab-indicator absolute bottom-0 left-1/2 h-0.5 w-14 -translate-x-1/2 bg-foreground"></span>
         </button>
         <button
           type="button"
@@ -178,10 +176,10 @@ const renderedStatuses = await Promise.all(
           aria-selected="false"
           tabindex="-1"
           data-status-filter="pinned"
-          class="status-tab relative flex items-center justify-center px-2 py-3 text-center font-medium text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          class="status-tab relative flex items-center justify-center px-2 py-3 text-center font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           <span>Pinned</span>
-          <span class="status-tab-indicator hidden absolute bottom-0 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-x0-gradient"></span>
+          <span class="status-tab-indicator hidden absolute bottom-0 left-1/2 h-0.5 w-14 -translate-x-1/2 bg-foreground"></span>
         </button>
         <button
           type="button"
@@ -189,27 +187,27 @@ const renderedStatuses = await Promise.all(
           aria-selected="false"
           tabindex="-1"
           data-status-filter="links"
-          class="status-tab relative flex items-center justify-center px-2 py-3 text-center font-medium text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          class="status-tab relative flex items-center justify-center px-2 py-3 text-center font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           <span>Media &amp; Links</span>
-          <span class="status-tab-indicator hidden absolute bottom-0 left-1/2 h-1 w-20 -translate-x-1/2 rounded-full bg-x0-gradient"></span>
+          <span class="status-tab-indicator hidden absolute bottom-0 left-1/2 h-0.5 w-20 -translate-x-1/2 bg-foreground"></span>
         </button>
       </div>
     </header>
 
-    <!-- Flush Twitter-style Timeline Stream -->
-    <h2 class="sr-only">Status Timeline</h2>
+    <!-- Flush Timeline Stream -->
+    <h2 class="sr-only">Status timeline</h2>
     <div class="divide-y divide-border" id="status-timeline">
       {renderedStatuses.length === 0 ? (
         <div class="px-6 py-12 text-center">
-          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-orange">
-            0x01 // Micro Feed
+          <p class="font-mono text-xs text-muted-foreground">
+            Dispatches
           </p>
           <p class="mt-2 text-sm font-semibold text-foreground">
             No status updates published yet.
           </p>
           <p class="mt-1 text-xs text-muted-foreground">
-            Check back soon for release notes and engineering dispatches.
+            Release notes and engineering dispatches will appear here.
           </p>
         </div>
       ) : (
@@ -217,7 +215,7 @@ const renderedStatuses = await Promise.all(
           const permalink = `/s/${status.data.shortId}`;
           return (
             <article
-              class="status-post px-4 py-3.5 transition-colors hover:bg-card/55"
+              class="status-post px-4 py-4 transition-colors hover:bg-card"
               data-pinned={status.data.pinned ? 'true' : 'false'}
               data-has-media={hasMedia ? 'true' : 'false'}
               data-has-link={hasLink ? 'true' : 'false'}
@@ -228,7 +226,7 @@ const renderedStatuses = await Promise.all(
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5 text-accent-orange" aria-hidden="true">
                     <path d="M16 3a1 1 0 0 1 .707.293l4 4a1 1 0 0 1-.162 1.547l-3.425 2.055-.71 4.259a1 1 0 0 1-1.693.541L11.414 12.4l-5.707 5.707a1 1 0 0 1-1.414-1.414L10 10.986 6.707 7.693a1 1 0 0 1 .541-1.693l4.259-.71 2.055-3.425A1 1 0 0 1 14.414 1.5h.001L16 3z" />
                   </svg>
-                  <span>Pinned Post</span>
+                  <span>Pinned post</span>
                 </div>
               )}
 
@@ -237,19 +235,19 @@ const renderedStatuses = await Promise.all(
                 <div class="flex w-10 shrink-0 flex-col items-center">
                   <AnimeAvatar size="sm" />
                   {hasLink && (
-                    <span class="mt-2 w-0.5 flex-1 rounded-full bg-border/80" aria-hidden="true"></span>
+                    <span class="mt-2 w-px flex-1 bg-border" aria-hidden="true"></span>
                   )}
                 </div>
 
-                <!-- Right Column: Author, Tweet Body, Embedded Media & Link Previews, Action Bar -->
+                <!-- Right Column: Author, Body, Embedded Media & Link Previews, Action Bar -->
                 <div class="min-w-0 flex-1">
                   <!-- Single-line Author Header -->
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex min-w-0 flex-wrap items-center gap-1.5">
-                      <span class="font-bold text-[15px] text-foreground truncate">x0craft</span>
+                      <span class="font-semibold text-[15px] text-foreground truncate">x0craft</span>
                       <span
-                        class="inline-flex items-center rounded-full bg-x0-gradient px-1.5 py-[1px] font-mono text-[9px] font-bold text-white"
-                        title="Verified // Null Craft"
+                        class="inline-flex items-center rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[9px] font-semibold text-accent-purple"
+                        title="Null Craft"
                       >
                         \x0
                       </span>
@@ -259,7 +257,7 @@ const renderedStatuses = await Promise.all(
                         href={permalink}
                         class="font-mono text-xs text-muted-foreground hover:underline"
                       >
-                        <time datetime={status.data.pubDate.toISOString()}>
+                        <time datetime={status.data.pubDate.toISOString()} class="tabular-nums">
                           {formatFeedDate(status.data.pubDate)}
                         </time>
                       </a>
@@ -268,7 +266,7 @@ const renderedStatuses = await Promise.all(
                     <div class="flex shrink-0 items-center gap-1.5">
                       {hasMedia && (
                         <span
-                          class="inline-flex items-center gap-1 rounded-full border border-x0-purple/35 bg-x0-purple/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-accent-purple"
+                          class="inline-flex items-center gap-1 rounded border border-border bg-secondary px-2 py-0.5 font-mono text-[10px] font-semibold text-accent-purple"
                           title="Includes media attachment"
                         >
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true">
@@ -281,28 +279,28 @@ const renderedStatuses = await Promise.all(
                       )}
                       <a
                         href={permalink}
-                        class="shrink-0 font-mono text-[11px] text-muted-foreground hover:text-accent-orange"
+                        class="shrink-0 font-mono text-[11px] text-muted-foreground hover:text-accent-orange transition-colors"
                       >
                         {permalink}
                       </a>
                     </div>
                   </div>
 
-                  <!-- Tweet Text Body -->
-                  <div class="mt-1 text-[15px] leading-normal text-foreground [&>p]:mb-2 [&>p:last-child]:mb-0 [&_code]:rounded [&_code]:bg-secondary/80 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[13px] [&_a]:text-accent-purple [&_a]:underline">
+                  <!-- Status Text Body -->
+                  <div class="mt-1 text-[15px] leading-normal text-foreground [&>p]:mb-2 [&>p:last-child]:mb-0 [&_code]:rounded [&_code]:border [&_code]:border-border [&_code]:bg-secondary [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[13px] [&_a]:text-accent-purple [&_a]:underline">
                     <Content />
                   </div>
 
-                  <!-- Embedded Twitter-style Media Attachment Card -->
+                  <!-- Embedded Media Attachment Card -->
                   <StatusMedia media={media} href={permalink} />
 
-                  <!-- Inline Hashtag Pills -->
+                  <!-- Inline Hashtag Chips -->
                   {status.data.tags.length > 0 && (
                     <div class="mt-2.5 flex flex-wrap gap-1.5">
                       {status.data.tags.map((tag) => (
                         <a
                           href={`/tags/${encodeURIComponent(tag)}`}
-                          class="rounded-full bg-secondary/70 px-2 py-0.5 font-mono text-[11px] text-accent-purple transition-colors hover:bg-x0-purple/15"
+                          class="rounded border border-border bg-secondary px-2 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground"
                         >
                           #{tag}
                         </a>
@@ -318,16 +316,13 @@ const renderedStatuses = await Promise.all(
                           href={status.data.linkUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="block rounded-2xl border border-border bg-card/70 p-3.5 transition-colors hover:border-x0-purple/50 hover:bg-card"
+                          class="block rounded-md border border-border bg-card p-3.5 transition-colors hover:bg-secondary"
                         >
                           <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
                             <span class="inline-flex items-center gap-1.5 text-accent-purple font-semibold">
-                              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5" aria-hidden="true">
-                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                              </svg>
                               {status.data.linkDomain ?? 'github.com'}
                             </span>
-                            <span>Repository ↗</span>
+                            <span>Open ↗</span>
                           </div>
                           <p class="mt-1 text-sm font-semibold text-foreground">
                             {status.data.linkTitle ?? status.data.linkUrl}
@@ -338,11 +333,11 @@ const renderedStatuses = await Promise.all(
                       {relatedDoc && (
                         <a
                           href={`/docs/${relatedDoc.slug}`}
-                          class="block rounded-2xl border border-border bg-card/70 p-3.5 transition-colors hover:border-x0-pink/50 hover:bg-card"
+                          class="block rounded-md border border-border bg-card p-3.5 transition-colors hover:bg-secondary"
                         >
                           <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
                             <span class="font-semibold uppercase text-accent-pink">
-                              Reference Doc · {relatedDoc.data.category}
+                              Reference doc · {relatedDoc.data.category}
                             </span>
                             <span class="text-muted-foreground">/docs/{relatedDoc.slug}</span>
                           </div>
@@ -354,11 +349,11 @@ const renderedStatuses = await Promise.all(
                       {relatedPost && (
                         <a
                           href={`/blog/${relatedPost.slug}`}
-                          class="block rounded-2xl border border-border bg-card/70 p-3.5 transition-colors hover:border-x0-purple/50 hover:bg-card"
+                          class="block rounded-md border border-border bg-card p-3.5 transition-colors hover:bg-secondary"
                         >
                           <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
                             <span class="font-semibold uppercase text-accent-purple">
-                              Blog Article
+                              Blog article
                             </span>
                             <span class="text-muted-foreground">/blog/{relatedPost.slug}</span>
                           </div>
@@ -369,11 +364,11 @@ const renderedStatuses = await Promise.all(
                     </div>
                   )}
 
-                  <!-- Bottom Twitter-style Action Bar -->
+                  <!-- Bottom Action Bar -->
                   <div class="mt-3 flex max-w-md items-center justify-between gap-2 text-xs text-muted-foreground">
                     <a
                       href={permalink}
-                      class="inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors hover:bg-x0-purple/10 hover:text-accent-purple"
+                      class="inline-flex items-center gap-1.5 rounded px-2 py-1 transition-colors hover:bg-secondary hover:text-foreground"
                       title="Open post permalink"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
@@ -385,7 +380,7 @@ const renderedStatuses = await Promise.all(
                     <button
                       type="button"
                       data-quote-markdown={quoteMarkdown}
-                      class="quote-status-btn inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-400"
+                      class="quote-status-btn inline-flex items-center gap-1.5 rounded px-2 py-1 transition-colors hover:bg-secondary hover:text-accent-emerald"
                       title="Copy markdown quote"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
@@ -400,7 +395,7 @@ const renderedStatuses = await Promise.all(
                     <button
                       type="button"
                       data-copy-permalink={permalink}
-                      class="copy-status-btn inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors hover:bg-x0-pink/10 hover:text-accent-pink"
+                      class="copy-status-btn inline-flex items-center gap-1.5 rounded px-2 py-1 transition-colors hover:bg-secondary hover:text-accent-pink"
                       title={`Copy link to ${permalink}`}
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
@@ -413,7 +408,7 @@ const renderedStatuses = await Promise.all(
 
                     <a
                       href={permalink}
-                      class="inline-flex items-center gap-1 rounded-full px-2 py-1 font-mono text-[11px] transition-colors hover:bg-x0-orange/10 hover:text-accent-orange"
+                      class="inline-flex items-center gap-1 rounded px-2 py-1 font-mono text-[11px] transition-colors hover:bg-secondary hover:text-accent-orange"
                       title={`Bookmark #${status.data.shortId}`}
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-3.5 w-3.5" aria-hidden="true">
@@ -438,7 +433,7 @@ const renderedStatuses = await Promise.all(
       id="status-toast"
       role="status"
       aria-live="polite"
-      class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 rounded-full bg-x0-gradient px-4 py-2 font-mono text-xs font-semibold text-white shadow-lg"
+      class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 rounded-md border border-border bg-foreground px-4 py-2 font-mono text-xs font-semibold text-background"
     ></div>
   </section>
 

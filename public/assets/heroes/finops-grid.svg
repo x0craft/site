@@ -42,7 +42,7 @@
 
   <!-- Baseline dashed -->
   <line x1="140" y1="230" x2="1060" y2="230" stroke="#94a3b8" stroke-opacity="0.32" stroke-dasharray="8 8" stroke-width="1.5"/>
-  <text x="1056" y="218" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">$100K+/mo peak baseline</text>
+  <text x="1056" y="218" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">Peak cloud baseline</text>
 
   <!-- Nodes on curve -->
   <circle cx="140" cy="230" r="7" fill="#8b5cf6" stroke="#ffffff" stroke-width="2"/>
@@ -54,7 +54,7 @@
   <g transform="translate(140, 315)">
     <rect width="235" height="92" rx="14" fill="#1e1035" stroke="#8b5cf6" stroke-opacity="0.4"/>
     <text x="20" y="34" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">01 // STORAGE PURGE</text>
-    <text x="20" y="64" fill="#ffffff" font-family="Inter, sans-serif" font-size="22" font-weight="700">40+ TB Cleared</text>
+    <text x="20" y="64" fill="#ffffff" font-family="Inter, sans-serif" font-size="22" font-weight="700">Multi-TB Cleared</text>
   </g>
 
   <g transform="translate(410, 355)">
@@ -66,6 +66,6 @@
   <g transform="translate(800, 265)">
     <rect width="255" height="92" rx="14" fill="#1e1035" stroke="#f97316" stroke-opacity="0.5"/>
     <text x="20" y="34" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">03 // STEADY STATE</text>
-    <text x="20" y="64" fill="#ffffff" font-family="Inter, sans-serif" font-size="22" font-weight="700">~$70K/mo Target</text>
+    <text x="20" y="64" fill="#ffffff" font-family="Inter, sans-serif" font-size="22" font-weight="700">-30% Run-Rate</text>
   </g>
 </svg>

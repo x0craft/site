@@ -15,10 +15,10 @@ const navLinks = [
 ];
 ---
 
-<header class="sticky top-0 z-40 w-full border-b border-border/80 bg-background/85 backdrop-blur-md print:hidden">
+<header class="sticky top-0 z-40 w-full border-b border-border bg-background print:hidden">
   <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
     <!-- Brand Logo -->
-    <a href="/" class="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg">
+    <a href="/" class="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
       <Logo size="sm" />
     </a>
 
@@ -29,10 +29,10 @@ const navLinks = [
         return (
           <a
             href={link.href}
-            class={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            class={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               active
-                ? 'bg-x0-purple/15 text-accent-purple'
-                : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
+                ? 'bg-secondary text-foreground font-semibold'
+                : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
             }`}
             aria-current={active ? 'page' : undefined}
           >
@@ -49,7 +49,7 @@ const navLinks = [
 
       <a
         href="/rss.xml"
-        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card/70 text-muted-foreground transition-colors hover:border-x0-orange/50 hover:text-accent-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label="RSS Feed"
         title="RSS Feed"
       >
@@ -74,7 +74,7 @@ const navLinks = [
       <button
         id="mobile-menu-toggle"
         type="button"
-        class="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-lg border border-border bg-card/70 text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        class="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
@@ -101,7 +101,7 @@ const navLinks = [
   <!-- Mobile Nav Drawer -->
   <div
     id="mobile-nav-drawer"
-    class="hidden lg:hidden border-t border-border bg-background/95 px-4 py-3 backdrop-blur-md"
+    class="hidden lg:hidden border-t border-border bg-background px-4 py-3"
   >
     <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
       {navLinks.map((link) => {
@@ -109,10 +109,10 @@ const navLinks = [
         return (
           <a
             href={link.href}
-            class={`rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            class={`rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               active
-                ? 'bg-x0-purple/15 text-accent-purple'
-                : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
+                ? 'bg-secondary text-foreground font-semibold'
+                : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
             }`}
             aria-current={active ? 'page' : undefined}
           >
@@ -122,7 +122,7 @@ const navLinks = [
       })}
       <a
         href="/search"
-        class="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        class="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         Search
       </a>

@@ -17,7 +17,7 @@ Every PR queues behind a global state lock. A flaky upstream data source stalls 
 
 ## Decomposing Without Breaking Production State
 
-Splitting a live production state file requires precision. Moving resources carelessly causes Terraform to propose destroying and recreating stateful databases or Private Endpoints—an instant outage.
+Splitting a live production state file requires precision. Moving resources carelessly causes Terraform to propose destroying and recreating stateful databases or Private Endpoints, causing an instant outage.
 
 > [!WARNING]
 > Always take an immutable snapshot of the remote state blob and pause automated CI applies before running cross-stack state migrations. Every refactored stack must produce a zero-diff `terraform plan` before resuming merges.
@@ -27,7 +27,7 @@ Splitting a live production state file requires precision. Moving resources care
 Modern Terraform (`>= 1.1` for intra-module `moved`, `>= 1.7` / `removed` blocks for cross-state exports) lets us migrate cleanly without recreating a single byte of cloud infrastructure:
 
 1. **Snapshot & Lock**: Back up the remote state blob and pause automated applies during the cutover window.
-2. **Import / State-Move into Target Stacks**: Group resources by lifecycle cadence—`foundation` (VNets, DNS, Key Vault), `data-plane` (SQL, Redis, Storage), and `compute-edge` (AKS, App Services, WAF).
+2. **Import / State-Move into Target Stacks**: Group resources by lifecycle cadence: `foundation` (VNets, DNS, Key Vault), `data-plane` (SQL, Redis, Storage), and `compute-edge` (AKS, App Services, WAF).
 3. **Verify Zero-Diff Plans**: Every extracted stack must report `No changes. Your infrastructure matches the configuration.` before lifting the apply freeze.
 
 ## Why Layered Stacks Need a DAG Runner
@@ -68,4 +68,4 @@ After completing the refactor across production and DR environments:
 
 - **Deployment times dropped up to 40%** via wave parallelism and smaller state refresh scopes.
 - **State lock contention vanished** because compute teams no longer blocked on data-plane plans.
-- **DR region validation became routine**—we could spin up and tear down isolated enclave replicas cleanly in CI.
+- **DR region validation became routine**: we could spin up and tear down isolated enclave replicas cleanly in CI.

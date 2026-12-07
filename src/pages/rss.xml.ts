@@ -67,7 +67,7 @@ export const GET: APIRoute = async (context) => {
   ].sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
 
   return rss({
-    title: 'x0craft // 0x00 Null Craft',
+    title: 'x0craft (Null Craft)',
     description:
       'Principal / Staff Engineering notes on Cloud Infrastructure, Security Architecture, Platform Engineering, FinOps, and Reference Docs.',
     site: context.site ?? 'https://x0craft.com',

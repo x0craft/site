@@ -13,7 +13,7 @@ tags: ["azure", "finops", "go", "storage", "cost-optimization"]
 Cloud waste accumulates silently in three places: unattached or over-provisioned compute/database SKUs, non-production environments running 24/7, and append-only blob containers with no lifecycle policy. This playbook outlines the exact sequence used to reduce recurring Azure spend by ~30% without degrading production latency or recovery objectives.
 
 > [!INFO]
-> All cost-reduction targets below were validated on a multi-tenant production SaaS platform scaling past 100+ enterprise clients while keeping P99 latency and DR recovery objectives intact.
+> All cost-reduction targets below were validated on a multi-tenant production SaaS platform serving enterprise tenants while keeping P99 latency and DR recovery objectives intact.
 
 ## Phase 1: Attribution Before Optimization
 
@@ -28,7 +28,7 @@ Optimization without cost allocation turns into guesswork. Enforce mandatory tag
 
 ## Phase 2: Safe Multi-Terabyte Storage Purging
 
-When legacy blob containers grow past 40+ TB of transient calculation artifacts or superseded exports, portal deletion times out and ad-hoc scripts risk deleting active tenant data. Use a two-stage CLI workflow (audit manifest first, parallel worker delete second):
+When legacy blob containers grow to multi-terabyte scale with transient calculation artifacts or superseded exports, portal deletion times out and ad-hoc scripts risk deleting active tenant data. Use a two-stage CLI workflow (audit manifest first, parallel worker delete second):
 
 1. **Dry-run Inventory**: Enumerate blobs via Azure Storage Inventory or paginated `ListBlobsFlatSegment`, filtering strictly by `LastModified < cutoff` AND verified path prefix allowlist.
 2. **Quarantine Window (Soft Delete)**: Enable 14-day blob soft-delete before executing bulk purge so false positives can be restored instantaneously.

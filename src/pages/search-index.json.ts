@@ -75,7 +75,7 @@ export const GET: APIRoute = async () => {
     ...projects.map((project) => ({
       id: `project-${project.slug}`,
       type: 'project' as const,
-      title: `${project.name} — ${project.tagline}`,
+      title: `${project.name}: ${project.tagline}`,
       description: project.description,
       url: `/projects#${project.slug}`,
       tags: project.stack,

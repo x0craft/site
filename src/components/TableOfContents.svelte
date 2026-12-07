@@ -96,13 +96,13 @@
   function indentClass(depth: number): string {
     if (depth === 3) return 'pl-4 text-[13px]';
     if (depth >= 4) return 'pl-7 text-xs';
-    return 'pl-2.5 text-[13.5px] font-medium';
+    return 'pl-2.5 text-[13.5px]';
   }
 </script>
 
 {#if filteredHeadings.length > 0}
   {#if variant === 'mobile'}
-    <div class="lg:hidden mb-6 rounded-xl border border-border bg-card/70 backdrop-blur-sm">
+    <div class="lg:hidden mb-6 rounded-md border border-border bg-card">
       <button
         type="button"
         onclick={() => (mobileOpen = !mobileOpen)}
@@ -118,7 +118,7 @@
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="h-4 w-4 text-x0-purple dark:text-x0-lavender"
+            class="h-4 w-4 text-accent-purple"
             aria-hidden="true"
           >
             <line x1="8" x2="21" y1="6" y2="6" />
@@ -129,7 +129,7 @@
             <line x1="3" x2="3.01" y1="18" y2="18" />
           </svg>
           <span>{title}</span>
-          <span class="rounded-full bg-secondary px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+          <span class="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground tabular-nums">
             {filteredHeadings.length}
           </span>
         </span>
@@ -141,7 +141,7 @@
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
-          class={`h-4 w-4 text-muted-foreground transition-transform duration-200 ${mobileOpen ? 'rotate-180' : ''}`}
+          class={`h-4 w-4 text-muted-foreground transition-transform duration-150 ${mobileOpen ? 'rotate-180' : ''}`}
           aria-hidden="true"
         >
           <path d="m6 9 6 6 6-6" />
@@ -150,7 +150,7 @@
 
       {#if mobileOpen}
         <nav aria-label="Table of contents" class="border-t border-border px-3 py-3 max-h-72 overflow-y-auto">
-          <ul class="space-y-1 border-l border-border/80">
+          <ul class="space-y-1 border-l border-border">
             {#each filteredHeadings as heading (heading.slug)}
               {@const isActive = activeSlug === heading.slug}
               <li>
@@ -159,8 +159,8 @@
                   onclick={(e) => scrollToHeading(e, heading.slug)}
                   class={`block -ml-px border-l-2 py-1 pr-2 transition-colors ${indentClass(heading.depth)} ${
                     isActive
-                      ? 'border-x0-pink text-foreground font-semibold bg-x0-purple/10 rounded-r-md'
-                      : 'border-transparent text-muted-foreground hover:border-x0-purple/50 hover:text-foreground'
+                      ? 'border-primary text-foreground font-medium bg-secondary rounded-r'
+                      : 'border-transparent text-muted-foreground hover:border-border hover:text-foreground'
                   }`}
                 >
                   {heading.text}
@@ -174,29 +174,28 @@
   {:else}
     <nav
       aria-label="Table of contents"
-      class="rounded-xl border border-border bg-card/70 p-4 backdrop-blur-sm shadow-sm"
+      class="rounded-md border border-border bg-card p-4"
     >
       <div class="mb-3 flex items-center justify-between">
-        <h2 class="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          <span class="inline-block h-2 w-2 rounded-full bg-x0-gradient"></span>
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {title}
         </h2>
-        <span class="font-mono text-[11px] text-muted-foreground">
+        <span class="font-mono text-[11px] text-muted-foreground tabular-nums">
           {filteredHeadings.length}
         </span>
       </div>
 
-      <ul class="space-y-1 border-l border-border/80 max-h-[calc(100vh-16rem)] overflow-y-auto pr-1">
+      <ul class="space-y-1 border-l border-border max-h-[calc(100vh-16rem)] overflow-y-auto pr-1">
         {#each filteredHeadings as heading (heading.slug)}
           {@const isActive = activeSlug === heading.slug}
           <li>
             <a
               href={`#${heading.slug}`}
               onclick={(e) => scrollToHeading(e, heading.slug)}
-              class={`block -ml-px border-l-2 py-1 pr-2 leading-snug transition-all duration-150 ${indentClass(heading.depth)} ${
+              class={`block -ml-px border-l-2 py-1 pr-2 leading-snug transition-colors ${indentClass(heading.depth)} ${
                 isActive
-                  ? 'border-x0-pink text-foreground font-semibold bg-x0-purple/10 rounded-r-md'
-                  : 'border-transparent text-muted-foreground hover:border-x0-purple/50 hover:text-foreground'
+                  ? 'border-primary text-foreground font-medium bg-secondary rounded-r'
+                  : 'border-transparent text-muted-foreground hover:border-border hover:text-foreground'
               }`}
             >
               {heading.text}

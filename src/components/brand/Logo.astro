@@ -44,22 +44,18 @@ const wordCraftPath =
   'M233.1 96.85C239.9 96.85 247.5 94.55 253.5 89.55L247.6 80.25C244 82.75 239.7 84.95 234.5 84.95C226.3 84.95 220.6 79.45 220.6 70.85C220.6 62.25 226.5 56.75 235 56.75C238.7 56.75 242.2 57.95 246 60.65L252.8 51.55C248.6 47.65 242 44.85 234.2 44.85C218.9 44.85 205.5 54.35 205.5 70.85C205.5 87.35 217.5 96.85 233.1 96.85ZM270.4 95.65L285.1 95.65L285.1 69.85C289.3 60.95 295.7 57.75 301.8 57.75C305.5 57.75 307.5 58.25 310.6 59.15L313.6 46.85C310.7 45.55 308.4 44.85 304 44.85C296.1 44.85 288.8 48.75 283.9 56.85L283.6 56.85L282.4 46.05L270.4 46.05ZM341.2 96.85C347.6 96.85 353.8 93.85 358.8 90.05L359.2 90.05L360.3 95.65L372.3 95.65L372.3 67.25C372.3 52.05 363.8 44.85 349.9 44.85C341.4 44.85 333.5 47.65 326.7 51.55L331.9 61.15C337.5 58.35 342.2 56.55 347 56.55C353.7 56.55 357.1 59.25 357.6 63.75C334.1 65.15 324.9 70.75 324.9 81.85C324.9 90.25 331.2 96.85 341.2 96.85ZM345.9 85.45C341.7 85.45 339 83.95 339 80.75C339 76.45 343 73.35 357.6 72.55L357.6 80.75C354.1 83.45 350.3 85.45 345.9 85.45ZM400.1 95.65L414.8 95.65L414.8 57.55L431.9 57.55L431.9 46.05L414.8 46.05L414.8 44.65C414.8 38.65 417.8 35.95 424.1 35.95C427.9 35.95 431.4 36.65 434.5 37.85L437.3 27.05C433.1 25.65 428 24.35 422.3 24.35C406.8 24.35 400.1 33.35 400.1 44.75L400.1 46.05L387 46.65L387 57.55L400.1 57.55ZM477.6 96.85C484.2 96.85 489.4 95.45 493.8 94.15L491.2 83.55C488.2 84.55 485.1 85.35 481.4 85.35C474.1 85.35 470.9 82.45 470.9 74.95L470.9 57.55L491.9 57.55L491.9 46.05L470.9 46.05L470.9 30.85L458.8 30.85L456.9 46.05L443.7 46.65L443.7 57.55L456.2 57.55L456.2 75.05C456.2 88.05 461.8 96.85 477.6 96.85Z';
 ---
 
-<span class={cn('inline-flex items-center select-none group', sizeConfig.gap, className)}>
+<span class={cn('inline-flex items-center select-none', sizeConfig.gap, className)}>
   <span
     class={cn(
-      'relative inline-flex shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105',
+      'relative inline-flex shrink-0 items-center justify-center rounded-md',
       sizeConfig.box
     )}
     aria-hidden="true"
   >
-    <span
-      class="absolute -inset-0.5 rounded-xl opacity-45 blur-sm transition-opacity duration-200 group-hover:opacity-75"
-      style="background: linear-gradient(90deg, #8b5cf6 0%, #ec4899 52%, #f97316 100%);"
-    ></span>
     <svg
       viewBox="0 0 64 64"
       fill="none"
-      class="relative h-full w-full rounded-xl"
+      class="relative h-full w-full rounded-md"
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
@@ -75,9 +71,6 @@ const wordCraftPath =
           <stop offset="82%" stop-color="#f97316" />
           <stop offset="100%" stop-color="#fb923c" />
         </linearGradient>
-        <filter id={`${uid}-badge-glow`} x="0" y="0" width="64" height="64" filterUnits="userSpaceOnUse">
-          <feGaussianBlur stdDeviation="2.2" />
-        </filter>
         <path id={`${uid}-badge-x0`} d={badgeX0Path} />
       </defs>
       <rect
@@ -85,13 +78,12 @@ const wordCraftPath =
         y="2"
         width="60"
         height="60"
-        rx="15"
+        rx="12"
         fill="#000000"
         stroke={`url(#${uid}-border)`}
         stroke-width="2.5"
       />
       <path d={badgeBackslashPath} fill="#c4b5fd" fill-opacity="0.32" />
-      <use href={`#${uid}-badge-x0`} fill={`url(#${uid}-badge-grad)`} filter={`url(#${uid}-badge-glow)`} opacity="0.58" />
       <use href={`#${uid}-badge-x0`} fill={`url(#${uid}-badge-grad)`} />
     </svg>
   </span>
@@ -112,31 +104,20 @@ const wordCraftPath =
           <stop offset="82%" stop-color="#f97316" />
           <stop offset="100%" stop-color="#fb923c" />
         </linearGradient>
-        <filter id={`${uid}-wm-glow`} x="0" y="0" width="520" height="136" filterUnits="userSpaceOnUse">
-          <feGaussianBlur stdDeviation="9.5" />
-        </filter>
         <path id={`${uid}-wm-x0`} d={wordX0Path} />
       </defs>
       <path d={wordBackslashPath} class="fill-[#6d5e8d] dark:fill-[#c4b5fd] opacity-[0.42] dark:opacity-[0.28]" />
-      <use
-        href={`#${uid}-wm-x0`}
-        fill={`url(#${uid}-wm-grad)`}
-        filter={`url(#${uid}-wm-glow)`}
-        class="opacity-30 dark:opacity-[0.62]"
-      />
       <use href={`#${uid}-wm-x0`} fill={`url(#${uid}-wm-grad)`} />
       <path d={wordCraftPath} class="fill-[#212326] dark:fill-[#e8e6f0]" />
     </svg>
     {showSubtitle && (
       <span
         class={cn(
-          'mt-1 font-mono font-semibold uppercase tracking-[0.14em] text-muted-foreground',
+          'mt-1 font-mono font-medium uppercase tracking-[0.14em] text-muted-foreground',
           sizeConfig.subtitle
         )}
       >
-        <span class="text-accent-purple">0x00</span>
-        <span class="mx-1 text-accent-pink">//</span>
-        <span>null craft</span>
+        null craft
       </span>
     )}
   </span>

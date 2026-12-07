@@ -10,7 +10,7 @@ tags: ["terraform", "dag", "disaster-recovery", "iac", "yaml"]
 
 ## Problem Statement
 
-Monolithic Terraform root modules become unmanageable past a few hundred resources: state refreshes crawl, blast radius grows unbounded, and a single data-source failure blocks unrelated teams. Splitting into layered stacks solves state contention—but introduces **cross-stack ordering** during greenfield builds and Disaster Recovery (DR) failovers.
+Monolithic Terraform root modules become unmanageable past a few hundred resources: state refreshes crawl, blast radius grows unbounded, and a single data-source failure blocks unrelated teams. Splitting into layered stacks solves state contention, but it introduces **cross-stack ordering** during greenfield builds and Disaster Recovery (DR) failovers.
 
 ## YAML Stack Graph Definition
 
@@ -49,7 +49,7 @@ waves:
 1. **Topological Sort & Cycle Rejection**: Validate the graph before running any `terraform init`; abort immediately if a cycle or unknown dependency is found.
 2. **Parallel Wave Execution**: Independent stacks within the same topological wave execute concurrently (bounded by `--max-parallel`).
 3. **Reverse Teardown / DR Failover**: Ephemeral environment teardown runs the exact inverse topological order (`compute-edge -> data-plane -> foundation`), preventing stuck ENIs or dangling Private Link dependencies.
-4. **Remote State Contracts**: Downstream stacks consume upstream outputs strictly via typed `terraform_remote_state` outputs—never hardcoded resource IDs.
+4. **Remote State Contracts**: Downstream stacks consume upstream outputs strictly via typed `terraform_remote_state` outputs, never hardcoded resource IDs.
 
 > [!WARNING]
 > Never invoke reverse-order teardown without verifying the target environment prefix and state backend lock key. Always inspect a `--dry-run` wave execution plan before destroying stateful `data-plane` stacks.

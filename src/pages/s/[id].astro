@@ -26,7 +26,7 @@ const permalink = `/s/${status.data.shortId}`;
 const media = getStatusMedia(status.data);
 const hasMedia = media.length > 0;
 const plainBody = status.body.trim().replace(/\s+/g, ' ');
-const quoteMarkdown = `> ${plainBody}\n> — @x0craft (${permalink})`;
+const quoteMarkdown = `> ${plainBody}\n> - @x0craft (${permalink})`;
 
 const allDocs = await getCollection('docs');
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
@@ -58,16 +58,16 @@ const timeStr = new Intl.DateTimeFormat('en-US', {
   type="article"
   pubDate={status.data.pubDate}
 >
-  <section class="mx-auto min-h-screen max-w-2xl border-x border-border bg-background/60">
+  <section class="mx-auto min-h-screen max-w-2xl border-x border-border bg-background">
     <!-- Sticky Back Header -->
-    <div class="sticky top-16 z-20 flex items-center justify-between border-b border-border bg-background/85 px-4 py-3 backdrop-blur-md">
-      <a href="/s" class="inline-flex items-center gap-2 text-sm font-bold text-foreground hover:text-accent-purple">
+    <div class="sticky top-16 z-20 flex items-center justify-between border-b border-border bg-background px-4 py-3">
+      <a href="/s" class="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-accent-purple transition-colors">
         <span aria-hidden="true">←</span>
         <span>Post</span>
       </a>
       <div class="flex items-center gap-2">
         {hasMedia && (
-          <span class="inline-flex items-center gap-1 rounded-full border border-x0-purple/35 bg-x0-purple/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-accent-purple">
+          <span class="inline-flex items-center gap-1 rounded border border-border bg-secondary px-2 py-0.5 font-mono text-[10px] font-semibold text-accent-purple">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true">
               <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
               <circle cx="9" cy="9" r="2" />
@@ -92,26 +92,26 @@ const timeStr = new Intl.DateTimeFormat('en-US', {
           <div class="leading-tight">
             <div class="flex items-center gap-1.5">
               <span class="font-bold text-base text-foreground">x0craft</span>
-              <span class="inline-flex items-center rounded-full bg-x0-gradient px-1.5 py-[1px] font-mono text-[10px] font-bold text-white">
+              <span class="inline-flex items-center rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[10px] font-semibold text-accent-purple">
                 \x0
               </span>
             </div>
             <p class="mt-0.5 font-mono text-xs text-muted-foreground">
-              @x0craft · 0x00 // Null Craft
+              @x0craft · Null Craft
             </p>
           </div>
         </div>
 
         <a
           href="/s"
-          class="rounded-full border border-border bg-card px-3 py-1 font-mono text-xs font-semibold text-muted-foreground transition-colors hover:border-x0-purple/50 hover:text-foreground"
+          class="rounded-md border border-border bg-card px-3 py-1 font-mono text-xs font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
         >
           Timeline
         </a>
       </div>
 
-      <!-- Tweet Content -->
-      <div class="mt-4 text-base sm:text-[17px] leading-relaxed text-foreground [&>p]:mb-3 [&>p:last-child]:mb-0 [&_code]:rounded [&_code]:bg-secondary/80 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[14px] [&_a]:text-accent-purple [&_a]:underline">
+      <!-- Status Content -->
+      <div class="mt-4 max-w-[68ch] text-base sm:text-[17px] leading-relaxed text-foreground [&>p]:mb-3 [&>p:last-child]:mb-0 [&_code]:rounded [&_code]:border [&_code]:border-border [&_code]:bg-secondary [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[14px] [&_a]:text-accent-purple [&_a]:underline">
         <Content />
       </div>
 
@@ -124,7 +124,7 @@ const timeStr = new Intl.DateTimeFormat('en-US', {
           {status.data.tags.map((tag) => (
             <a
               href={`/tags/${encodeURIComponent(tag)}`}
-              class="rounded-full bg-secondary/75 px-2.5 py-0.5 font-mono text-xs text-accent-purple hover:bg-x0-purple/15"
+              class="rounded border border-border bg-secondary px-2 py-0.5 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               #{tag}
             </a>
@@ -140,11 +140,11 @@ const timeStr = new Intl.DateTimeFormat('en-US', {
               href={status.data.linkUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="block rounded-2xl border border-border bg-card/80 p-4 transition-colors hover:border-x0-purple/50"
+              class="block rounded-md border border-border bg-card p-4 transition-colors hover:bg-secondary"
             >
               <div class="flex items-center justify-between font-mono text-xs text-muted-foreground">
                 <span class="font-semibold text-accent-purple">{status.data.linkDomain ?? 'github.com'}</span>
-                <span>Repository ↗</span>
+                <span>Open ↗</span>
               </div>
               <p class="mt-1 text-sm font-semibold text-foreground">
                 {status.data.linkTitle ?? status.data.linkUrl}
@@ -155,10 +155,10 @@ const timeStr = new Intl.DateTimeFormat('en-US', {
           {relatedDoc && (
             <a
               href={`/docs/${relatedDoc.slug}`}
-              class="block rounded-2xl border border-border bg-card/80 p-4 transition-colors hover:border-x0-pink/50"
+              class="block rounded-md border border-border bg-card p-4 transition-colors hover:bg-secondary"
             >
               <span class="font-mono text-[11px] font-semibold uppercase text-accent-pink">
-                Reference Doc · {relatedDoc.data.category}
+                Reference doc · {relatedDoc.data.category}
               </span>
               <h2 class="mt-1 font-semibold text-sm text-foreground">{relatedDoc.data.title}</h2>
               <p class="mt-1 text-xs text-muted-foreground">{relatedDoc.data.description}</p>
@@ -168,10 +168,10 @@ const timeStr = new Intl.DateTimeFormat('en-US', {
           {relatedPost && (
             <a
               href={`/blog/${relatedPost.slug}`}
-              class="block rounded-2xl border border-border bg-card/80 p-4 transition-colors hover:border-x0-purple/50"
+              class="block rounded-md border border-border bg-card p-4 transition-colors hover:bg-secondary"
             >
               <span class="font-mono text-[11px] font-semibold uppercase text-accent-purple">
-                Blog Article
+                Blog article
               </span>
               <h2 class="mt-1 font-semibold text-sm text-foreground">{relatedPost.data.title}</h2>
               <p class="mt-1 text-xs text-muted-foreground">{relatedPost.data.description}</p>
@@ -183,10 +183,10 @@ const timeStr = new Intl.DateTimeFormat('en-US', {
             .map((bp) => (
               <a
                 href={`/blog/${bp.slug}`}
-                class="block rounded-2xl border border-border bg-card/80 p-4 transition-colors hover:border-x0-orange/50"
+                class="block rounded-md border border-border bg-card p-4 transition-colors hover:bg-secondary"
               >
                 <span class="font-mono text-[11px] font-semibold uppercase text-accent-orange">
-                  Referenced In Article
+                  Referenced in article
                 </span>
                 <h2 class="mt-1 font-semibold text-sm text-foreground">{bp.data.title}</h2>
                 <p class="mt-1 text-xs text-muted-foreground">{bp.data.description}</p>
@@ -196,8 +196,8 @@ const timeStr = new Intl.DateTimeFormat('en-US', {
       )}
 
       <!-- Timestamp & Metrics Line -->
-      <h2 class="sr-only">Post Details</h2>
-      <div class="mt-5 flex flex-wrap items-center gap-2 border-y border-border py-3 font-mono text-xs text-muted-foreground">
+      <h2 class="sr-only">Post details</h2>
+      <div class="mt-5 flex flex-wrap items-center gap-2 border-y border-border py-3 font-mono text-xs text-muted-foreground tabular-nums">
         <time datetime={status.data.pubDate.toISOString()}>
           {timeStr} UTC · {formatDate(status.data.pubDate, 'short')}
         </time>
@@ -211,14 +211,14 @@ const timeStr = new Intl.DateTimeFormat('en-US', {
           type="button"
           id="quote-single-status-btn"
           data-quote-markdown={quoteMarkdown}
-          class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono transition-colors hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-400"
+          class="inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-mono transition-colors hover:bg-secondary hover:text-accent-emerald"
         >
           Quote
         </button>
         <button
           type="button"
           id="copy-single-status-btn"
-          class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono transition-colors hover:bg-x0-pink/10 hover:text-accent-pink"
+          class="inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-mono transition-colors hover:bg-secondary hover:text-accent-pink"
         >
           Copy link
         </button>

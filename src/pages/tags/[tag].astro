@@ -40,43 +40,43 @@ const totalMatches = posts.length + docs.length + statuses.length;
   description={`All blog articles, reference docs, and statuses tagged with #${tag} on x0craft.`}
 >
   <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="mb-10 space-y-3">
-      <a href="/blog" class="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-foreground">
+    <div class="mb-10 space-y-3 border-b border-border pb-6">
+      <a href="/blog" class="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors">
         ← Back to all articles
       </a>
-      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
-        <span class="text-x0-purple dark:text-x0-lavender">#</span>{tag}
+      <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        <span class="text-accent-purple">#</span>{tag}
       </h1>
-      <p class="font-mono text-xs text-muted-foreground">
+      <p class="font-mono text-xs text-muted-foreground tabular-nums">
         {totalMatches} matching {totalMatches === 1 ? 'entry' : 'entries'} ({posts.length} blog, {docs.length} docs, {statuses.length} statuses)
       </p>
     </div>
 
-    <div class="space-y-12">
+    <div class="space-y-10">
       {posts.length > 0 && (
-        <div class="space-y-4">
-          <h2 class="font-mono text-sm font-bold uppercase tracking-wider text-x0-purple dark:text-x0-lavender">
-            Blog Articles ({posts.length})
+        <div class="space-y-3">
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-purple tabular-nums">
+            Blog articles ({posts.length})
           </h2>
-          <div class="grid gap-4">
+          <div class="divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
             {posts.map((post) => {
               const stats = getReadingStats(post.body);
               return (
                 <a
                   href={`/blog/${post.slug}`}
-                  class="group block rounded-xl border border-border bg-card/80 p-5 transition-all hover:-translate-y-0.5 hover:border-x0-purple/50"
+                  class="group block p-5 transition-colors hover:bg-secondary"
                 >
-                  <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground tabular-nums">
                     <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-                    <span>•</span>
+                    <span>·</span>
                     <span>{stats.wordCount.toLocaleString('en-US')} words</span>
-                    <span>•</span>
-                    <span class="text-x0-orange">{stats.text}</span>
+                    <span>·</span>
+                    <span class="text-accent-orange">{stats.text}</span>
                   </div>
-                  <h3 class="mt-2 text-lg font-bold text-foreground group-hover:text-x0-purple dark:group-hover:text-x0-lavender">
+                  <h3 class="mt-2 text-lg font-bold text-foreground group-hover:text-accent-purple">
                     {post.data.title}
                   </h3>
-                  <p class="mt-1 text-sm text-muted-foreground line-clamp-2">{post.data.description}</p>
+                  <p class="mt-1 max-w-[68ch] text-sm text-muted-foreground line-clamp-2">{post.data.description}</p>
                 </a>
               );
             })}
@@ -85,20 +85,20 @@ const totalMatches = posts.length + docs.length + statuses.length;
       )}
 
       {docs.length > 0 && (
-        <div class="space-y-4">
-          <h2 class="font-mono text-sm font-bold uppercase tracking-wider text-x0-pink">
-            Reference Docs ({docs.length})
+        <div class="space-y-3">
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-pink tabular-nums">
+            Reference docs ({docs.length})
           </h2>
           <div class="grid gap-4 sm:grid-cols-2">
             {docs.map((doc) => (
               <a
                 href={`/docs/${doc.slug}`}
-                class="group block rounded-xl border border-border bg-card/80 p-5 transition-all hover:-translate-y-0.5 hover:border-x0-pink/50"
+                class="group block rounded-md border border-border bg-card p-5 transition-colors hover:bg-secondary"
               >
-                <span class="rounded-full border border-x0-pink/35 bg-x0-pink/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#be185d] dark:text-[#f472b6]">
+                <span class="rounded border border-border bg-secondary px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-accent-pink">
                   {doc.data.category}
                 </span>
-                <h3 class="mt-2 text-base font-bold text-foreground group-hover:text-x0-pink">
+                <h3 class="mt-2 text-base font-bold text-foreground group-hover:text-accent-pink">
                   {doc.data.title}
                 </h3>
                 <p class="mt-1 text-xs text-muted-foreground line-clamp-2">{doc.data.description}</p>
@@ -109,21 +109,21 @@ const totalMatches = posts.length + docs.length + statuses.length;
       )}
 
       {statuses.length > 0 && (
-        <div class="space-y-4">
-          <h2 class="font-mono text-sm font-bold uppercase tracking-wider text-x0-orange">
-            Micro Statuses ({statuses.length})
+        <div class="space-y-3">
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-orange tabular-nums">
+            Dispatches ({statuses.length})
           </h2>
-          <div class="grid gap-4">
+          <div class="divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
             {statuses.map((status) => (
               <a
                 href={`/s/${status.data.shortId}`}
-                class="group block rounded-xl border border-border bg-card/80 p-5 transition-all hover:-translate-y-0.5 hover:border-x0-orange/50"
+                class="group block p-5 transition-colors hover:bg-secondary"
               >
-                <div class="flex items-center justify-between font-mono text-xs text-muted-foreground">
-                  <span class="text-x0-orange font-semibold">/s/{status.data.shortId}</span>
+                <div class="flex items-center justify-between font-mono text-xs text-muted-foreground tabular-nums">
+                  <span class="text-accent-orange font-semibold">/s/{status.data.shortId}</span>
                   <time datetime={status.data.pubDate.toISOString()}>{formatDate(status.data.pubDate)}</time>
                 </div>
-                <p class="mt-2 text-sm text-foreground line-clamp-3">{status.body.trim()}</p>
+                <p class="mt-2 max-w-[68ch] text-sm text-foreground line-clamp-3">{status.body.trim()}</p>
               </a>
             ))}
           </div>

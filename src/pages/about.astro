@@ -4,35 +4,28 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 
 <BaseLayout
   title="About"
-  description={"The story behind x0craft (\\x0 / 0x00 — Null Craft): twenty-plus years from web design and software engineering to cloud infrastructure, CISO leadership, and open source."}
+  description="Background on x0craft (Null Craft): twenty-plus years across software engineering, cloud infrastructure, CISO leadership, and open-source systems tooling."
 >
-  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
     <!-- Header -->
-    <header class="mb-10 space-y-4 border-b border-border/80 pb-8">
-      <div class="inline-flex items-center gap-2 rounded-full border border-x0-purple/35 bg-x0-purple/10 px-3.5 py-1 font-mono text-xs font-semibold">
-        <span class="h-2 w-2 rounded-full bg-x0-gradient"></span>
-        <span class="text-accent-purple">{'\\x0'}</span>
-        <span class="text-muted-foreground">/</span>
-        <span class="text-accent-pink">0x00</span>
-        <span class="text-muted-foreground">—</span>
-        <span class="text-foreground">Null Craft</span>
-      </div>
-
-      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-        About <span class="text-x0-gradient">x0craft</span>
+    <header class="mb-10 space-y-3 border-b border-border pb-6">
+      <p class="font-mono text-xs text-muted-foreground">
+        \x0 / Null Craft
+      </p>
+      <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        About x0craft
       </h1>
-
       <p class="font-mono text-xs sm:text-sm text-muted-foreground">
-        Principal / Staff Engineer — Cloud Infrastructure, Platform &amp; Security
+        Principal / Staff Engineer: Cloud infrastructure, platform systems, and security
       </p>
     </header>
 
-    <!-- Portrait + Story -->
+    <!-- Portrait + Prose -->
     <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
       <!-- Character Portrait -->
       <div class="md:col-span-4 md:order-2">
-        <figure class="mx-auto max-w-[280px] md:max-w-none overflow-hidden rounded-2xl border border-border bg-card/75 p-3 shadow-lg shadow-x0-purple/10">
-          <div class="aspect-square w-full overflow-hidden rounded-xl border border-border/80 bg-[#e6e6e9] dark:bg-[#05030a]">
+        <figure class="mx-auto max-w-[260px] md:max-w-none rounded-md border border-border bg-card p-2">
+          <div class="aspect-square w-full overflow-hidden rounded border border-border bg-secondary">
             <img
               src="/assets/x0craft-standing-light.png"
               alt="x0craft character portrait in light mode"
@@ -46,90 +39,92 @@ import BaseLayout from '@layouts/BaseLayout.astro';
               loading="eager"
             />
           </div>
-          <figcaption class="mt-2.5 flex items-center justify-between px-1 font-mono text-xs text-muted-foreground">
-            <span class="font-semibold text-foreground">@x0craft</span>
-            <span class="text-accent-pink">0x00 // Null Craft</span>
+          <figcaption class="mt-2 flex items-center justify-between px-1 font-mono text-xs text-muted-foreground">
+            <span class="font-medium text-foreground">@x0craft</span>
+            <span>Null Craft</span>
           </figcaption>
         </figure>
       </div>
 
       <!-- Readable Story Prose -->
-      <div class="md:col-span-8 md:order-1 space-y-5 text-base leading-relaxed text-muted-foreground">
-        <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-accent-pink">
-          0x01 // Background &amp; Career
+      <div class="md:col-span-8 md:order-1 max-w-[68ch] space-y-5 text-base leading-relaxed text-muted-foreground">
+        <h2 class="text-lg font-semibold tracking-tight text-foreground">
+          Background and career
         </h2>
 
         <p>
-          I started out over twenty years ago on the design side of the web—graduating with a degree in
-          Media Graphics in 2002—before quickly realizing I cared far more about how the systems behind the
-          interface actually worked. That curiosity pulled me into full-stack web development at a small
-          agency, building custom websites, financial calculators, and e-commerce platforms while learning
-          how to untangle brittle legacy codebases and ship reliable software under tight constraints.
+          I started out over twenty years ago in visual web design after completing an undergraduate science degree, before quickly shifting into full-stack software engineering. At a web and custom software agency, I built client applications, financial calculators, and small e-commerce sites using JavaScript, PHP, and C#, while fixing stability defects in legacy .NET content management software.
         </p>
 
         <p>
-          From there I moved deeper into software engineering across consulting and institutional finance.
-          In consulting—spanning federal defense and intelligence engagements under a Top Secret clearance,
-          university systems, and high-traffic platforms—I worked across Java, Ruby, Python, PHP, and C#,
-          including tracking down client-side bottlenecks that cut a heavy defense application’s load time
-          from roughly a minute down to one or two seconds. Later, at an institutional endowment management
-          firm, I built portfolio operations tooling in C# and SQL Server and replaced error-prone manual
-          schema scripts with an automated, code-first database migration workflow.
+          From there I moved into a software engineering consultancy delivering public-sector and commercial client engagements across Java, Ruby, Python, PHP, and C#, including work under a former federal security clearance that is now inactive. One recurring lesson from that period came from profiling a data- and SVG-heavy web application whose page loads took roughly 60 seconds; removing repeated full-DOM queries brought render times down to 1-2 seconds.
         </p>
 
         <p>
-          In 2014, I joined an early-stage multi-asset investment analytics SaaS startup when the whole
-          company was around five people. Over the next twelve years, that startup grew into a 100–200
-          person organization serving 100–200 enterprise institutional clients, navigating an acquisition by
-          a major global stock exchange and a later private-equity exit. Along the way I wore a lot of
-          different hats: writing backend services and cryptography glue code, running Azure and AWS
-          infrastructure, managing DevOps teams, serving as VP and Head of DevOps &amp; Infrastructure, and
-          acting as CISO—running multiple SOC 2 Type II audits with zero security breaches, hardening
-          CIS cloud enclaves, building enterprise SAML/OIDC federation, cutting monthly Azure spend by
-          roughly 30%, and breaking apart monolithic Terraform into deterministic DAG-ordered stacks.
+          At an investment management firm, I built internal portfolio operations workflows and SQL Server data layers in C# and JavaScript, added automated notifications for liquidity and cash-flow events, and wrote a code-first C# database migration framework with a raw-SQL escape hatch to replace brittle visual ORM tooling and manual release scripts.
         </p>
 
         <p>
-          These days I build open-source systems software and polyglot libraries under{' '}
+          Between 2014 and 2026, I worked at a B2B financial analytics SaaS company from its early startup stage through enterprise growth and corporate ownership transitions. Across roles as Senior DevOps Engineer, VP and Head of DevOps &amp; Infrastructure, and Chief Information Security Officer (CISO), I built the security program from scratch with zero production breaches, ran multiple successful SOC 2 Type II audits end to end, hardened production Azure enclaves to CIS benchmarks, implemented SAML 2.0 and OIDC SSO integrations, reduced monthly cloud spend by roughly 30%, and split monolithic Terraform into modular DAG-ordered stacks that cut deployment times by up to 40%.
+        </p>
+
+        <p>
+          Today I build open-source systems software, runtimes, and polyglot libraries under{' '}
+          <a
+            href="https://neotales.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-sm text-accent-purple underline decoration-border underline-offset-4 hover:decoration-current"
+          >neotales.dev</a>,{' '}
+          <a
+            href="https://vaeljs.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-sm text-accent-purple underline decoration-border underline-offset-4 hover:decoration-current"
+          >vaeljs.com</a>, and{' '}
           <a
             href="https://github.com/neotales"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-mono text-accent-purple underline decoration-x0-pink/40 underline-offset-4 hover:decoration-x0-orange"
-          >
-            github.com/neotales
-          </a>{' '}
-          (across Rust, .NET, TypeScript/JS, Go, and Odin) and keep practical field notes, reference
-          baselines, and short engineering dispatches here under{' '}
-          <strong class="font-semibold text-foreground">x0craft</strong> (<code class="rounded bg-secondary/80 px-1.5 py-0.5 font-mono text-sm text-foreground">{'\\x0'}</code> /{' '}
-          <code class="rounded bg-secondary/80 px-1.5 py-0.5 font-mono text-sm text-foreground">0x00</code> — Null Craft):
-          a nod to the null byte boundary and the habit of stripping systems down to clear, predictable fundamentals.
+            class="font-mono text-sm text-accent-purple underline decoration-border underline-offset-4 hover:decoration-current"
+          >github.com/neotales</a>{' '}
+          across Rust, TypeScript/JavaScript, C#/.NET, Go, and Odin. I publish field notes, reference baselines, and short technical dispatches here under <strong class="font-semibold text-foreground">x0craft</strong> (<code class="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-sm text-foreground">{'\\x0'}</code> / Null Craft), named for the null-byte boundary and a focus on clear, predictable fundamentals.
         </p>
 
-        <p class="rounded-xl border border-border bg-card/60 px-4 py-3 text-xs sm:text-sm leading-relaxed">
-          <strong class="font-semibold text-foreground">Note on anonymity:</strong> Personal names,
-          employer names, client identities, and locations are omitted across this site to respect
-          non-disclosure obligations while keeping architectural details and lessons accurate.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3 pt-2">
+        <div class="flex flex-wrap items-center gap-2.5 pt-2">
           <a
             href="/cv"
-            class="inline-flex items-center gap-2 rounded-xl bg-x0-gradient px-4 py-2 text-sm font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5"
+            class="inline-flex items-center gap-2 rounded-md bg-foreground px-4 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             View CV →
           </a>
           <a
             href="/projects"
-            class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-x0-purple/50 hover:bg-accent"
+            class="inline-flex items-center rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Open-Source Projects
+            Open-source projects
           </a>
           <a
             href="/blog"
-            class="inline-flex items-center gap-2 rounded-xl border border-border bg-card/60 px-4 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:border-x0-pink/50 hover:text-foreground"
+            class="inline-flex items-center rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Read the Blog
+            Read articles
+          </a>
+          <a
+            href="https://neotales.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center rounded-md border border-border bg-card px-3.5 py-2 font-mono text-xs font-medium text-foreground transition-colors hover:bg-secondary"
+          >
+            neotales.dev ↗
+          </a>
+          <a
+            href="https://vaeljs.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center rounded-md border border-border bg-card px-3.5 py-2 font-mono text-xs font-medium text-foreground transition-colors hover:bg-secondary"
+          >
+            vaeljs.com ↗
           </a>
         </div>
       </div>

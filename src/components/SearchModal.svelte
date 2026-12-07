@@ -386,13 +386,13 @@
   function typeBadgeClass(type: string): string {
     switch (type) {
       case 'blog':
-        return 'border-x0-purple/35 bg-x0-purple/15 text-accent-purple';
+        return 'border-border bg-secondary text-accent-purple';
       case 'docs':
-        return 'border-x0-pink/35 bg-x0-pink/15 text-accent-pink';
+        return 'border-border bg-secondary text-accent-pink';
       case 'status':
-        return 'border-x0-orange/35 bg-x0-orange/15 text-accent-orange';
+        return 'border-border bg-secondary text-accent-orange';
       case 'project':
-        return 'border-emerald-500/35 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        return 'border-border bg-secondary text-accent-emerald';
       default:
         return 'border-border bg-secondary text-secondary-foreground';
     }
@@ -423,7 +423,7 @@
     bind:this={triggerEl}
     type="button"
     onclick={openModal}
-    class="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-card/70 px-2.5 sm:px-3 text-sm text-muted-foreground transition-colors hover:border-x0-purple/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    class="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-card px-2.5 sm:px-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     aria-label="Search site (Ctrl+K or Cmd+K)"
   >
     <svg
@@ -448,7 +448,7 @@
 
   {#if isOpen}
     <div
-      class="fixed inset-0 z-50 flex items-start justify-center bg-black/65 px-4 pt-16 sm:pt-24 backdrop-blur-sm"
+      class="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-16 sm:pt-24"
       role="dialog"
       aria-modal="true"
       aria-label="Search x0craft"
@@ -463,7 +463,7 @@
 
       <div
         bind:this={modalDialogEl}
-        class="relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-x0-purple/20"
+        class="relative z-10 w-full max-w-2xl overflow-hidden rounded-md border border-border bg-card"
       >
         <!-- Search Input Bar -->
         <div class="flex items-center gap-3 border-b border-border px-4 py-3.5">
@@ -494,23 +494,23 @@
           <button
             type="button"
             onclick={() => closeModal(true)}
-            class="rounded-md border border-border bg-secondary px-2 py-0.5 font-mono text-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            class="rounded border border-border bg-secondary px-2 py-0.5 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             ESC
           </button>
         </div>
 
         <!-- Filter Tabs -->
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/35 px-4 py-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary px-4 py-2">
           <div class="flex flex-wrap items-center gap-1.5">
             {#each filterTabs as tab (tab.id)}
               <button
                 type="button"
                 onclick={() => (activeFilter = tab.id)}
-                class={`rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                class={`rounded px-2.5 py-0.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   activeFilter === tab.id
-                    ? 'bg-x0-gradient text-white shadow-sm'
-                    : 'bg-secondary text-muted-foreground hover:text-foreground'
+                    ? 'bg-foreground text-background'
+                    : 'border border-border bg-card text-muted-foreground hover:text-foreground'
                 }`}
               >
                 {tab.label}
@@ -539,16 +539,16 @@
                   <a
                     href={result.url}
                     onclick={() => closeModal(false)}
-                    class={`block min-w-0 overflow-hidden rounded-xl px-3.5 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    class={`block min-w-0 overflow-hidden rounded-md border px-3.5 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       selectedIndex === idx
-                        ? 'bg-x0-purple/15 ring-1 ring-x0-purple/40'
-                        : 'hover:bg-secondary/70'
+                        ? 'border-border bg-secondary'
+                        : 'border-transparent hover:bg-secondary'
                     }`}
                   >
                     <div class="flex min-w-0 items-center justify-between gap-2">
                       <div class="flex items-center gap-2 min-w-0">
                         <span
-                          class={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${typeBadgeClass(result.type)}`}
+                          class={`inline-flex shrink-0 items-center rounded border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${typeBadgeClass(result.type)}`}
                         >
                           {result.type}
                         </span>
@@ -557,13 +557,13 @@
                         </span>
                       </div>
                       {#if result.pubDate}
-                        <span class="shrink-0 font-mono text-[11px] text-muted-foreground">
+                        <span class="shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums">
                           {result.pubDate}
                         </span>
                       {/if}
                     </div>
                     {#if result.excerpt}
-                      <p class="mt-1 line-clamp-2 break-words text-xs text-muted-foreground [&_mark]:rounded [&_mark]:bg-x0-pink/25 [&_mark]:px-0.5 [&_mark]:text-foreground">
+                      <p class="mt-1 line-clamp-2 break-words text-xs text-muted-foreground [&_mark]:rounded [&_mark]:bg-primary/20 [&_mark]:px-0.5 [&_mark]:text-foreground">
                         {#if result.source === 'pagefind'}
                           {@html result.excerpt}
                         {:else}
@@ -579,7 +579,7 @@
         </div>
 
         <!-- Footer -->
-        <div class="flex items-center justify-between border-t border-border bg-secondary/30 px-4 py-2 text-[11px] text-muted-foreground">
+        <div class="flex items-center justify-between border-t border-border bg-secondary px-4 py-2 text-[11px] text-muted-foreground">
           <div class="flex items-center gap-3 font-mono">
             <span>↑↓ navigate</span>
             <span>↵ open</span>
@@ -589,7 +589,7 @@
             onclick={() => closeModal(false)}
             class="font-medium text-accent-purple hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
           >
-            Full Search Page →
+            Full search page →
           </a>
         </div>
       </div>
@@ -598,7 +598,7 @@
 {:else}
   <!-- Embedded Search Mode -->
   <div class="space-y-4">
-    <div class="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-sm focus-within:border-x0-purple/60 focus-within:ring-2 focus-within:ring-x0-purple/20">
+    <div class="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3 focus-within:border-primary focus-within:ring-2 focus-within:ring-ring/25">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
@@ -622,7 +622,7 @@
         class="w-full bg-transparent text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
         autocomplete="off"
       />
-      <span class="hidden sm:inline-flex shrink-0 rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+      <span class="hidden sm:inline-flex shrink-0 rounded border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
         {engineMode === 'pagefind' ? 'Pagefind' : 'Instant Index'}
       </span>
     </div>
@@ -632,10 +632,10 @@
         <button
           type="button"
           onclick={() => (activeFilter = tab.id)}
-          class={`rounded-full px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+          class={`rounded px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
             activeFilter === tab.id
-              ? 'bg-x0-gradient text-white shadow-sm'
-              : 'border border-border bg-card text-muted-foreground hover:text-foreground'
+              ? 'bg-foreground text-background'
+              : 'border border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground'
           }`}
         >
           {tab.label}
@@ -644,24 +644,24 @@
     </div>
 
     {#if loading}
-      <div class="rounded-xl border border-border bg-card p-8 text-center text-sm text-muted-foreground">
+      <div class="rounded-md border border-border bg-card p-8 text-center text-sm text-muted-foreground">
         Searching...
       </div>
     {:else if displayedResults.length === 0}
-      <div class="rounded-xl border border-border bg-card p-8 text-center text-sm text-muted-foreground">
+      <div class="rounded-md border border-border bg-card p-8 text-center text-sm text-muted-foreground">
         No matching entries found{query.trim() ? ` for "${query}"` : ''}.
       </div>
     {:else}
-      <div class="grid grid-cols-1 gap-3">
+      <div class="divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
         {#each displayedResults as result (result.id + result.url)}
           <a
             href={result.url}
-            class="group block min-w-0 overflow-hidden rounded-xl border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-x0-purple/50 hover:shadow-md hover:shadow-x0-purple/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            class="group block min-w-0 overflow-hidden p-4 transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <span
-                  class={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${typeBadgeClass(result.type)}`}
+                  class={`inline-flex shrink-0 items-center rounded border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${typeBadgeClass(result.type)}`}
                 >
                   {result.type}
                 </span>
@@ -670,11 +670,11 @@
                 </h2>
               </div>
               {#if result.pubDate}
-                <span class="shrink-0 font-mono text-xs text-muted-foreground">{result.pubDate}</span>
+                <span class="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">{result.pubDate}</span>
               {/if}
             </div>
             {#if result.excerpt}
-              <p class="mt-2 text-sm text-muted-foreground line-clamp-2 break-words [&_mark]:rounded [&_mark]:bg-x0-pink/25 [&_mark]:px-0.5 [&_mark]:text-foreground">
+              <p class="mt-2 text-sm text-muted-foreground line-clamp-2 break-words [&_mark]:rounded [&_mark]:bg-primary/20 [&_mark]:px-0.5 [&_mark]:text-foreground">
                 {#if result.source === 'pagefind'}
                   {@html result.excerpt}
                 {:else}
@@ -685,7 +685,7 @@
             {#if result.tags.length > 0}
               <div class="mt-3 flex flex-wrap gap-1.5">
                 {#each result.tags.slice(0, 5) as tag (tag)}
-                  <span class="rounded-md bg-secondary px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+                  <span class="rounded border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
                     #{tag}
                   </span>
                 {/each}

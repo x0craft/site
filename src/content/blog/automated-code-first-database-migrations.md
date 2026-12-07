@@ -8,9 +8,9 @@ featured: false
 referencedDocs: ["ai-agent-repo-standard"]
 ---
 
-Earlier in my career working on an institutional portfolio management platform—and later migrating legacy desktop/Access workflows into cloud-native SaaS—I learned one universal truth about database changes: **if schema evolution depends on a developer remembering to run a SQL script in the right order on Friday evening, production will eventually drift.**
+Earlier in my career working on an institutional portfolio management platform (and later migrating legacy desktop/Access workflows into cloud-native SaaS), I learned one universal truth about database changes: **if schema evolution depends on a developer remembering to run a SQL script in the right order on Friday evening, production will eventually drift.**
 
-When fragile ORM-generated change scripts (`LLBLGen` visual designers or hand-edited `.sql` patches) collided across parallel feature branches, deployments became stressful bottlenecks.
+When fragile ORM-generated change scripts (visual ORM designers or hand-edited `.sql` patches) collided across parallel feature branches, deployments became stressful bottlenecks.
 
 ## What Was Wrong with Designer-Generated Schema Scripts
 
@@ -50,10 +50,10 @@ public sealed class AddPortfolioLiquidityIndex : Migration
 
 ### Why Raw-SQL Fallback Matters
 
-Fluent DSLs cover 90% of table, column, and index changes cleanly. For the remaining 10%—partitioned views, temporal tables, complex data backfills, or `ONLINE = ON` index rebuilds—forcing everything through an abstraction creates worse bugs than plain SQL. Providing an explicit `Execute.Sql(...)` escape hatch inside the exact same transactional migration ledger gave engineers full SQL Server power without sacrificing version tracking.
+Fluent DSLs cover 90% of table, column, and index changes cleanly. For the remaining 10% (partitioned views, temporal tables, complex data backfills, or `ONLINE = ON` index rebuilds), forcing everything through an abstraction creates worse bugs than plain SQL. Providing an explicit `Execute.Sql(...)` escape hatch inside the exact same transactional migration ledger gave engineers full SQL Server power without sacrificing version tracking.
 
 ## CI/CD Integration and Drift Prevention
 
 1. **Idempotent Schema Ledger (`__SchemaMigrations`)**: Every applied migration records its timestamp ID, SHA-256 checksum, and execution duration.
 2. **Pull Request Dry-Run**: Every PR spins up an ephemeral SQL container, runs all migrations from scratch (`0 -> HEAD`), and runs `Down()` on the newly added migrations to verify reversibility.
-3. **Zero-Touch Production Deploys**: Migrations execute automatically as an immutable pre-deploy job in CI/CD before rolling out new application containers—turning what used to be a manual weekend maintenance window into routine Tuesday morning releases.
+3. **Zero-Touch Production Deploys**: Migrations execute automatically as an immutable pre-deploy job in CI/CD before rolling out new application containers, turning what used to be a manual weekend maintenance window into routine Tuesday morning releases.

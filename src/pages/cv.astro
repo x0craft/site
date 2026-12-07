@@ -4,10 +4,10 @@ import AnimeAvatar from '@components/brand/AnimeAvatar.astro';
 import { cvData, type ExperienceEntry } from '@data/cv';
 
 const domainFilters = [
-  { id: 'all', label: 'All Domains' },
+  { id: 'all', label: 'All domains' },
   { id: 'security', label: 'Security & CISO' },
   { id: 'cloud', label: 'Cloud & DevOps' },
-  { id: 'software', label: 'Software & Performance' },
+  { id: 'software', label: 'Software & performance' },
 ] as const;
 
 function classifySubsection(heading: string): 'security' | 'cloud' | 'software' {
@@ -40,9 +40,9 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
   if (
     text.includes('ciso') ||
     text.includes('security') ||
-    text.includes('defense') ||
-    text.includes('clearance') ||
-    text.includes('intelligence')
+    text.includes('audit') ||
+    text.includes('soc 2') ||
+    text.includes('clearance')
   ) {
     domains.push('security');
   }
@@ -63,28 +63,28 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
 
 <BaseLayout
   title="CV"
-  description={`${cvData.handle} (${cvData.handleSub}) — ${cvData.title}. Career record covering 20+ years across cloud infrastructure, DevOps, security leadership, and software engineering.`}
+  description={`${cvData.handle} (${cvData.handleSub}): ${cvData.title}. Career record covering 20+ years across cloud infrastructure, DevOps, security leadership, and software engineering.`}
 >
-  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 print:py-4 print:px-0">
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 print:py-2 print:px-3">
     <!-- Header Profile -->
-    <header class="mb-10 flex flex-col gap-6 border-b border-border pb-8 sm:flex-row sm:items-start sm:justify-between">
+    <header class="mb-10 flex flex-col gap-6 border-b border-border pb-8 sm:flex-row sm:items-start sm:justify-between print:mb-4 print:pb-4">
       <div class="flex items-start gap-5">
         <div class="print:hidden">
           <AnimeAvatar size="lg" />
         </div>
         <div class="space-y-1.5">
           <div class="flex flex-wrap items-center gap-2.5">
-            <h1 class="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-              <span class="text-x0-gradient">{cvData.handle}</span>
+            <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              {cvData.handle}
             </h1>
-            <span class="rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
+            <span class="rounded border border-border bg-secondary px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
               {cvData.handleSub}
             </span>
           </div>
           <p class="text-base sm:text-lg font-semibold text-foreground">
             {cvData.title}
           </p>
-          <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground pt-1">
+          <p class="max-w-[68ch] text-sm leading-relaxed text-muted-foreground pt-1">
             {cvData.summary}
           </p>
         </div>
@@ -93,21 +93,21 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
       <button
         type="button"
         id="cv-print-btn"
-        class="print:hidden self-start shrink-0 rounded-lg border border-border bg-card px-3.5 py-2 font-mono text-xs font-semibold text-foreground transition-colors hover:border-x0-purple/50 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        class="print:hidden self-start shrink-0 rounded-md border border-border bg-card px-3.5 py-2 font-mono text-xs font-semibold text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         Print / Save PDF
       </button>
     </header>
 
     <!-- Impact Highlights -->
-    <section aria-label="Key impact metrics" class="mb-10">
-      <h2 class="mb-4 font-mono text-xs font-bold uppercase tracking-widest text-accent-pink">
-        Verified Impact Metrics
+    <section aria-label="Key impact metrics" class="mb-10 print:mb-4">
+      <h2 class="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground print:mb-2 print:break-after-avoid">
+        Verified impact metrics
       </h2>
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 print:grid-cols-4 print:gap-2.5">
         {cvData.highlights.map((stat) => (
-          <div class="rounded-xl border border-border bg-card/85 p-4 print:break-inside-avoid">
-            <p class="font-mono text-2xl font-extrabold text-x0-gradient">
+          <div class="rounded-md border border-border bg-card p-4 print:p-2.5 print:break-inside-avoid">
+            <p class="font-mono text-2xl font-bold text-foreground tabular-nums print:text-xl">
               {stat.value}
             </p>
             <p class="mt-1 text-xs text-muted-foreground leading-snug">
@@ -119,20 +119,20 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
     </section>
 
     <!-- Core Skills Matrix -->
-    <section aria-label="Core skills matrix" class="mb-12">
-      <h2 class="mb-4 font-mono text-xs font-bold uppercase tracking-widest text-accent-purple">
-        Core Skills Matrix
+    <section aria-label="Core skills matrix" class="mb-12 print:mb-4">
+      <h2 class="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground print:mb-2 print:break-after-avoid">
+        Core skills matrix
       </h2>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-2.5">
         {cvData.skills.map((group) => (
-          <div class="rounded-xl border border-border bg-card/75 p-4 print:break-inside-avoid">
-            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-foreground">
+          <div class="rounded-md border border-border bg-card p-4 print:p-2.5 print:break-inside-avoid">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
               {group.category}
             </h3>
-            <ul class="mt-2.5 space-y-1.5 text-xs text-muted-foreground">
+            <ul class="mt-2.5 space-y-1.5 text-xs text-muted-foreground print:mt-1.5 print:space-y-1">
               {group.items.map((item) => (
                 <li class="flex items-start gap-2">
-                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-x0-purple dark:bg-x0-lavender"></span>
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full text-accent-purple bg-current"></span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -143,10 +143,10 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
     </section>
 
     <!-- Experience Timeline + Interactive Domain Filter -->
-    <section aria-label="Experience timeline" class="mb-12">
-      <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-accent-orange">
-          Experience Timeline
+    <section aria-label="Experience timeline" class="mb-12 print:mb-4">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-4 print:mb-2.5 print:break-after-avoid">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground print:break-after-avoid">
+          Experience timeline
         </h2>
 
         <div class="flex flex-wrap items-center gap-1.5 print:hidden" role="group" aria-label="Filter experience by domain">
@@ -155,10 +155,10 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
               type="button"
               data-cv-domain={filter.id}
               aria-pressed={idx === 0 ? 'true' : 'false'}
-              class={`cv-domain-btn rounded-full px-3 py-1 font-mono text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              class={`cv-domain-btn rounded px-3 py-1 font-mono text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 idx === 0
-                  ? 'bg-x0-gradient text-white shadow-sm'
-                  : 'border border-border bg-card text-muted-foreground hover:border-x0-purple/50 hover:text-foreground'
+                  ? 'bg-foreground text-background'
+                  : 'border border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground'
               }`}
             >
               {filter.label}
@@ -167,68 +167,71 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
         </div>
       </div>
 
-      <div class="space-y-6 border-l-2 border-border pl-5 sm:pl-7">
+      <div class="space-y-6 border-l border-border pl-5 sm:pl-7 print:ml-2 print:space-y-3">
         {cvData.experience.map((entry) => {
           const entryDomains = classifyRoleDomain(entry);
+          const hasSubsections = Boolean(entry.subsections && entry.subsections.length > 0);
           return (
             <article
               data-cv-entry-domains={entryDomains}
-              class="cv-entry relative rounded-2xl border border-border bg-card/85 p-6 print:break-inside-avoid"
+              class={`cv-entry relative rounded-md border border-border bg-card p-6 print:p-3 ${hasSubsections ? '' : 'print:break-inside-avoid'}`}
             >
               <!-- Timeline dot -->
               <span
-                class="absolute -left-[1.72rem] sm:-left-[2.22rem] top-7 h-3.5 w-3.5 rounded-full border-2 border-background bg-x0-gradient"
+                class="absolute -left-[1.7rem] sm:-left-[2.2rem] top-7 print:top-4 h-3 w-3 rounded-full border-2 border-background bg-foreground"
                 aria-hidden="true"
               ></span>
 
-              <div class="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <h3 class="text-lg sm:text-xl font-bold text-foreground">
-                    {entry.organization}
-                  </h3>
-                  <p class="mt-0.5 text-xs sm:text-sm text-muted-foreground">
-                    {entry.context}
-                  </p>
-                </div>
-                <span class="shrink-0 rounded-full border border-border bg-secondary/70 px-3 py-1 font-mono text-xs font-semibold text-foreground">
-                  {entry.period}
-                </span>
-              </div>
-
-              <!-- Roles -->
-              <div class="mt-3 flex flex-wrap gap-2">
-                {entry.roles.map((role) => (
-                  <span class="rounded-lg border border-x0-purple/35 bg-x0-purple/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-accent-purple">
-                    {role}
+              <div class="print:break-inside-avoid print:break-after-avoid">
+                <div class="flex flex-wrap sm:flex-nowrap items-start justify-between gap-2">
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-lg sm:text-xl font-bold text-foreground print:text-base">
+                      {entry.organization}
+                    </h3>
+                    <p class="mt-0.5 text-xs sm:text-sm text-muted-foreground">
+                      {entry.context}
+                    </p>
+                  </div>
+                  <span class="shrink-0 rounded border border-border bg-secondary px-2.5 py-1 font-mono text-xs font-semibold text-foreground tabular-nums">
+                    {entry.period}
                   </span>
-                ))}
-              </div>
+                </div>
 
-              <!-- Highlights -->
-              {entry.highlights && entry.highlights.length > 0 && (
-                <div class="mt-3 flex flex-wrap gap-1.5">
-                  {entry.highlights.map((hl) => (
-                    <span class="rounded-md bg-secondary/80 px-2 py-0.5 font-mono text-[11px] font-medium text-accent-orange">
-                      {hl}
+                <!-- Roles -->
+                <div class="mt-3 flex flex-wrap gap-1.5 print:mt-2">
+                  {entry.roles.map((role) => (
+                    <span class="rounded border border-border bg-secondary px-2.5 py-0.5 font-mono text-xs font-medium text-foreground">
+                      {role}
                     </span>
                   ))}
                 </div>
-              )}
+
+                <!-- Highlights -->
+                {entry.highlights && entry.highlights.length > 0 && (
+                  <div class="mt-2.5 flex flex-wrap gap-1.5 print:mt-1.5">
+                    {entry.highlights.map((hl) => (
+                      <span class="rounded border border-border bg-background px-2 py-0.5 font-mono text-[11px] font-medium text-accent-purple">
+                        {hl}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
 
               <!-- Subsections (e.g., Security, Cloud, Software) -->
               {entry.subsections && entry.subsections.length > 0 && (
-                <div class="mt-5 space-y-5">
+                <div class="mt-5 space-y-5 print:mt-2.5 print:space-y-2.5">
                   {entry.subsections.map((sub) => {
                     const domain = classifySubsection(sub.heading);
                     return (
-                      <div data-cv-subsection-domain={domain} class="cv-subsection space-y-2">
-                        <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-accent-pink">
+                      <div data-cv-subsection-domain={domain} class="cv-subsection space-y-2 print:space-y-1 print:break-inside-avoid">
+                        <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-pink">
                           {sub.heading}
                         </h4>
-                        <ul class="space-y-1.5 text-sm leading-relaxed text-muted-foreground">
+                        <ul class="max-w-[68ch] space-y-1.5 text-sm leading-relaxed text-muted-foreground print:space-y-1 print:text-xs print:leading-snug">
                           {sub.bullets.map((bullet) => (
                             <li class="flex items-start gap-2.5">
-                              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-x0-purple dark:bg-x0-lavender"></span>
+                              <span class="mt-2 print:mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground"></span>
                               <span>{bullet}</span>
                             </li>
                           ))}
@@ -241,10 +244,10 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
 
               <!-- Flat Bullets -->
               {entry.bullets && entry.bullets.length > 0 && (
-                <ul class="mt-4 space-y-1.5 text-sm leading-relaxed text-muted-foreground">
+                <ul class="mt-4 max-w-[68ch] space-y-1.5 text-sm leading-relaxed text-muted-foreground print:mt-2 print:space-y-1 print:text-xs print:leading-snug">
                   {entry.bullets.map((bullet) => (
                     <li class="flex items-start gap-2.5">
-                      <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-x0-purple dark:bg-x0-lavender"></span>
+                      <span class="mt-2 print:mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground"></span>
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -257,13 +260,13 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
     </section>
 
     <!-- Education & Clearance -->
-    <section aria-label="Education and credentials" class="rounded-2xl border border-border bg-card/75 p-6 print:break-inside-avoid">
-      <h2 class="mb-4 font-mono text-xs font-bold uppercase tracking-widest text-foreground">
-        Education &amp; Clearance
+    <section aria-label="Education and credentials" class="rounded-md border border-border bg-card p-6 print:p-3 print:break-inside-avoid">
+      <h2 class="mb-4 font-mono text-xs font-semibold uppercase tracking-wider text-foreground print:mb-2 print:break-after-avoid">
+        Education &amp; clearance
       </h2>
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid gap-4 sm:grid-cols-2 print:grid-cols-2 print:gap-2.5">
         {cvData.educationAndClearance.map((cred) => (
-          <div class="rounded-xl border border-border/80 bg-background/60 p-4">
+          <div class="rounded-md border border-border bg-background p-4 print:p-2.5">
             <p class="font-semibold text-sm text-foreground">{cred.label}</p>
             <p class="mt-1 font-mono text-xs text-muted-foreground">{cred.detail}</p>
           </div>
@@ -282,18 +285,21 @@ function classifyRoleDomain(entry: ExperienceEntry): string {
       const buttons = document.querySelectorAll('.cv-domain-btn');
       const entries = document.querySelectorAll('.cv-entry');
 
+      const activeBtnClass =
+        'cv-domain-btn rounded px-3 py-1 font-mono text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring bg-foreground text-background';
+      const inactiveBtnClass =
+        'cv-domain-btn rounded px-3 py-1 font-mono text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring border border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground';
+
       buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
           const selected = btn.getAttribute('data-cv-domain') || 'all';
 
           buttons.forEach((b) => {
             b.setAttribute('aria-pressed', 'false');
-            b.className =
-              'cv-domain-btn rounded-full px-3 py-1 font-mono text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring border border-border bg-card text-muted-foreground hover:border-x0-purple/50 hover:text-foreground';
+            b.className = inactiveBtnClass;
           });
           btn.setAttribute('aria-pressed', 'true');
-          btn.className =
-            'cv-domain-btn rounded-full px-3 py-1 font-mono text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring bg-x0-gradient text-white shadow-sm';
+          btn.className = activeBtnClass;
 
           entries.forEach((entry) => {
             const subsections = entry.querySelectorAll('.cv-subsection');

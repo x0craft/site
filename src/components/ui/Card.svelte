@@ -19,9 +19,8 @@
 
 <div
   class={cn(
-    'rounded-xl border border-border bg-card text-card-foreground shadow-sm',
-    hover &&
-      'transition-all duration-200 hover:-translate-y-0.5 hover:border-x0-purple/50 hover:shadow-md hover:shadow-x0-purple/10',
+    'rounded-md border border-border bg-card text-card-foreground',
+    hover && 'transition-colors hover:bg-secondary',
     className
   )}
   {...rest}

@@ -6,7 +6,7 @@ pinned: false
 image: "/assets/statuses/nv-uri-broker.svg"
 imageAlt: "rs-vaults nv:// URI broker routing across local age/KDBX, OpenBao, and cloud secret managers"
 linkUrl: "https://github.com/neotales/rs-vaults"
-linkTitle: "neotales/rs-vaults — Unified Rust secrets, keys & X.509 broker across 15 crates"
+linkTitle: "neotales/rs-vaults: Unified Rust secrets, keys & X.509 broker across 15 crates"
 linkDomain: "github.com"
 ---
 

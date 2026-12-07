@@ -1,6 +1,6 @@
 ---
-title: "Cutting Azure Spend by 30%: From $100K+/mo to ~$70K/mo Without Hurting Reliability"
-description: "How systematic resource attribution, SQL/compute right-sizing, and a 40+ TB Go storage purge CLI cut monthly Azure spend by ~30% in a multi-tenant fintech SaaS platform."
+title: "Cutting Azure Spend by ~30% Without Hurting Reliability"
+description: "How systematic resource attribution, SQL and compute right-sizing, and a multi-terabyte Go storage purge CLI cut monthly Azure spend by ~30% in a multi-tenant SaaS platform."
 pubDate: 2026-10-18
 updatedDate: 2026-10-25
 heroImage: "/assets/heroes/finops-grid.svg"
@@ -12,9 +12,9 @@ referencedDocs: ["azure-finops-playbook", "cloud-dr-backup-verification", "cis-h
 referencedStatuses: ["x9k2m7a"]
 ---
 
-When an early-stage SaaS platform grows from five engineers to over a hundred staff serving 150+ institutional clients, cloud spend rarely grows linearly. It compounds through forgotten proof-of-concept clusters, oversized database SKUs provisioned during firefights, and append-only blob containers that nobody dares clean up.
+When a SaaS platform scales from an early-stage team to enterprise production, cloud spend rarely grows linearly. It compounds through forgotten proof-of-concept clusters, oversized database SKUs provisioned during firefights, and append-only blob containers that nobody dares clean up.
 
-At peak run-rate, our Azure bill crossed **$100,000/month**. Over two focused quarters—without degrading P99 latency, shrinking disaster recovery coverage, or pausing product delivery—we brought recurring spend down to **~$70,000/month**, a sustained **~30% reduction**.
+At peak run-rate, recurring Azure spend had drifted well above baseline. Over two focused quarters, without degrading P99 latency, shrinking disaster recovery coverage, or pausing product delivery, we brought recurring monthly spend down by a sustained **~30% reduction**.
 
 ## Why Cloud Bills Drift Upward in High-Growth SaaS
 
@@ -37,9 +37,9 @@ Before touching a single SKU, we enforced resource-level ownership tags (`env`, 
 > [!NOTE]
 > Buying Reservations on top of over-provisioned VMs or SQL databases locks in waste for 1–3 years. Pull 90-day P95 CPU, memory, and IOPS metrics first, downsize SKUs to target 55–65% peak headroom, and only *then* apply 1-year and 3-year Reserved Instances to the steady-state baseline.
 
-## Phase 2: Purging 40+ TB of Stale Storage Safely
+## Phase 2: Purging Multi-Terabyte Stale Storage Safely
 
-The single scariest line item was multi-terabyte storage bloat. Across legacy calculation and export containers, over **40 TB** of expired intermediate artifacts sat untouched—costing roughly **$3,000–$5,000/month** in hot-tier storage and geo-redundant replication alone.
+The largest unnecessary cost center was multi-terabyte storage bloat. Across legacy calculation and export containers, expired intermediate artifacts sat untouched in hot-tier storage with geo-redundant replication.
 
 Portal-based deletion choked on millions of blobs, and naive shell loops risked hitting rate limits or deleting active client data.
 
@@ -78,7 +78,7 @@ Every purge ran through three non-negotiable safety gates:
 
 ### Elastic Pools and Serverless SQL
 
-Single-tenant client analytics workloads are bursty by nature—heavy during portfolio close windows, quiet otherwise. Consolidating isolated databases into Elastic Pools and moving QA/staging databases to Serverless tiers with automatic pause eliminated roughly 45% of non-prod database spend.
+Single-tenant client analytics workloads are bursty by nature: heavy during portfolio close windows, quiet otherwise. Consolidating isolated databases into Elastic Pools and moving QA/staging databases to Serverless tiers with automatic pause eliminated roughly 45% of non-prod database spend.
 
 ### Automated Off-Hours Shutdown
 

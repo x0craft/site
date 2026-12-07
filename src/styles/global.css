@@ -1,82 +1,91 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+@import '@fontsource/jetbrains-mono/700.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 264 33% 98%;
-    --foreground: 263 45% 11%;
+    color-scheme: light;
+
+    --background: 0 0% 98%;
+    --foreground: 240 8% 7%;
 
     --card: 0 0% 100%;
-    --card-foreground: 263 45% 11%;
+    --card-foreground: 240 8% 7%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 263 45% 11%;
+    --popover-foreground: 240 8% 7%;
 
-    --primary: 262 83% 58%;
+    --primary: 263 70% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 264 25% 93%;
-    --secondary-foreground: 263 45% 15%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 8% 7%;
 
-    --muted: 264 22% 93%;
-    --muted-foreground: 263 16% 42%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 5% 34%;
 
-    --accent: 330 81% 95%;
-    --accent-foreground: 263 45% 15%;
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 8% 7%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 74% 42%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 264 20% 87%;
-    --input: 264 20% 87%;
-    --ring: 262 83% 58%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 263 70% 50%;
 
-    --radius: 0.65rem;
+    /* Base radius 8px: rounded-md resolves to 6px, rounded resolves to 4px */
+    --radius: 0.5rem;
 
-    --x0-purple: #8b5cf6;
-    --x0-violet: #a855f7;
-    --x0-pink: #ec4899;
-    --x0-orange: #f97316;
-
-    /* WCAG AA semantic accent colors for light mode */
-    --accent-purple: #6d28d9;
-    --accent-pink: #be185d;
+    /* WCAG AA+ semantic accent tokens for light mode */
+    --accent-purple: #5b21b6;
+    --accent-pink: #9d174d;
     --accent-orange: #9a3412;
     --accent-emerald: #047857;
   }
 
   .dark {
-    --background: 263 52% 6%;
-    --foreground: 264 30% 95%;
+    color-scheme: dark;
 
-    --card: 263 48% 9%;
-    --card-foreground: 264 30% 95%;
+    --background: 240 10% 4%;
+    --foreground: 240 5% 96%;
 
-    --popover: 263 48% 9%;
-    --popover-foreground: 264 30% 95%;
+    --card: 240 8% 7%;
+    --card-foreground: 240 5% 96%;
 
-    --primary: 263 86% 68%;
-    --primary-foreground: 263 52% 8%;
+    --popover: 240 8% 7%;
+    --popover-foreground: 240 5% 96%;
 
-    --secondary: 263 38% 15%;
-    --secondary-foreground: 264 30% 95%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
 
-    --muted: 263 35% 14%;
-    --muted-foreground: 264 18% 68%;
+    --secondary: 240 7% 10%;
+    --secondary-foreground: 240 5% 96%;
 
-    --accent: 263 40% 17%;
-    --accent-foreground: 264 30% 95%;
+    --muted: 240 7% 10%;
+    --muted-foreground: 240 5% 65%;
 
-    --destructive: 0 68% 48%;
-    --destructive-foreground: 0 0% 98%;
+    --accent: 240 7% 10%;
+    --accent-foreground: 240 5% 96%;
 
-    --border: 263 32% 18%;
-    --input: 263 32% 18%;
-    --ring: 263 86% 68%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
 
-    /* Vibrant accessible accent colors for dark mode */
-    --accent-purple: #c084fc;
+    --border: 240 8% 16%;
+    --input: 240 8% 16%;
+    --ring: 255 92% 76%;
+
+    /* WCAG AA+ semantic accent tokens for dark mode */
+    --accent-purple: #c4b5fd;
     --accent-pink: #f472b6;
     --accent-orange: #fb923c;
     --accent-emerald: #34d399;
@@ -87,13 +96,17 @@
   }
 
   html {
-    scroll-behavior: smooth;
     @apply antialiased;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
-    @apply bg-background text-foreground font-sans selection:bg-x0-purple/30 selection:text-foreground;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply bg-background text-foreground font-sans selection:bg-primary/25 selection:text-foreground;
   }
 
   code,
@@ -101,6 +114,11 @@
   kbd,
   samp {
     @apply font-mono;
+  }
+
+  time,
+  table {
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -116,14 +134,14 @@
 
 ::-webkit-scrollbar-thumb {
   background: hsl(var(--border));
-  border-radius: 9999px;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--primary) / 0.65);
+  background: hsl(var(--muted-foreground) / 0.6);
 }
 
-/* Brand Gradient & Accessible Accent Utilities */
+/* Accessible Semantic Accent & Tabular Numerals Utilities */
 @layer utilities {
   .text-accent-purple {
     color: var(--accent-purple);
@@ -141,25 +159,9 @@
     color: var(--accent-emerald);
   }
 
-  .border-x0-gradient {
-    position: relative;
-    background-clip: padding-box;
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
-}
-
-.bg-x0-gradient {
-  background-image: linear-gradient(135deg, #6d28d9 0%, #be185d 52%, #c2410c 100%);
-}
-
-.text-x0-gradient {
-  background-image: linear-gradient(135deg, #6d28d9 0%, #be185d 52%, #c2410c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.dark .text-x0-gradient {
-  background-image: linear-gradient(135deg, #a855f7 0%, #ec4899 52%, #f97316 100%);
 }
 
 /* Dual-theme Shiki code blocks */
@@ -181,11 +183,11 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
 }
 
 .prose pre {
-  @apply rounded-xl border border-border px-4 py-3.5 text-[0.86rem] leading-relaxed shadow-sm overflow-x-auto;
+  @apply rounded-md border border-border px-4 py-3.5 text-[0.86rem] leading-relaxed overflow-x-auto;
 }
 
 .prose :not(pre) > code {
-  @apply rounded-md bg-secondary/80 px-1.5 py-0.5 text-[0.86em] text-foreground border border-border/60;
+  @apply rounded bg-secondary px-1.5 py-0.5 text-[0.86em] text-foreground border border-border;
 }
 
 .prose h2,
@@ -196,28 +198,28 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
 
 .prose a {
   color: var(--accent-purple);
-  @apply underline decoration-x0-pink/40 underline-offset-4 hover:decoration-x0-orange transition-colors;
+  @apply underline decoration-border underline-offset-4 hover:decoration-current transition-colors;
 }
 
 .prose blockquote {
-  @apply border-l-4 border-x0-purple bg-secondary/40 rounded-r-lg py-1.5 px-4 not-italic text-muted-foreground;
+  @apply border-l-4 border-primary bg-secondary py-1.5 px-4 rounded-r-md not-italic text-muted-foreground;
 }
 
 /* GitHub-Style Alerts / Admonitions */
 .gh-alert {
-  @apply my-6 rounded-r-xl rounded-l-sm border border-border border-l-4 px-4 py-3.5 shadow-sm;
+  @apply my-6 rounded-r-md rounded-l-sm border border-border border-l-4 px-4 py-3.5;
   --gh-alert-accent: #0550ae;
-  --gh-alert-bg: rgba(9, 105, 218, 0.06);
-  --gh-alert-border: rgba(9, 105, 218, 0.28);
+  --gh-alert-bg: #f3f7fd;
+  --gh-alert-border: #bfd6f6;
   border-color: var(--gh-alert-border);
   border-left-color: var(--gh-alert-accent);
   background-color: var(--gh-alert-bg);
 }
 
 .dark .gh-alert {
-  --gh-alert-accent: #58a6ff;
-  --gh-alert-bg: rgba(56, 139, 253, 0.1);
-  --gh-alert-border: rgba(88, 166, 255, 0.25);
+  --gh-alert-accent: #79c0ff;
+  --gh-alert-bg: #101726;
+  --gh-alert-border: #253b5e;
 }
 
 .gh-alert-title {
@@ -230,7 +232,7 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
 }
 
 .gh-alert-body {
-  @apply text-[0.94rem] leading-relaxed text-foreground/95;
+  @apply text-[0.94rem] leading-relaxed text-foreground;
 }
 
 .gh-alert-body > :first-child {
@@ -244,67 +246,67 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
 .gh-alert-note,
 .gh-alert-info {
   --gh-alert-accent: #0550ae;
-  --gh-alert-bg: rgba(9, 105, 218, 0.06);
-  --gh-alert-border: rgba(9, 105, 218, 0.28);
+  --gh-alert-bg: #f3f7fd;
+  --gh-alert-border: #bfd6f6;
 }
 
 .dark .gh-alert-note,
 .dark .gh-alert-info {
-  --gh-alert-accent: #58a6ff;
-  --gh-alert-bg: rgba(56, 139, 253, 0.1);
-  --gh-alert-border: rgba(88, 166, 255, 0.26);
+  --gh-alert-accent: #79c0ff;
+  --gh-alert-bg: #101726;
+  --gh-alert-border: #253b5e;
 }
 
 .gh-alert-tip {
   --gh-alert-accent: #116329;
-  --gh-alert-bg: rgba(26, 127, 55, 0.06);
-  --gh-alert-border: rgba(26, 127, 55, 0.28);
+  --gh-alert-bg: #f1f8f3;
+  --gh-alert-border: #b6dfc0;
 }
 
 .dark .gh-alert-tip {
   --gh-alert-accent: #3fb950;
-  --gh-alert-bg: rgba(63, 185, 80, 0.1);
-  --gh-alert-border: rgba(63, 185, 80, 0.26);
+  --gh-alert-bg: #0f1b14;
+  --gh-alert-border: #21492e;
 }
 
 .gh-alert-important {
-  --gh-alert-accent: #6d28d9;
-  --gh-alert-bg: rgba(139, 92, 246, 0.08);
-  --gh-alert-border: rgba(139, 92, 246, 0.3);
+  --gh-alert-accent: #5b21b6;
+  --gh-alert-bg: #f6f3fd;
+  --gh-alert-border: #d8cbf8;
 }
 
 .dark .gh-alert-important {
-  --gh-alert-accent: #c084fc;
-  --gh-alert-bg: rgba(168, 85, 247, 0.12);
-  --gh-alert-border: rgba(192, 132, 252, 0.28);
+  --gh-alert-accent: #c4b5fd;
+  --gh-alert-bg: #171324;
+  --gh-alert-border: #382c59;
 }
 
 .gh-alert-warning {
   --gh-alert-accent: #92400e;
   --gh-alert-bg: #fffbeb;
-  --gh-alert-border: rgba(180, 83, 9, 0.35);
+  --gh-alert-border: #f5d88a;
 }
 
 .dark .gh-alert-warning {
-  --gh-alert-accent: #d29922;
-  --gh-alert-bg: rgba(210, 153, 34, 0.12);
-  --gh-alert-border: rgba(210, 153, 34, 0.28);
+  --gh-alert-accent: #fbbf24;
+  --gh-alert-bg: #1e180c;
+  --gh-alert-border: #523e17;
 }
 
 .gh-alert-caution,
 .gh-alert-danger,
 .gh-alert-error {
   --gh-alert-accent: #b91c1c;
-  --gh-alert-bg: rgba(207, 34, 46, 0.06);
-  --gh-alert-border: rgba(207, 34, 46, 0.28);
+  --gh-alert-bg: #fef2f2;
+  --gh-alert-border: #f5c2c2;
 }
 
 .dark .gh-alert-caution,
 .dark .gh-alert-danger,
 .dark .gh-alert-error {
-  --gh-alert-accent: #f85149;
-  --gh-alert-bg: rgba(248, 81, 73, 0.11);
-  --gh-alert-border: rgba(248, 81, 73, 0.28);
+  --gh-alert-accent: #f87171;
+  --gh-alert-bg: #201214;
+  --gh-alert-border: #59262a;
 }
 
 /* Pagefind UI Theme Overrides */
@@ -316,12 +318,12 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
   --pagefind-ui-border: hsl(var(--border));
   --pagefind-ui-tag: hsl(var(--secondary));
   --pagefind-ui-border-width: 1px;
-  --pagefind-ui-border-radius: 0.65rem;
-  --pagefind-ui-font: 'Inter', system-ui, sans-serif;
+  --pagefind-ui-border-radius: 0.375rem;
+  --pagefind-ui-font: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
 }
 
 .dark {
-  --pagefind-ui-primary: #c084fc;
+  --pagefind-ui-primary: #c4b5fd;
   --pagefind-ui-text: hsl(var(--foreground));
   --pagefind-ui-background: hsl(var(--card));
   --pagefind-ui-border: hsl(var(--border));
@@ -341,10 +343,10 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
 }
 
 .pagefind-ui__result-excerpt mark {
-  @apply bg-x0-pink/25 text-foreground rounded px-0.5;
+  @apply bg-primary/20 text-foreground rounded px-0.5;
 }
 
-/* Print stylesheet: force crisp light-mode palette even when printing from Dark Mode */
+/* Print stylesheet: force crisp light-paper palette even when printing from Dark Mode */
 @media print {
   :root,
   html,
@@ -352,24 +354,24 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
   .dark {
     color-scheme: light !important;
     --background: 0 0% 100%;
-    --foreground: 221 39% 11%;
+    --foreground: 240 8% 7%;
     --card: 0 0% 100%;
-    --card-foreground: 221 39% 11%;
+    --card-foreground: 240 8% 7%;
     --popover: 0 0% 100%;
-    --popover-foreground: 221 39% 11%;
+    --popover-foreground: 240 8% 7%;
     --primary: 263 70% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 221 39% 11%;
-    --muted: 220 14% 96%;
-    --muted-foreground: 215 16% 35%;
-    --accent: 220 14% 96%;
-    --accent-foreground: 221 39% 11%;
-    --border: 220 13% 82%;
-    --input: 220 13% 82%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 8% 7%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 5% 34%;
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 8% 7%;
+    --border: 240 6% 84%;
+    --input: 240 6% 84%;
     --ring: 263 70% 50%;
-    --accent-purple: #6d28d9;
-    --accent-pink: #be185d;
+    --accent-purple: #5b21b6;
+    --accent-pink: #9d174d;
     --accent-orange: #9a3412;
     --accent-emerald: #047857;
   }
@@ -379,14 +381,7 @@ html:not(.dark) .astro-code span[style*='#6E7781' i] {
   body {
     background: #ffffff !important;
     background-color: #ffffff !important;
-    color: #111827 !important;
-  }
-
-  .text-x0-gradient,
-  .dark .text-x0-gradient {
-    background-image: linear-gradient(135deg, #6d28d9 0%, #be185d 52%, #9a3412 100%) !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    color: #111114 !important;
   }
 
   * {

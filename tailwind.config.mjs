@@ -41,11 +41,11 @@ export default {
           foreground: 'hsl(var(--card-foreground))',
         },
         x0: {
-          void: '#0d0717',
-          indigo: '#1e1035',
+          void: '#09090b',
+          indigo: '#111114',
           purple: '#8b5cf6',
           violet: '#a855f7',
-          lavender: '#c084fc',
+          lavender: '#c4b5fd',
           pink: '#ec4899',
           rose: '#f472b6',
           orange: '#f97316',
@@ -53,19 +53,13 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'Montserrat', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Source Code Pro', 'Fira Code', 'ui-monospace', 'monospace'],
+        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
-      },
-      backgroundImage: {
-        'x0-gradient': 'linear-gradient(135deg, #8b5cf6 0%, #ec4899 52%, #f97316 100%)',
-        'x0-gradient-subtle':
-          'linear-gradient(135deg, rgba(139, 92, 246, 0.14) 0%, rgba(236, 72, 153, 0.12) 52%, rgba(249, 115, 22, 0.14) 100%)',
-        'x0-deep': 'radial-gradient(circle at top right, rgba(168, 85, 247, 0.18), transparent 45%), radial-gradient(circle at bottom left, rgba(249, 115, 22, 0.12), transparent 45%)',
       },
       typography: {
         DEFAULT: {

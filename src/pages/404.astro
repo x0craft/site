@@ -11,53 +11,50 @@ const quickRoutes = [
 ---
 
 <BaseLayout
-  title="404 — Page Not Found"
-  description="The requested route does not exist on x0craft (0x00 // Null Craft)."
+  title="404: Page Not Found"
+  description="The requested route does not exist on x0craft (Null Craft)."
   noindex={true}
 >
   <section class="mx-auto flex max-w-3xl flex-col justify-center px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-    <div class="overflow-hidden rounded-2xl border border-border bg-card/85 shadow-xl shadow-x0-purple/10 backdrop-blur-sm">
+    <div class="overflow-hidden rounded-md border border-border bg-card">
       <!-- Terminal Window Chrome -->
-      <div class="flex items-center justify-between border-b border-border bg-secondary/60 px-4 py-2.5">
+      <div class="flex items-center justify-between border-b border-border bg-secondary px-4 py-2.5">
         <div class="flex items-center gap-2">
           <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80" aria-hidden="true"></span>
           <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80" aria-hidden="true"></span>
           <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80" aria-hidden="true"></span>
           <span class="ml-2 font-mono text-xs font-semibold text-muted-foreground">
-            <span class="text-[#7c3aed] dark:text-[#c084fc]">{'\\x0'}</span>
-            <span> // </span>
-            <span class="text-x0-pink">0x00</span>
-            <span> — route-lookup</span>
+            <span class="text-accent-purple">{'\\x0'}</span>
+            <span> / route-lookup</span>
           </span>
         </div>
-        <span class="rounded-md border border-x0-pink/30 bg-x0-pink/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#be185d] dark:text-[#f472b6]">
+        <span class="rounded border border-border bg-card px-2 py-0.5 font-mono text-[11px] font-semibold text-accent-pink tabular-nums">
           HTTP 404
         </span>
       </div>
 
       <!-- Terminal Body -->
       <div class="space-y-6 p-6 sm:p-8">
-        <div class="space-y-3">
-          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#7c3aed] dark:text-[#c084fc]">
-            {'\\x0'} // 0x00 — ENOENT
+        <div class="space-y-2.5">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-purple">
+            {'\\x0'} / ENOENT
           </p>
-          <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
-            <span class="font-mono text-x0-gradient">404</span>
-            <span class="text-foreground"> — Page Not Found</span>
+          <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <span class="font-mono tabular-nums">404</span>: Page not found
           </h1>
           <p class="text-sm sm:text-base leading-relaxed text-muted-foreground">
             The requested route does not exist, or the page has been removed or moved to a different path.
           </p>
         </div>
 
-        <div class="rounded-xl border border-border/80 bg-background/80 p-4 font-mono text-xs sm:text-sm leading-relaxed">
+        <div class="rounded-md border border-border bg-background p-4 font-mono text-xs sm:text-sm leading-relaxed">
           <p class="text-muted-foreground">
-            <span class="text-[#7c3aed] dark:text-[#c084fc] select-none">$ </span>
+            <span class="text-accent-purple select-none">$ </span>
             <span>resolve-route </span>
             <span id="not-found-path" class="text-foreground font-semibold">/unknown</span>
           </p>
-          <p class="mt-1.5 text-[#be185d] dark:text-[#f472b6]">
-            error[0x00]: null pointer at target path — no static artifact matched
+          <p class="mt-1.5 text-accent-pink">
+            error: null pointer at target path, no static artifact matched
           </p>
           <p class="mt-1 text-muted-foreground">
             hint: return to <span class="text-foreground">/</span> or jump to one of the active sections below
@@ -69,16 +66,16 @@ const quickRoutes = [
           <div class="flex flex-wrap items-center gap-3">
             <a
               href="/"
-              class="inline-flex items-center gap-2 rounded-xl bg-x0-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-x0-purple/25 transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              class="inline-flex items-center gap-2 rounded-md bg-foreground px-4 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Back to Home
+              Back to home
               <span aria-hidden="true">→</span>
             </a>
             <a
               href="/search"
-              class="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary/50 px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-x0-purple/50 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              class="inline-flex items-center gap-2 rounded-md border border-border bg-secondary px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Search Site
+              Search site
             </a>
           </div>
 
@@ -86,9 +83,9 @@ const quickRoutes = [
             {quickRoutes.map((route) => (
               <a
                 href={route.href}
-                class="group rounded-xl border border-border/80 bg-background/60 px-3.5 py-2.5 transition-colors hover:border-x0-purple/50 hover:bg-accent/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                class="group rounded-md border border-border bg-background px-3.5 py-2.5 transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span class="block font-mono text-xs font-bold text-foreground group-hover:text-[#7c3aed] dark:group-hover:text-[#c084fc]">
+                <span class="block font-mono text-xs font-bold text-foreground group-hover:text-accent-purple">
                   {route.label}
                 </span>
                 <span class="mt-0.5 block text-[11px] text-muted-foreground">
