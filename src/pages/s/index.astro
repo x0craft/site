@@ -3,7 +3,10 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import AnimeAvatar from '@components/brand/AnimeAvatar.astro';
 import StatusMedia from '@components/StatusMedia.astro';
+import { DEFAULT_THEME_ID, getThemeById } from '@data/themes';
 import { getStatusMedia } from '@lib/utils';
+
+const defaultAssets = getThemeById(DEFAULT_THEME_ID).assets;
 
 const allStatuses = await getCollection('statuses');
 const allDocs = await getCollection('docs');
@@ -65,7 +68,7 @@ const renderedStatuses = await Promise.all(
     <header>
       <div class="x0-banner-wrap flex justify-end sm:block h-44 sm:h-52 w-full overflow-hidden border-b border-border">
         <img
-          src="/assets/x0craft-logo-dark.png"
+          src={defaultAssets.banner}
           data-theme-banner
           alt="x0craft profile cover banner"
           width="1920"

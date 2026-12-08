@@ -42,7 +42,7 @@ export interface ThemeDefinition {
 
 export const THEME_STORAGE_KEY = 'x0craft-theme-v2';
 export const LEGACY_THEME_STORAGE_KEY = 'x0craft-theme';
-export const DEFAULT_THEME_ID: ThemeId = 'obsidian-dark';
+export const DEFAULT_THEME_ID: ThemeId = 'christmas';
 
 const DEFAULT_DARK_ASSETS: ThemeAssetSet = {
   portrait: '/assets/x0craft-standing-dark.png',
@@ -87,7 +87,7 @@ export const THEMES: ThemeDefinition[] = [
     accentPink: '#F472B6',
     accentEmerald: '#34D399',
     assets: DEFAULT_DARK_ASSETS,
-    summary: 'Default black, dark grey, and brushed silver-graphite palette with purple, orange, and pink accents.',
+    summary: 'Black, dark grey, and brushed silver-graphite palette with purple, orange, and pink accents.',
   },
   {
     id: 'silver-light',
@@ -237,7 +237,7 @@ export const THEMES: ThemeDefinition[] = [
       bannerFallback: '/assets/christmas/x0craft-banner-christmas.png',
       bannerMode: 'scene-right',
     },
-    summary: 'Deep evergreen winter night with holly crimson accents, animated falling snow, header holiday lights, and snow-capped branding.',
+    summary: 'Current seasonal default: deep evergreen winter night with holly crimson accents, animated falling snow, header holiday lights, and snow-capped branding.',
   },
 ];
 

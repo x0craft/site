@@ -6,7 +6,10 @@ import StatusMedia from '@components/StatusMedia.astro';
 import RpgSceneBanner from '@components/RpgSceneBanner.astro';
 import XmasSceneBanner from '@components/XmasSceneBanner.astro';
 import { projects } from '@data/projects';
+import { DEFAULT_THEME_ID, getThemeById } from '@data/themes';
 import { formatDate, getReadingStats, getStatusMedia } from '@lib/utils';
+
+const defaultAssets = getThemeById(DEFAULT_THEME_ID).assets;
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const sortedPosts = allPosts.sort(
@@ -151,9 +154,9 @@ const credentials = [
           <figure class="rpg-panel mx-auto max-w-[260px] lg:ml-auto lg:max-w-[290px] rounded-md border border-border bg-card p-2">
             <div class="aspect-square w-full overflow-hidden rounded border border-border bg-secondary">
               <img
-                src="/assets/x0craft-standing-dark.png"
+                src={defaultAssets.portrait}
                 data-theme-portrait
-                alt="x0craft standing portrait in dark mode"
+                alt={defaultAssets.portraitAlt}
                 width="1024"
                 height="1024"
                 class="h-full w-full object-cover object-top"

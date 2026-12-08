@@ -27,19 +27,19 @@ Forbidden patterns across all CSS, Tailwind config, SVGs, Astro templates, and S
 
 ## Seven-theme CSS Zen Garden system
 
-Themes are controlled via `data-x0-theme` on `<html>`, persisted in `localStorage['x0craft-theme-v2']` (migrating legacy `x0craft-theme` values `'dark'` -> `'obsidian-dark'` and `'light'` -> `'silver-light'`), and switched via `<ThemeSelect />` (`src/components/ThemeSelect.astro`) and the blocking pre-paint initializer in `src/layouts/BaseLayout.astro`. Metadata and asset paths live in `src/data/themes.ts`.
+Themes are controlled via `data-x0-theme` on `<html>`, defaulting to `christmas` as the current seasonal default (`obsidian-dark` remains selectable alongside all 7 themes), persisted in `localStorage['x0craft-theme-v2']` (migrating legacy `x0craft-theme` values `'dark'` -> `'obsidian-dark'` and `'light'` -> `'silver-light'`), and switched via `<ThemeSelect />` (`src/components/ThemeSelect.astro`) and the blocking pre-paint initializer in `src/layouts/BaseLayout.astro`. Metadata and asset paths live in `src/data/themes.ts`.
 
 ### Theme roster and mathematically verified WCAG 2.1 AA+ contrast (`>= 4.5:1`)
 
 | Theme ID | Label | Mode | Swatch | Canvas | Card | Secondary | Border | Primary / Ink (Ratio) | Ink / Muted Ink | Min Accent Contrast on Secondary |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `obsidian-dark` (default) | Obsidian Dark | dark | `#C084FC` | `#060608` | `#111116` | `#1B1B22` | `#32323E` | `#7C3AED` / `#FFFFFF` (`5.70:1`) | `#E6E6EE` (`16.31:1`) / `#A2A2B2` (`6.81:1`) | `6.46:1` |
+| `obsidian-dark` | Obsidian Dark | dark | `#C084FC` | `#060608` | `#111116` | `#1B1B22` | `#32323E` | `#7C3AED` / `#FFFFFF` (`5.70:1`) | `#E6E6EE` (`16.31:1`) / `#A2A2B2` (`6.81:1`) | `6.46:1` |
 | `silver-light` | Silver Light | light | `#5B21B6` | `#F6F6F9` | `#FFFFFF` | `#EAEAEF` | `#D4D4DF` | `#6D28D9` / `#FFFFFF` (`7.10:1`) | `#101016` (`17.58:1`) / `#52525E` (`6.42:1`) | `4.57:1` |
 | `graphite-ember` | Carbon Ember | dark | `#FB923C` | `#090A0C` | `#121418` | `#1B1E24` | `#2E333E` | `#C2410C` / `#FFFFFF` (`5.18:1`) | `#E5E7EC` (`16.01:1`) / `#9DA3B0` (`6.60:1`) | `6.30:1` |
 | `amethyst-slate` | Nocturne Plum | dark | `#F472B6` | `#0B0810` | `#14101D` | `#1E182B` | `#352C4C` | `#7C3AED` / `#FFFFFF` (`5.70:1`) | `#F0ECF8` (`17.09:1`) / `#ADA5C2` (`7.32:1`) | `6.50:1` |
 | `black-mage` | Black Mage HD-2D | dark | `#A78BFA` | `#0E0A18` | `#140F22` | `#1E1730` | `#7A63A8` | `#6D28D9` / `#FAF8FF` (`6.74:1`) | `#F2EEF9` (`17.09:1`) / `#B6AEC8` (`8.09:1`) | `6.50:1` |
 | `white-mage` | White Mage HD-2D | light | `#BE123C` | `#F4EFE4` | `#FAF7F0` | `#ECE5D5` | `#9E7428` | `#9D174D` / `#FFFFFF` (`7.88:1`) | `#1A1420` (`15.72:1`) / `#52485C` (`6.86:1`) | `5.82:1` |
-| `christmas` | Christmas | dark | `#DC2626` | `#07110D` | `#0E1B15` | `#152820` | `#254034` | `#B91C1C` / `#FFFFFF` (`6.47:1`) | `#F4F7F5` (`17.78:1`) / `#A8BCB2` (`7.74:1`) | `5.75:1` |
+| `christmas` (default) | Christmas | dark | `#DC2626` | `#07110D` | `#0E1B15` | `#152820` | `#254034` | `#B91C1C` / `#FFFFFF` (`6.47:1`) | `#F4F7F5` (`17.78:1`) / `#A8BCB2` (`7.74:1`) | `5.75:1` |
 
 ### Semantic focal and link accents
 

@@ -1,5 +1,6 @@
 ---
 import { cn } from '@lib/utils';
+import { DEFAULT_THEME_ID, getThemeById } from '@data/themes';
 
 interface Props {
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -8,9 +9,11 @@ interface Props {
   showStatusDot?: boolean;
 }
 
+const defaultAssets = getThemeById(DEFAULT_THEME_ID).assets;
+
 const {
   size = 'md',
-  alt = 'x0craft avatar',
+  alt = defaultAssets.avatarAlt,
   class: className = '',
   showStatusDot = false,
 } = Astro.props;
@@ -60,7 +63,7 @@ const dotClasses = {
 
     <!-- Theme-synced character avatar (default / black-mage / white-mage / christmas) -->
     <img
-      src="/assets/avatar.png"
+      src={defaultAssets.avatar}
       data-theme-avatar
       alt={alt}
       width="512"

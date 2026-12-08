@@ -35,18 +35,18 @@ const ogImageURL = new URL(resolvedOgImage, Astro.site ?? 'https://x0craft.com')
 ---
 
 <!doctype html>
-<html lang="en" class="dark" data-x0-theme="obsidian-dark">
+<html lang="en" class="dark" data-x0-theme="christmas">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Blocking pre-paint multi-theme initializer & asset syncer (defaults to obsidian-dark) -->
+    <!-- Blocking pre-paint multi-theme initializer & asset syncer (defaults to christmas) -->
     <script is:inline>
       (() => {
         const STORAGE_KEY = 'x0craft-theme-v2';
         const LEGACY_KEY = 'x0craft-theme';
-        const DEFAULT_THEME = 'obsidian-dark';
+        const DEFAULT_THEME = 'christmas';
         const LIGHT_THEMES = { 'silver-light': true, 'white-mage': true };
 
         const DEFAULT_DARK_ASSETS = {
